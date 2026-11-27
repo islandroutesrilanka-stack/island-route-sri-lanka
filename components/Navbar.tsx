@@ -275,7 +275,7 @@ export default function Navbar() {
     */
     <header
       style={enter(0.05, "-18px", "0.7s")}
-      className={`rise-in fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
+      className={`rise-only fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
         solid
           ? "border-b border-ink/10 bg-sand/95 backdrop-blur"
           : "border-b border-transparent bg-transparent"
@@ -310,7 +310,7 @@ export default function Navbar() {
         <div className="flex h-16 items-center justify-between md:h-20">
           {/* Wordmark. Tighter optical tracking on the display face, and the
               locality set in small caps rather than as a second-class label. */}
-          <div className="rise-in" style={enter(0.22, "-8px", "0.5s")}>
+          <div className="rise-only" style={enter(0.22, "-8px", "0.5s")}>
             {/* A brand name, not a phrase: `translate` keeps it reading
                 Island Route in every language the switcher offers. */}
             <Link
@@ -355,7 +355,7 @@ export default function Navbar() {
               return (
                 <div
                   key={l.href}
-                  className="rise-in"
+                  className="rise-only"
                   style={enter(0.275 + i * 0.055, "-8px", "0.5s")}
                 >
                   <Link
@@ -389,14 +389,14 @@ export default function Navbar() {
             )}
 
             <div
-              className="rise-in"
+              className="rise-only"
               style={enter(0.275 + links.length * 0.055, "-8px", "0.5s")}
             >
               <LanguageSwitcher solid={solid} />
             </div>
 
             <div
-              className="rise-in"
+              className="rise-only"
               style={enter(0.275 + (links.length + 1) * 0.055, "-8px", "0.5s")}
             >
               <Link

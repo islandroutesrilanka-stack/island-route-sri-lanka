@@ -182,6 +182,13 @@ export default function VideoHero({
     const chosen = desktop ? film.sources : film.mobileSources;
 
     if (chosen.length === 0) return; // nothing configured — poster stays
+    /*
+      Phones keep the poster. The mobile clip is still ~10 MB, autoplaying and
+      looping, and it was the bulk of the home page's 11 MB mobile payload,
+      downloaded on a metered connection for a hero that is already complete
+      without it. Wider screens, where the clip is the point, still get it.
+    */
+    if (!desktop) return;
     if (prefersReducedMotion()) return; // never requested, not merely paused
     if (!connectionAllows()) return;
     if (document.visibilityState !== "visible") return;

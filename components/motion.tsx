@@ -141,7 +141,7 @@ export function HeroLine({
 }) {
   return (
     <div
-      className={`rise-in ${className ?? ""}`}
+      className={`rise-only ${className ?? ""}`}
       style={
         {
           "--rise-from": "40px",

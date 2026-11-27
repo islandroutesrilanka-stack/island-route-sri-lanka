@@ -88,6 +88,15 @@ const nextConfig = {
         ],
       },
       {
+        // Static files served straight from /public (not via the image
+        // optimizer): a week, revalidated after, instead of the platform's
+        // default of "revalidate on every visit".
+        source: "/:dir(photography|commons|images|media)/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" },
+        ],
+      },
+      {
         source: "/:file(icon.svg|apple-icon.png|site.webmanifest)",
         headers: [
           { key: "Cache-Control", value: "public, max-age=604800" },

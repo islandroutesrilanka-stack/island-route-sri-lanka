@@ -119,6 +119,23 @@ body {
   animation: rise-in var(--rise-dur, 0.45s) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/*
+  The same rise with no opacity. Above-the-fold content must be painted from
+  its first frame: Chrome reported no Largest Contentful Paint at all for the
+  home page (Lighthouse "NO_LCP") while its hero and header began at opacity 0.
+*/
+@keyframes rise-only {
+  from {
+    transform: translateY(var(--rise-from, 16px));
+  }
+  to {
+    transform: none;
+  }
+}
+.rise-only {
+  animation: rise-only var(--rise-dur, 0.45s) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Mobile nav items, entering from the leading edge as the sheet opens. */
 @keyframes slide-in {
   from {
