@@ -185,23 +185,6 @@ export const fleet: Vehicle[] = [
     image: commonsPlaces["Nuwara Eliya"].src,
   },
   {
-    // Offline seed only. The live fleet comes from Supabase, where this vehicle
-    // needs adding (slug "byd-electric") for the BYD rate to show on /about.
-    slug: "byd-electric",
-    name: "BYD Electric / Hybrid",
-    category: "Eco-luxury · up to 3 guests",
-    passengers: 3,
-    luggage: "2 large + 2 cabin",
-    features: [
-      "Near-silent electric drive",
-      "Lower emissions on every route",
-      "Full climate control",
-      "Smooth, modern cabin",
-    ],
-    idealFor: "Couples who want a quiet, modern, eco-friendly ride.",
-    image: commonsPlaces["Nuwara Eliya"].src,
-  },
-  {
     slug: "high-roof-van",
     name: "High-Roof Van (KDH)",
     category: "Group · up to 8 guests",

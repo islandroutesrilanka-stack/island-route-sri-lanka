@@ -14,10 +14,9 @@ These come from the site itself. Keep every piece of copy consistent with them, 
 | **Sedan Car: US$85 per day** | 1–3 guests (or 2 adults + up to 3 children) with luggage |
 | **SUV / Mini Van: US$95 per day** | 1–5 guests, more room for luggage |
 | **KDH High-Roof Van: US$120 per day** | 1–8 guests, **surfboards ride inside** |
-| **BYD Electric / Hybrid: US$120 per day** | 1–3 guests. **Eco-luxury upgrade:** modern, near-silent, lower-emission |
-| **7-day totals** | Sedan US$595 · SUV US$665 · KDH van US$840 · BYD US$840 |
+| **7-day totals** | Sedan US$595 · SUV US$665 · KDH van US$840 |
 | **Basis** | *Per vehicle, per day, not per person.* Say this every time a price appears. |
-| **Included** | Private vehicle + English-speaking chauffeur guide, fuel (or charging), highway tolls, parking, driver's accommodation and meals |
+| **Included** | Private vehicle + English-speaking chauffeur guide, fuel, highway tolls, parking, driver's accommodation and meals |
 | **Not included** | Hotels (optional booking help), entrance tickets, safari jeep, train tickets |
 | **Airport transfers** | Fixed price per vehicle, **confirmed on WhatsApp**. No per-route fares are published, so never put a transfer price in an ad. Fill `{PRICE}` in the templates (section 4) from your own rate sheet. |
 | **Promises already on the site** | Met at arrivals · flight tracked · any hour, any day · AC, insured, late-model vehicles · reply within hours |
@@ -84,7 +83,7 @@ Flying home from the South Coast? 🌴✈️
 
 Skip the haggling and the 6am tuk-tuk-to-bus shuffle. Your own private driver collects you from your hotel in Galle, Unawatuna, Ahangama, Weligama, Mirissa or Hiriketiya and gets you to Colombo Airport (BIA) on time, every time.
 
-✅ Air-conditioned sedan, SUV, KDH van or BYD electric
+✅ Air-conditioned sedan, SUV / mini van or KDH van
 ✅ Room for surfboards & big bags
 ✅ Fixed price per vehicle, not per person
 ✅ Any hour, including red-eyes
@@ -145,7 +144,7 @@ Had enough sand for one week? ⛰️🚂
 
 Swap the beach for cool air and tea hills. Your private driver takes you from the South Coast up to Ella for the Nine Arch Bridge, Little Adam's Peak and Rawana Falls. Back the same night, or stay over and loop back through Yala.
 
-🚐 Sedan US$85 · SUV US$95 · KDH van or BYD electric US$120 a day, per vehicle
+🚐 Sedan US$85 · SUV US$95 · KDH van US$120 a day, per vehicle
 🗺️ Timed for a train crossing at the bridge
 📍 Pickup from Galle to Hiriketiya
 
@@ -338,7 +337,7 @@ Format for all: 9:16, 15–30 s, captions burned in, trending audio at low volum
 | **Hook (0–2 s)** | Drone or window shot of a road switchbacking through tea. Text: `This is the commute.` |
 | **Shots** | Coast → climbing roads → tea pickers → Rawana Falls roadside → Nine Arch Bridge with the blue train → sunset from Little Adam's Peak |
 | **On-screen text** | `South Coast → Ella` · `Rawana Falls 💦` · `Nine Arch Bridge 🚂` · `Little Adam's Peak 🌄` · `Your own driver from US$85/day` |
-| **Caption** | When the beach gets too hot, go up. ⛰️ Private day trips (or overnight loops) from the South Coast to Ella. AC sedan, SUV, KDH van or BYD electric, per vehicle, not per person. DM or WhatsApp to plan yours. |
+| **Caption** | When the beach gets too hot, go up. ⛰️ Private day trips (or overnight loops) from the South Coast to Ella. AC sedan, SUV or KDH van, per vehicle, not per person. DM or WhatsApp to plan yours. |
 | **Hashtags** | #ella #ninearchbridge #srilanka #ellasrilanka #teacountry #littleadamspeak #roadtrip #srilankatravel #visitsrilanka #islandroutesrilanka |
 
 ### Reel 4 — "7 days in 30 seconds" (Winter Sun tour)
@@ -357,7 +356,7 @@ Format for all: 9:16, 15–30 s, captions burned in, trending audio at low volum
 |---|---|
 | **Hook (0–2 s)** | Talking head or text-on-video: `Sri Lanka private driver prices (nobody explains this)` |
 | **Shots** | Driver opening the van door for a family of 6 → luggage in → happy kids → split screen: "per person" (crossed out) vs "per vehicle" |
-| **On-screen text** | `Sedan: US$85/day` · `SUV / mini van: US$95/day` · `KDH van (up to 8): US$120/day` · `BYD electric: US$120/day` · `That's PER VEHICLE ✅` · `Fuel, tolls, parking, driver's meals & room included` · `Hotels? Your choice.` |
+| **On-screen text** | `Sedan: US$85/day` · `SUV / mini van: US$95/day` · `KDH van (up to 8): US$120/day` · `That's PER VEHICLE ✅` · `Fuel, tolls, parking, driver's meals & room included` · `Hotels? Your choice.` |
 | **Caption** | Our day rate is per car, not per person, and fuel, tolls, parking and the driver's meals and room are all in it. Family of 6? That's US$20 each per day in the van. Questions? Comment or WhatsApp 👇 |
 | **Hashtags** | #srilankatravel #travelbudget #srilanka #privatedriver #familytravel #travelhacks #srilankatips #visitsrilanka #islandroutesrilanka |
 
@@ -454,7 +453,7 @@ Hi {NAME}! Here's your Yala leopard safari plan 🐆
 📅 {DATE}, {Dawn drive: leave ~3:30am / Afternoon drive: leave ~12:00}
 👥 {GUESTS} guests
 
-🚗 Private {sedan/SUV/KDH van/BYD} + driver, full day: US${DAY_RATE}  (US$85 sedan / US$95 SUV / US$120 KDH van / US$120 BYD electric, per vehicle)
+🚗 Private {sedan/SUV/KDH van} + driver, full day: US${DAY_RATE}  (US$85 sedan / US$95 SUV / US$120 KDH van, per vehicle)
 🚙 Private safari jeep (never shared): US${JEEP}
 🎟️ Park tickets: US${TICKETS} total for {GUESTS}
 ━━━━━━━━━━━━
@@ -473,7 +472,7 @@ Hi {NAME}! Here's your Udawalawe elephant safari 🐘
 📅 {DATE}, {morning / afternoon} game drive
 👥 {GUESTS} guests
 
-🚗 Private {sedan/SUV/KDH van/BYD} + driver: US${DAY_RATE}
+🚗 Private {sedan/SUV/KDH van} + driver: US${DAY_RATE}
 🚙 Private jeep: US${JEEP}
 🎟️ Park tickets: US${TICKETS}
 🐘 Elephant Transit Home feeding (optional): US${ETH}
@@ -493,10 +492,10 @@ Hi {NAME}! Here's your Ella trip 🚂⛰️
 🗺️ Rawana Falls → Nine Arch Bridge (timed for a train) → Little Adam's Peak → Ella town
 
 Option A — Same-day return (long day, ~3 hrs each way)
-💵 US${DAY_RATE} for the {sedan/SUV/KDH van/BYD}
+💵 US${DAY_RATE} for the {sedan/SUV/KDH van}
 
 Option B — 2 days, overnight in Ella (recommended)
-💵 US${2x DAY_RATE} for the {sedan/SUV/KDH van/BYD} (driver's room & meals included)
+💵 US${2x DAY_RATE} for the {sedan/SUV/KDH van} (driver's room & meals included)
 🏨 Hotel: your own booking, or I can suggest a few
 
 Option C — 2-day Ella + Yala loop (Ella day 1, safari day 2, back to the beach)
@@ -521,7 +520,6 @@ Day 7 Beach morning → Airport
 • Sedan car (1–3 guests): US$595
 • SUV / mini van (1–5 guests): US$665
 • KDH high-roof van (1–8 guests + boards): US$840
-• BYD electric / hybrid (1–3 guests, eco upgrade): US$840
 Per vehicle, not per person. Fuel, tolls, parking, and the driver's meals & room included.
 
 Not included: hotels, entrance tickets, train fare, safari jeep. Happy to quote any of these too.
@@ -532,7 +530,7 @@ Want me to add hotel suggestions to this? 🏨
 
 ### 4.8 Follow-up, no reply after 24 h  `/nudge`
 ```
-Hi {NAME}, just checking you got the quote for {TRIP} on {DATE} 🙂 Peak season is busy, so let me know if you'd like me to hold the {sedan/SUV/KDH van/BYD}. Happy to tweak anything.
+Hi {NAME}, just checking you got the quote for {TRIP} on {DATE} 🙂 Peak season is busy, so let me know if you'd like me to hold the {sedan/SUV/KDH van}. Happy to tweak anything.
 ```
 
 ### 4.9 Booking confirmed  `/confirmed`
@@ -576,12 +574,12 @@ I researched this in December 2026 across Google results, TripAdvisor listings a
 
 | Theme | What people search / ask | What it means for our copy |
 |---|---|---|
-| **Driver cost** | "private driver sri lanka cost per day", "car with driver", "KDH van hire". Quoted rates in blogs and operator pages run roughly US$40–100/day for a car and US$70–150/day for a KDH van. A Jan 2026 Fodor's thread asked if a US$75/day hotel quote was steep. | Our US$85 sedan / US$95 SUV / US$120 KDH van sit in the middle, and the US$120 BYD electric gives an upgrade angle to test. Lead with **per vehicle, not per person** and **what's included**, not with "cheap". |
+| **Driver cost** | "private driver sri lanka cost per day", "car with driver", "KDH van hire". Quoted rates in blogs and operator pages run roughly US$40–100/day for a car and US$70–150/day for a KDH van. A Jan 2026 Fodor's thread asked if a US$75/day hotel quote was steep. | Our US$85 sedan / US$95 SUV / US$120 KDH van sit in the middle. Lead with **per vehicle, not per person** and **what's included**, not with "cheap". |
 | **Hidden extras** | Are fuel, **tolls**, **driver's meals & lodging** included? Is there a km limit? How much to **tip**? | Say "tolls, fuel, parking, driver's meals & room included" in every ad. Never promise a tip amount; just say tips are never added. |
 | **Airport → South Coast** | "Colombo airport (CMB) to Weligama / Mirissa taxi", "private taxi transfer", operator names like "Ahangama Cabs", "Mirissa Cabs". Aggregators list about US$58–115 per car. Quoted times run from 2 to 4+ hours. | Use **CMB** and **taxi** as well as "transfer". Give honest times with the Colombo-traffic caveat. Mention **surfboards**: listings warn they may be restricted, and that's our edge. |
 | **Yala from the coast** | "Yala safari from Mirissa / Galle / Weligama", **half-day vs full-day**, dawn pickup time, are **park tickets** included. Trips run 9–10 hours for a ~3-hour game drive. | Recommend half-day. Say jeep + tickets are quoted separately, at the current park price. |
 | **Safari + drop to Ella** | "Mirissa to Ella via Udawalawe / Yala safari". This is a very common one-way product: about 3 hours direct, 4–8 hours with a safari. | Sell it as a one-way day at the daily rate (new FAQ on `/south-coast-day-trips`). |
-| **7-day itinerary** | "7 day Sri Lanka itinerary", "is 7 days enough", "with private driver". The usual shape is Colombo → Sigiriya → Kandy → train to Ella → Yala → south coast. The Kandy–Ella train is the most-cited highlight. | The Winter Sun page now uses this exact shape and phrasing, with the 7-day total per vehicle (US$595 sedan / US$665 SUV / US$840 KDH van or BYD). |
+| **7-day itinerary** | "7 day Sri Lanka itinerary", "is 7 days enough", "with private driver". The usual shape is Colombo → Sigiriya → Kandy → train to Ella → Yala → south coast. The Kandy–Ella train is the most-cited highlight. | The Winter Sun page now uses this exact shape and phrasing, with the 7-day total per vehicle (US$595 sedan / US$665 SUV / US$840 KDH van). |
 | **Yala closure** | Block 1 usually closes about a month from mid-September to mid-October. Dates vary year to year. | Peak season (Dec–Apr) is unaffected. Don't print exact closure dates in ads. |
 
 ### 6.2 Keyword groups
@@ -684,7 +682,6 @@ Headlines are ≤30 characters and descriptions ≤90. Every one was length-chec
 - H: Sedan With Driver, $85/Day
 - H: SUV or Mini Van, $95/Day
 - H: KDH Van + Surfboards $120/Day
-- H: BYD Electric Car, $120/Day
 - H: Per Vehicle, Not Per Person
 - H: Fuel and Tolls Included
 - H: Driver's Meals & Room Paid
@@ -695,7 +692,7 @@ Headlines are ≤30 characters and descriptions ≤90. Every one was length-chec
 - H: Quote on WhatsApp in Hours
 - H: Airport Pickup to Day One
 - H: Island Route Sri Lanka
-- D: Your own car and English-speaking driver from US$85/day: sedan, SUV, KDH van or BYD.
+- D: Your own car and English-speaking driver from US$85/day: sedan, SUV or KDH van.
 - D: Fuel, tolls, parking and the driver's meals and lodging are in the rate. Nothing extra.
 - D: Sigiriya, Kandy, Ella, Yala, the beaches: your own driver for as many days as you need.
 - D: Send your dates on WhatsApp and get a fixed total, usually within hours.
@@ -736,34 +733,15 @@ Headlines are ≤30 characters and descriptions ≤90. Every one was length-chec
 - D: Your own English-speaking driver all week. The luggage stays in the car, not on the train.
 - D: Send your arrival date on WhatsApp. We confirm the driver, the vehicle and the total.
 
-**AG5 — BYD electric / eco upgrade**
-Keywords (phrase match): "electric car with driver sri lanka", "hybrid car with driver sri lanka", "eco friendly tour sri lanka", "sustainable travel sri lanka driver", "byd car hire sri lanka". Low volume, so give it a small separate budget and let it run in the Pre-trip campaign only.
-- H: Electric Car With Driver
-- H: BYD Electric, $120/Day
-- H: Hybrid Car Hire With Driver
-- H: Eco-Friendly Sri Lanka Tours
-- H: Near-Silent Electric Ride
-- H: Lower-Emission Private Tours
-- H: Modern, Quiet, Air-Conditioned
-- H: Per Vehicle, Not Per Person
-- H: Tolls & Driver Costs Included
-- H: Up to 3 Guests in Comfort
-- H: Quote on WhatsApp in Hours
-- H: Island Route Sri Lanka
-- D: A BYD electric or hybrid car with an English-speaking driver, US$120/day per vehicle.
-- D: Near-silent, modern and lower-emission. Up to 3 guests, tolls and driver costs included.
-- D: Tea hills, Kandy, Ella or the South Coast, the quiet way. Send your dates on WhatsApp.
-- D: Book direct: no booking-platform markup, one all-inclusive daily rate, 24/7 support.
-
 **Assets (all ad groups)**
 - **Sitelinks:**
   - Airport Transfers → `/south-coast-airport-transfers`
   - Day Trips & Safaris → `/south-coast-day-trips`
   - 7-Day Itinerary → `/winter-sun-tour-7-days`
   - Rates & What's Included → `/services`
-- **Callouts (≤25 chars):** Tolls & Fuel Included · Per Vehicle Pricing · Book Direct, No Markup · BYD Electric Option · 24/7 WhatsApp Support · Met at Arrivals · Flight Tracking · Surfboards Welcome · English-Speaking Drivers · Any Hour, Any Day · Reply Within Hours
+- **Callouts (≤25 chars):** Tolls & Fuel Included · Per Vehicle Pricing · Book Direct, No Markup · 24/7 WhatsApp Support · Met at Arrivals · Flight Tracking · Surfboards Welcome · English-Speaking Drivers · Any Hour, Any Day · Reply Within Hours
 - **Structured snippet:** Destinations: Galle, Unawatuna, Ahangama, Weligama, Mirissa, Hiriketiya, Ella, Yala
-- **Price assets:** Sedan with driver, US$85/day · SUV / mini van, US$95/day · KDH high-roof van, US$120/day · BYD electric car, US$120/day · 7-day tour, from US$595 per car. Never list a transfer fare.
+- **Price assets:** Sedan with driver, US$85/day · SUV / mini van, US$95/day · KDH high-roof van, US$120/day · 7-day tour, from US$595 per car. Never list a transfer fare.
 - **Call / message asset:** the WhatsApp number from section 0.
 
 **Settings**
@@ -773,7 +751,7 @@ Keywords (phrase match): "electric car with driver sri lanka", "hybrid car with 
   - Campaign "Pre-trip": UK, IE, DE, NL, FR, AT, CH, BE, AU. Set location to *Presence or interest*, but exclude Sri Lanka.
   - Campaign "In country": Sri Lanka, *Presence* only, with AG1 departures-copy and AG3.
 - Bidding: Maximise clicks with a US$1.20 max CPC for the first 2 weeks, then Maximise conversions once ≥15 conversions are tracked.
-- Conversion: the site already fires a `whatsapp_click` event on every WhatsApp link (via `gtag`, and pushed to `dataLayer` for GTM), with a `source` parameter naming the button (e.g. `rate-card:byd`, `route:Mirissa`). **No Google tag is installed yet.** Install GA4 / the Google Ads tag, mark `whatsapp_click` as a key event and import it as a conversion before switching bidding.
+- Conversion: the site already fires a `whatsapp_click` event on every WhatsApp link (via `gtag`, and pushed to `dataLayer` for GTM), with a `source` parameter naming the button (e.g. `rate-card:van`, `route:Mirissa`). **No Google tag is installed yet.** Install GA4 / the Google Ads tag, mark `whatsapp_click` as a key event and import it as a conversion before switching bidding.
 - Final URL suffix: `utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&utm_content={adgroupid}&utm_term={keyword}`
 
 ### 6.5 Meta copy matched to the real queries
@@ -805,19 +783,11 @@ These are drop-ins for the ad sets in sections 1–2. They reuse the phrasing pe
 - Headline: Everything in one daily rate
 - CTA: Send WhatsApp message
 
-**C1 — BYD electric, "the quiet way round Sri Lanka"** 🌿
-- Primary: *Sri Lanka, the quiet way. 🌿 Your own BYD electric or hybrid car with an English-speaking driver: near-silent through the tea hills, cool and modern on the coast road. US$120/day per vehicle for up to 3 guests, with tolls and the driver's meals and room included. Book direct, no platform markup.*
-- Headline: Electric car + driver, US$120/day
-- Description: Modern, near-silent, lower-emission. Per vehicle, not per person.
-- CTA: Send WhatsApp message
-- Audience: couples and solo travellers 28–55 in UK, DE, NL, CH, AT, FR, interests *sustainable travel*, *ecotourism*, *electric vehicles*, *Sri Lanka*.
-- Creative: your own BYD on a tea-country or coast road. Use a real photo of your car, not stock.
-- Conversion: Meta's standard `Contact` event fires on every WhatsApp click once the Meta pixel is installed. Optimise the ad set for it.
-
-**C2 — "Why book direct"** (retargeting site visitors)
+**C1 — "Why book direct"** (retargeting site visitors)
 - Primary: *Found us on a booking site? Book direct and skip the platform markup (typically 20–30%). Same driver, one all-inclusive daily rate from US$85 (fuel, tolls, the driver's meals and room), and 24/7 WhatsApp support from the people who drive your trip.*
 - Headline: Book direct. Same driver, no markup.
 - CTA: Send WhatsApp message
+- Conversion: Meta's standard `Contact` event fires on every WhatsApp click once the Meta pixel is installed. Optimise the ad set for it.
 
 ### 6.6 Sources
 

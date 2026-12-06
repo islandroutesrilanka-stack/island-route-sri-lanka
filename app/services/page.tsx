@@ -51,7 +51,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Sri Lanka Private Driver & Airport Taxi",
   description: clampDesc(
-    `Private driver in Sri Lanka from US$${lowestDayRate} a day: sedan, SUV, KDH van or BYD electric. Per vehicle, not per person, with fuel, tolls and driver costs included.`,
+    `Private driver in Sri Lanka from US$${lowestDayRate} a day: sedan, SUV / mini van or KDH van. Per vehicle, not per person, with fuel, tolls and driver costs included.`,
   ),
   alternates: { canonical: "/services" },
 };
@@ -100,7 +100,7 @@ export default async function ServicesPage() {
       <PageHeader
         eyebrow="What we do"
         title="However you need to move, we drive it"
-        intro="A private sedan, SUV, KDH van or BYD electric with an English-speaking driver, anywhere in Sri Lanka — from a midnight Colombo Airport pickup to a fortnight with your own chauffeur. Priced per vehicle, per day, with tolls and the driver's own costs included."
+        intro="A private sedan, SUV / mini van or KDH high-roof van with an English-speaking driver, anywhere in Sri Lanka — from a midnight Colombo Airport pickup to a fortnight with your own chauffeur. Priced per vehicle, per day, with tolls and the driver's own costs included."
         slot="header-services"
       />
 

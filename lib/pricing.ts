@@ -17,20 +17,19 @@
  * shows "quoted per route", never a price — so if a slug is edited in the CMS
  * the site stops quoting rather than quoting something wrong.
  *
- * ── Why four rates ────────────────────────────────────────────────────────
+ * ── Why three rates ───────────────────────────────────────────────────────
  *
- * Four are published because four were set: sedan, SUV / mini van, KDH van and
- * the BYD electric. The mini coach and the safari jeep are still quoted per
- * route, because inventing a number for them would be worse than the honest
- * absence of one. Add a tier below when a rate actually exists.
+ * Three are published because three were set: sedan, SUV / mini van and KDH
+ * van. The mini coach and the safari jeep are still quoted per route, because
+ * inventing a number for them would be worse than the honest absence of one.
+ * Add a tier below when a rate actually exists.
  *
- * Order matters: cards render in array order, so it runs cheapest first, with
- * the eco upgrade last where it reads as an upgrade rather than the default.
+ * Order matters: cards render in array order, so it runs cheapest first.
  */
 
 /* ------------------------------- Day rates -------------------------------- */
 
-export type RateId = "car" | "suv" | "van" | "byd";
+export type RateId = "car" | "suv" | "van";
 
 export type DayRate = {
   /**
@@ -77,15 +76,6 @@ export const dayRates: DayRate[] = [
     pax: "1–8 guests",
     suits: "Families, groups and surfers — up to 8 guests, with surfboards inside.",
     vehicleSlugs: ["high-roof-van"],
-  },
-  {
-    id: "byd",
-    label: "BYD Electric / Hybrid",
-    usdPerDay: 120,
-    pax: "1–3 guests",
-    highlight: "Eco-luxury upgrade",
-    suits: "A modern, near-silent electric or hybrid ride for up to 3 guests — the quiet, lower-emission way round the island.",
-    vehicleSlugs: ["byd-electric"],
   },
 ];
 

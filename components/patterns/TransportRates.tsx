@@ -124,7 +124,7 @@ export function RateCards({
   return (
     <div className={className}>
       <div
-        className={`grid gap-px ${layout === "auto" ? "sm:grid-cols-2" : ""}`}
+        className={`grid gap-px ${layout === "auto" ? "sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2" : ""}`}
       >
         {dayRates.map((r) => (
           <div

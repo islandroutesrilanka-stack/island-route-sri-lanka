@@ -99,7 +99,7 @@ const promises = [
 const faqs = [
   {
     q: "How much is a taxi from Colombo Airport to Weligama, Mirissa or Galle?",
-    a: `Airport transfers are a fixed price per vehicle, not per person, and depend on the town and on which vehicle you need — a sedan for up to 3, an SUV for up to 5, the KDH van for up to 8 with boards, or the BYD electric. Expressway tolls and parking are included, so the figure we confirm on WhatsApp — usually within hours — is the figure you pay. If you keep the driver for the days that follow, our all-inclusive daily rates are ${dayRates.map((r) => `US$${r.usdPerDay} for the ${r.label} (${r.pax})`).join(", ")}.`,
+    a: `Airport transfers are a fixed price per vehicle, not per person, and depend on the town and on which vehicle you need — a sedan for up to 3, an SUV for up to 5, or the KDH van for up to 8 with boards. Expressway tolls and parking are included, so the figure we confirm on WhatsApp — usually within hours — is the figure you pay. If you keep the driver for the days that follow, our all-inclusive daily rates are ${dayRates.map((r) => `US$${r.usdPerDay} for the ${r.label} (${r.pax})`).join(", ")}.`,
   },
   {
     q: "How long does it take from Colombo Airport to the South Coast?",

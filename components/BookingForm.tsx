@@ -987,7 +987,7 @@ export default function BookingForm({
             <div
               role="radiogroup"
               aria-label="Vehicle type"
-              className="mt-6 grid gap-3 sm:grid-cols-2"
+              className="mt-6 grid gap-3 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2"
             >
               {dayRates.map((r) => {
                 const active = rateId === r.id;
