@@ -8,6 +8,7 @@ import {
 } from "@/components/ui";
 import VideoHero from "@/components/media/VideoHero";
 import TrustBand from "@/components/patterns/TrustBand";
+import WhyBookDirect from "@/components/patterns/WhyBookDirect";
 import FleetStrip from "@/components/patterns/FleetStrip";
 import ReviewRail from "@/components/patterns/ReviewRail";
 import { resolveHero } from "@/lib/media/hero";
@@ -168,6 +169,8 @@ export default async function HomePage() {
 
       {/* ══════════════════ 02 — WHY ISLAND ROUTE ══════════════════ */}
       <TrustBand />
+
+      <WhyBookDirect source="why-direct:home" />
 
       {/* ══════════════════ 03 — SIGNATURE JOURNEYS ══════════════════
           The product, and the reason the two sections above are kept short. */}

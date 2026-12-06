@@ -171,9 +171,9 @@ export const fleet: Vehicle[] = [
   },
   {
     slug: "premium-suv",
-    name: "Premium SUV",
-    category: "Luxury · up to 4 guests",
-    passengers: 4,
+    name: "SUV / Mini Van",
+    category: "Comfort+ · up to 5 guests",
+    passengers: 5,
     luggage: "3 large + 2 cabin",
     features: [
       "Elevated seating & panoramic views",
@@ -182,6 +182,23 @@ export const fleet: Vehicle[] = [
       "Child seats on request",
     ],
     idealFor: "Families and hill-country roads in complete comfort.",
+    image: commonsPlaces["Nuwara Eliya"].src,
+  },
+  {
+    // Offline seed only. The live fleet comes from Supabase, where this vehicle
+    // needs adding (slug "byd-electric") for the BYD rate to show on /about.
+    slug: "byd-electric",
+    name: "BYD Electric / Hybrid",
+    category: "Eco-luxury · up to 3 guests",
+    passengers: 3,
+    luggage: "2 large + 2 cabin",
+    features: [
+      "Near-silent electric drive",
+      "Lower emissions on every route",
+      "Full climate control",
+      "Smooth, modern cabin",
+    ],
+    idealFor: "Couples who want a quiet, modern, eco-friendly ride.",
     image: commonsPlaces["Nuwara Eliya"].src,
   },
   {

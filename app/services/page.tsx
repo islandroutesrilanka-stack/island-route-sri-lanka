@@ -30,8 +30,9 @@ import { Reveal } from "@/components/motion";
 import { getServices } from "@/lib/data";
 import type { Service } from "@/lib/content";
 import { waLink } from "@/lib/site";
-import { dayRates } from "@/lib/pricing";
+import { lowestDayRate } from "@/lib/pricing";
 import { clampDesc } from "@/lib/seo";
+import WhyBookDirect from "@/components/patterns/WhyBookDirect";
 
 export const revalidate = 60;
 
@@ -50,7 +51,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Sri Lanka Private Driver & Airport Taxi",
   description: clampDesc(
-    `Hire a car with driver in Sri Lanka from US$${dayRates[0].usdPerDay} a day (van US$${dayRates[1].usdPerDay}), per vehicle, not per person. Fuel, tolls, parking and the driver's meals and lodging included. Colombo Airport taxis at any hour.`,
+    `Private driver in Sri Lanka from US$${lowestDayRate} a day: sedan, SUV, KDH van or BYD electric. Per vehicle, not per person, with fuel, tolls and driver costs included.`,
   ),
   alternates: { canonical: "/services" },
 };
@@ -99,7 +100,7 @@ export default async function ServicesPage() {
       <PageHeader
         eyebrow="What we do"
         title="However you need to move, we drive it"
-        intro="A private car or van with an English-speaking driver, anywhere in Sri Lanka — from a midnight Colombo Airport pickup to a fortnight with your own chauffeur. Priced per vehicle, per day, with tolls and the driver's own costs included."
+        intro="A private sedan, SUV, KDH van or BYD electric with an English-speaking driver, anywhere in Sri Lanka — from a midnight Colombo Airport pickup to a fortnight with your own chauffeur. Priced per vehicle, per day, with tolls and the driver's own costs included."
         slot="header-services"
       />
 
@@ -171,6 +172,8 @@ export default async function ServicesPage() {
               </div>
             </div>
           </section>
+
+          <WhyBookDirect source="why-direct:services" tone="sand" />
 
           {/* ══════════════ Day rates, inclusions and scope ══════════════
 

@@ -36,10 +36,11 @@ export const metadata: Metadata = {
  *   • the processors are the four this project actually talks to — Supabase,
  *     Vercel, Telegram and Google;
  *   • the cookie section is exhaustive because there is nothing else to list:
- *     a grep for gtag, googletagmanager, google-analytics, plausible, posthog,
- *     hotjar and fbq across app/, components/ and lib/ returns nothing. This
- *     site has no analytics and no advertising pixels, so the notice can say
- *     so plainly — a rare and genuinely useful thing to be able to claim.
+ *     no analytics or advertising script is loaded anywhere. lib/track.ts does
+ *     mention gtag and fbq, but only to call them *if* a pixel is present —
+ *     with none installed it is a no-op and sets nothing. The day a Google or
+ *     Meta pixel is added, this notice and a consent banner must be updated
+ *     in the same change.
  *
  * ── What still needs a human ───────────────────────────────────────────────
  *

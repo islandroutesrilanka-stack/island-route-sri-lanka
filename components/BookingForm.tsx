@@ -933,7 +933,7 @@ export default function BookingForm({
                           step 02, which every mode now sees. What stays here is
                           the caveat only this mode needs: most of the options
                           above are single runs, and someone picking "Airport
-                          Transfer" must not read US$80 as their fare to
+                          Transfer" must not read US$85 as their fare to
                           Colombo. */}
                       <div className="mt-6 border border-ink/15 bg-white/50 p-5 md:p-6">
                         <p className="eyebrow text-copper-deep">
@@ -1013,6 +1013,12 @@ export default function BookingForm({
                       }`}
                     >
                       {r.label}
+                    </span>
+                    <span className="mt-1 text-[12px] uppercase tracking-[0.12em] text-ink/65">
+                      {r.pax}
+                      {r.highlight && (
+                        <span className="text-copper-deep"> · {r.highlight}</span>
+                      )}
                     </span>
                     {/* whitespace-nowrap: this column is ~180px wide inside the
                         /book layout, and the price broke mid-number without

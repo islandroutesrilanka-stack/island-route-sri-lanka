@@ -11,7 +11,8 @@
  * and the markup are identical, which is the point.
  */
 import Link from "next/link";
-import { ArrowRight, Check, Info } from "lucide-react";
+import { ArrowRight, Check, Info, Leaf, MessageCircle } from "lucide-react";
+import { waLink } from "@/lib/site";
 import {
   dayRates,
   money,
@@ -20,6 +21,7 @@ import {
   serviceScope,
   transportInclusions,
   tripDays,
+  vehicleWaMessage,
 } from "@/lib/pricing";
 
 type Tone = "light" | "dark";
@@ -109,11 +111,14 @@ export function RateCards({
   tone = "light",
   className = "",
   layout = "auto",
+  cta = true,
 }: {
   tone?: Tone;
   className?: string;
   /** "auto" goes two-up from the `sm` breakpoint; "stack" never does. */
   layout?: "auto" | "stack";
+  /** A prefilled WhatsApp quote link on each card. */
+  cta?: boolean;
 }) {
   const c = t(tone);
   return (
@@ -123,10 +128,30 @@ export function RateCards({
       >
         {dayRates.map((r) => (
           <div
-            key={r.label}
-            className={`border ${c.border} ${c.panel} p-6 md:p-7`}
+            key={r.id}
+            className={`flex flex-col border p-6 md:p-7 ${
+              r.highlight
+                ? tone === "dark"
+                  ? "border-copper-light/50 bg-copper-light/[0.07]"
+                  : "border-copper-deep/40 bg-copper-light/15"
+                : `${c.border} ${c.panel}`
+            }`}
           >
-            <p className={`eyebrow ${c.accent}`}>{r.label}</p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className={`eyebrow ${c.accent}`}>{r.label}</p>
+              <span className={`text-[12px] uppercase tracking-[0.12em] ${c.muted}`}>
+                {r.pax}
+              </span>
+            </div>
+            {r.highlight && (
+              <p
+                className={`mt-3 inline-flex w-fit items-center gap-1.5 text-[12px] uppercase tracking-[0.14em] ${
+                  "bg-copper-light text-ink"
+                } px-2.5 py-1`}
+              >
+                <Leaf size={13} aria-hidden /> {r.highlight}
+              </p>
+            )}
             <p
               className={`h-display mt-3 whitespace-nowrap text-4xl ${c.heading} md:text-5xl`}
             >
@@ -138,13 +163,25 @@ export function RateCards({
             <p className={`mt-3 text-[15px] leading-relaxed ${c.body}`}>
               {r.suits}
             </p>
+            {cta && (
+              <a
+                href={waLink(vehicleWaMessage(r))}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-source={`rate-card:${r.id}`}
+                className={`link-line mt-auto inline-flex min-h-[44px] items-center gap-2 pt-4 text-[12px] uppercase tracking-[0.16em] ${c.accent}`}
+              >
+                <MessageCircle size={15} aria-hidden /> Quote the {r.label.split(" /")[0]} on WhatsApp
+              </a>
+            )}
           </div>
         ))}
       </div>
-      {/* The unit, said once beneath both cards rather than twice inside them. */}
+      {/* The unit, said once beneath the cards rather than inside each. */}
       <p className={`mt-4 text-[13px] leading-relaxed ${c.muted}`}>
-        Rates are {rateBasis}. Larger vehicles — the SUV, mini coach and safari
-        jeep — are quoted per route.
+        Rates are {rateBasis}, with fuel, highway tolls, parking and the
+        driver&apos;s meals and accommodation included. The mini coach and
+        safari jeep are quoted per route.
       </p>
     </div>
   );

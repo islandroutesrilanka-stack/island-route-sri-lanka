@@ -4,6 +4,7 @@ import { Plane, Waves, Snowflake, Clock, Luggage, ShieldCheck } from "lucide-rea
 import { PageHeader, CTABand } from "@/components/ui";
 import { RateCards, ScopeNote } from "@/components/patterns/TransportRates";
 import FaqPreview from "@/components/patterns/FaqPreview";
+import WhyBookDirect from "@/components/patterns/WhyBookDirect";
 import {
   JsonLd,
   WaButton,
@@ -91,14 +92,14 @@ const promises = [
   [Snowflake, "Air-conditioned, insured", "Late-model cars and vans, maintained and matched to your group and luggage."],
   [Waves, "Room for boards", "The high-roof KDH van carries up to 8 guests with surfboards inside, out of the sun and the rain."],
   [Clock, "Any hour, any day", "Flights land at all hours, and so do we. Late-night and early-morning flights are routine."],
-  [Luggage, "Fixed price, per vehicle", "One price for the car or van, not per person, with expressway tolls and parking inside it. Agreed on WhatsApp before you fly, with nothing added on the day."],
+  [Luggage, "Fixed price, per vehicle", "One price per vehicle, not per person, with expressway tolls and parking inside it. Agreed on WhatsApp before you fly, with nothing added on the day."],
   [ShieldCheck, "English-speaking driver", "A professional host at the wheel, who can stop for SIM cards, cash or a first kottu on the way."],
 ] as const;
 
 const faqs = [
   {
     q: "How much is a taxi from Colombo Airport to Weligama, Mirissa or Galle?",
-    a: `Airport transfers are a fixed price per vehicle, not per person, and depend on the town and on whether you need the car (up to 3 adults) or the van (up to 8 guests, with boards). Expressway tolls and parking are included, so the figure we confirm on WhatsApp — usually within hours — is the figure you pay. If you keep the driver for the days that follow, our rates are US$${dayRates[0].usdPerDay} a day for the car and US$${dayRates[1].usdPerDay} for the van, all transport costs included.`,
+    a: `Airport transfers are a fixed price per vehicle, not per person, and depend on the town and on which vehicle you need — a sedan for up to 3, an SUV for up to 5, the KDH van for up to 8 with boards, or the BYD electric. Expressway tolls and parking are included, so the figure we confirm on WhatsApp — usually within hours — is the figure you pay. If you keep the driver for the days that follow, our all-inclusive daily rates are ${dayRates.map((r) => `US$${r.usdPerDay} for the ${r.label} (${r.pax})`).join(", ")}.`,
   },
   {
     q: "How long does it take from Colombo Airport to the South Coast?",
@@ -147,6 +148,8 @@ export default function SouthCoastAirportTransfersPage() {
           "@type": "Offer",
           name: r.label,
           description: r.suits,
+          price: r.usdPerDay,
+          priceSpecification: { "@type": "UnitPriceSpecification", price: r.usdPerDay, priceCurrency: "USD", unitText: "DAY" },
           priceCurrency: "USD",
           availability: "https://schema.org/InStock",
           url,
@@ -226,6 +229,8 @@ export default function SouthCoastAirportTransfersPage() {
         </div>
       </section>
 
+      <WhyBookDirect source="why-direct:airport-transfers" />
+
       <FaqPreview faqs={faqs} />
 
       <RelatedLinks
@@ -254,7 +259,7 @@ export default function SouthCoastAirportTransfersPage() {
 
       <CTABand
         title="Landing soon?"
-        body="Send your flight number and the town you're heading to. We'll reply with a fixed price for the car or the van — no forms, no pressure."
+        body="Send your flight number and the town you're heading to. We'll reply with a fixed price for the right vehicle — no forms, no pressure."
       />
     </>
   );

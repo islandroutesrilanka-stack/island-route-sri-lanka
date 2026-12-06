@@ -4,9 +4,10 @@ import { ArrowRight } from "lucide-react";
 import { PageHeader, CTABand } from "@/components/ui";
 import { TripCost, InclusionList } from "@/components/patterns/TransportRates";
 import FaqPreview from "@/components/patterns/FaqPreview";
+import WhyBookDirect from "@/components/patterns/WhyBookDirect";
 import { JsonLd, WaButton, SecondaryLink, RelatedLinks, breadcrumb, provider } from "@/components/patterns/Landing";
 import { siteUrl } from "@/lib/site";
-import { dayRates } from "@/lib/pricing";
+import { dayRates, rateById, lowestDayRate } from "@/lib/pricing";
 import { ogDefault } from "@/lib/media/registry";
 import { clampDesc } from "@/lib/seo";
 
@@ -16,7 +17,7 @@ const PATH = "/winter-sun-tour-7-days";
 const DAYS = 7;
 const TITLE = "7-Day Sri Lanka Itinerary with Private Driver";
 const DESCRIPTION = clampDesc(
-  `A 7-day Sri Lanka itinerary with your own driver for December to April: Sigiriya, Kandy, the Kandy to Ella train, a Yala safari and the South Coast. US$${dayRates[0].usdPerDay * DAYS} per car for the week, tolls and fuel included.`,
+  `A 7-day Sri Lanka itinerary with your own driver for December to April: Sigiriya, Kandy, the Kandy to Ella train, a Yala safari and the South Coast. From US$${rateById("car").usdPerDay * DAYS} per vehicle for the week, tolls and fuel included.`,
 );
 
 export const metadata: Metadata = {
@@ -84,12 +85,12 @@ const itinerary = [
   },
 ];
 
-const MESSAGE = `Hi Island Route! I'm interested in the 7-Day Winter Sun Tour (Airport → Sigiriya → Kandy → Ella → Yala → South Coast).\n\nArrival date:\nGuests:\nCar or van:\nHelp with hotels (yes / no):`;
+const MESSAGE = `Hi Island Route! I'm interested in the 7-Day Winter Sun Tour (Airport → Sigiriya → Kandy → Ella → Yala → South Coast).\n\nArrival date:\nGuests:\nVehicle (sedan / SUV / KDH van / BYD electric):\nHelp with hotels (yes / no):`;
 
 const faqs = [
   {
     q: "How much does the 7-day Winter Sun tour cost?",
-    a: `Private transport for the full seven days is US$${dayRates[0].usdPerDay * DAYS} in the car (US$${dayRates[0].usdPerDay} a day, up to 3 adults) or US$${dayRates[1].usdPerDay * DAYS} in the van (US$${dayRates[1].usdPerDay} a day, up to 8 guests) — per vehicle, not per person, with fuel, tolls, parking and the driver's accommodation and meals included. Hotels, entrance tickets, the train fare and the safari jeep are separate, and we can quote any of them alongside.`,
+    a: `Private transport for the full seven days is ${dayRates.map((r) => `US$${r.usdPerDay * DAYS} in the ${r.label} (US$${r.usdPerDay} a day, ${r.pax})`).join(", ")} — per vehicle, not per person, with fuel, tolls, parking and the driver's accommodation and meals included. Hotels, entrance tickets, the train fare and the safari jeep are separate, and we can quote any of them alongside.`,
   },
   {
     q: "Is 7 days enough for Sri Lanka?",
@@ -158,7 +159,7 @@ export default function WinterSunTourPage() {
         eyebrow="7-day itinerary · private driver · December to April"
         title="The Winter Sun tour: rock, rails, leopards, then the beach"
         intro="A 7-day Sri Lanka itinerary with one private driver, the whole island in the right order — up to Sigiriya, through Kandy and the tea hills on the train to Ella, down to Yala for leopards, and out onto the South Coast for the last of it."
-        note={`From US$${dayRates[0].usdPerDay} a day per vehicle, all transport costs included. Hotels not included.`}
+        note={`From US$${lowestDayRate} a day per vehicle, all transport costs included. Hotels not included.`}
         slot="header-tours"
       />
 
@@ -211,6 +212,8 @@ export default function WinterSunTourPage() {
           <InclusionList className="mt-10" columns={2} />
         </div>
       </section>
+
+      <WhyBookDirect source="why-direct:winter-sun" tone="sand" />
 
       <FaqPreview faqs={faqs} />
 

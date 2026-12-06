@@ -17,17 +17,20 @@
  * shows "quoted per route", never a price — so if a slug is edited in the CMS
  * the site stops quoting rather than quoting something wrong.
  *
- * ── Why only two rates ────────────────────────────────────────────────────
+ * ── Why four rates ────────────────────────────────────────────────────────
  *
- * Two are published because two were set: a car and a van. The SUV, the mini
- * coach and the safari jeep are quoted per route, because inventing a number
- * for them would be worse than the honest absence of one. Add a tier below when
- * a rate actually exists.
+ * Four are published because four were set: sedan, SUV / mini van, KDH van and
+ * the BYD electric. The mini coach and the safari jeep are still quoted per
+ * route, because inventing a number for them would be worse than the honest
+ * absence of one. Add a tier below when a rate actually exists.
+ *
+ * Order matters: cards render in array order, so it runs cheapest first, with
+ * the eco upgrade last where it reads as an upgrade rather than the default.
  */
 
 /* ------------------------------- Day rates -------------------------------- */
 
-export type RateId = "car" | "van";
+export type RateId = "car" | "suv" | "van" | "byd";
 
 export type DayRate = {
   /**
@@ -43,30 +46,53 @@ export type DayRate = {
   suits: string;
   /** Fleet slugs this rate covers. Anything not listed is quoted per route. */
   vehicleSlugs: string[];
+  /** Guest range, short, for card chips and WhatsApp templates ("1–3 guests"). */
+  pax: string;
+  /** Marks the eco upgrade so cards can set it apart. */
+  highlight?: string;
 };
 
 export const dayRates: DayRate[] = [
   {
     id: "car",
-    label: "Car / Sedan",
-    usdPerDay: 80,
+    label: "Sedan Car",
+    usdPerDay: 85,
+    pax: "1–3 guests",
     suits:
       "Couples, solo travellers and young families — up to 3 adults, or 2 adults with up to 3 children, with luggage.",
     vehicleSlugs: ["executive-sedan"],
   },
   {
+    id: "suv",
+    label: "SUV / Mini Van",
+    usdPerDay: 95,
+    pax: "1–5 guests",
+    suits: "Families and friends who want more room and luggage space — up to 5 guests.",
+    vehicleSlugs: ["premium-suv"],
+  },
+  {
     id: "van",
-    label: "Van / KDH",
+    label: "KDH High-Roof Van",
     usdPerDay: 120,
-    suits: "Families and small groups, up to 8 guests with room for boards.",
+    pax: "1–8 guests",
+    suits: "Families, groups and surfers — up to 8 guests, with surfboards inside.",
     vehicleSlugs: ["high-roof-van"],
+  },
+  {
+    id: "byd",
+    label: "BYD Electric / Hybrid",
+    usdPerDay: 120,
+    pax: "1–3 guests",
+    highlight: "Eco-luxury upgrade",
+    suits: "A modern, near-silent electric or hybrid ride for up to 3 guests — the quiet, lower-emission way round the island.",
+    vehicleSlugs: ["byd-electric"],
   },
 ];
 
 /**
  * The unit the rate is quoted in, stated wherever a rate appears.
  *
- * "$80 a day" is ambiguous in a market where per-person pricing is common, and
+ * "$85 a day" is ambiguous in a market where per-person pricing is common, and
  * the ambiguity always resolves against us — a guest who assumed per-person
  * feels overcharged the moment they read the quote. It is one line; it is
  * cheaper to repeat it than to explain it later.
@@ -77,7 +103,7 @@ export const rateBasis = "per vehicle, per day — not per person";
 export const rateForVehicle = (slug: string): DayRate | null =>
   dayRates.find((r) => r.vehicleSlugs.includes(slug)) ?? null;
 
-/** The lowest published rate, for "from US$80" lines. */
+/** The lowest published rate, for "from US$85" lines. */
 export const lowestDayRate = Math.min(...dayRates.map((r) => r.usdPerDay));
 
 export const money = (n: number) => `US$${n.toLocaleString("en-US")}`;
@@ -259,3 +285,13 @@ export const packageStance = {
   body: "Every journey here is a real, drivable itinerary we would happily run tomorrow — take it exactly as written, stretch it, or lift two days out of it. What we don't do is sell it at a shelf price, because the biggest number in any package is the hotels, and those move by season and by how far ahead you book. So you pay for the one thing we control: the vehicle and the chauffeur, by the day, all in.",
   cta: "Price this as a private trip",
 } as const;
+
+/**
+ * The prefilled WhatsApp message for one vehicle tier.
+ *
+ * Every rate card and fleet card opens WhatsApp with this already written, so
+ * the guest only fills in dates and numbers. The tier and the rate are restated
+ * in the message so the planner sees what the guest was looking at.
+ */
+export const vehicleWaMessage = (r: DayRate): string =>
+  `Hi Island Route! I'd like a quote for the ${r.label} (${r.pax}, ${money(r.usdPerDay)}/day all-inclusive).\n\nDates:\nGuests:\nPickup (airport / hotel):\nRoute or places to visit:`;

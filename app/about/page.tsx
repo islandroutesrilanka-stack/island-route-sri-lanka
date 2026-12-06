@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Users, Briefcase, Check } from "lucide-react";
+import { Users, Briefcase, Check, MessageCircle } from "lucide-react";
 import {
   PageHeader,
   CTABand,
@@ -12,7 +12,7 @@ import Img from "@/components/media/Img";
 import EmptyState from "@/components/patterns/EmptyState";
 import { Reveal } from "@/components/motion";
 import { getFleet, getReviews } from "@/lib/data";
-import { rateForVehicle } from "@/lib/pricing";
+import { rateForVehicle, vehicleWaMessage } from "@/lib/pricing";
 import { seating } from "@/lib/content";
 import { RateBadge, InclusionList } from "@/components/patterns/TransportRates";
 import { fromCmsUrl } from "@/lib/media/registry";
@@ -275,6 +275,23 @@ export default async function AboutPage() {
                       >
                         Book this vehicle
                       </Link>
+                      <a
+                        href={waLink(
+                          rateForVehicle(v.slug)
+                            ? vehicleWaMessage(rateForVehicle(v.slug)!)
+                            : `Hi Island Route! I'd like a quote for the ${v.name}.
+
+Dates:
+Guests:
+Route:`,
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-wa-source={`fleet:${v.slug}`}
+                        className="link-line ml-0 mt-4 inline-flex min-h-[44px] items-center gap-2 text-[12px] uppercase tracking-[0.16em] text-copper-deep sm:ml-6"
+                      >
+                        <MessageCircle size={15} aria-hidden /> Quote on WhatsApp
+                      </a>
                     </div>
                   </div>
                 </Reveal>

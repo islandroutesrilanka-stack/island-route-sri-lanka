@@ -4,9 +4,10 @@ import { ArrowRight, Clock, MapPin } from "lucide-react";
 import { PageHeader, CTABand } from "@/components/ui";
 import { RateCards } from "@/components/patterns/TransportRates";
 import FaqPreview from "@/components/patterns/FaqPreview";
+import WhyBookDirect from "@/components/patterns/WhyBookDirect";
 import { JsonLd, WaButton, SecondaryLink, RelatedLinks, breadcrumb, provider } from "@/components/patterns/Landing";
 import { siteUrl, waLink } from "@/lib/site";
-import { dayRates } from "@/lib/pricing";
+import { dayRates, rateById } from "@/lib/pricing";
 import { ogDefault } from "@/lib/media/registry";
 import { clampDesc } from "@/lib/seo";
 
@@ -46,7 +47,7 @@ type Trip = {
 };
 
 const ask = (trip: string) =>
-  `Hi Island Route! I'm staying on the South Coast and would like a quote for a private ${trip}.\n\nStaying at (hotel / town):\nDate:\nGuests:\nCar or van:`;
+  `Hi Island Route! I'm staying on the South Coast and would like a quote for a private ${trip}.\n\nStaying at (hotel / town):\nDate:\nGuests:\nVehicle (sedan / SUV / KDH van / BYD electric):`;
 
 const trips: Trip[] = [
   {
@@ -103,7 +104,7 @@ const faqs = [
   },
   {
     q: "How is a day trip priced?",
-    a: `The vehicle and driver are a fixed daily rate — US$${dayRates[0].usdPerDay} for the car (up to 3 adults) or US$${dayRates[1].usdPerDay} for the van (up to 8 guests), per vehicle, not per person, with fuel, tolls, parking and the driver's costs included. Safari jeeps and park entrance tickets are not part of the vehicle rate: we quote them alongside it at the current park price, so you get one total on WhatsApp before you confirm.`,
+    a: `The vehicle and driver are a fixed daily rate — ${dayRates.map((r) => `US$${r.usdPerDay} for the ${r.label} (${r.pax})`).join(", ")}, per vehicle, not per person, with fuel, tolls, parking and the driver's costs included. Safari jeeps and park entrance tickets are not part of the vehicle rate: we quote them alongside it at the current park price, so you get one total on WhatsApp before you confirm.`,
   },
   {
     q: "Yala or Udawalawe?",
@@ -135,12 +136,12 @@ export default function SouthCoastDayTripsPage() {
           offers: {
             "@type": "Offer",
             priceCurrency: "USD",
-            price: dayRates[0].usdPerDay,
+            price: rateById("car").usdPerDay,
             availability: "https://schema.org/InStock",
             url,
             priceSpecification: {
               "@type": "UnitPriceSpecification",
-              price: dayRates[0].usdPerDay,
+              price: rateById("car").usdPerDay,
               priceCurrency: "USD",
               unitCode: "DAY",
               description:
@@ -233,7 +234,7 @@ export default function SouthCoastDayTripsPage() {
             </p>
             <div className="mt-7">
               <WaButton
-                message={"Hi Island Route! I'm on the South Coast and interested in a 2-day Ella + Yala loop.\n\nStaying at:\nDates:\nGuests:\nCar or van:"}
+                message={"Hi Island Route! I'm on the South Coast and interested in a 2-day Ella + Yala loop.\n\nStaying at:\nDates:\nGuests:\nVehicle (sedan / SUV / KDH van / BYD electric):"}
                 label="Quote the 2-day loop"
               />
             </div>
@@ -243,6 +244,8 @@ export default function SouthCoastDayTripsPage() {
           </div>
         </div>
       </section>
+
+      <WhyBookDirect source="why-direct:day-trips" tone="sand" />
 
       <FaqPreview faqs={faqs} />
 

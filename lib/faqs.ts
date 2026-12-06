@@ -41,7 +41,7 @@ export type FaqGroup = {
 
 const pricing: Faq = {
   q: "How does pricing work?",
-  a: "You pay by the day for the vehicle and chauffeur — US$80 a day for a car, US$120 for a van, per vehicle rather than per person, with fuel, tolls, parking and the driver's own costs already inside it. There is no fixed package price on top, because accommodation moves by season and by how early you book, and we would rather you chose your own. If you'd like us to shortlist hotels along your route and quote them, tick the box on the booking form.",
+  a: "You pay by the day for the vehicle and chauffeur — US$85 a day for a sedan, US$95 for an SUV or mini van, US$120 for the KDH high-roof van or the BYD electric, per vehicle rather than per person, with fuel, tolls, parking and the driver's own costs already inside it. There is no fixed package price on top, because accommodation moves by season and by how early you book, and we would rather you chose your own. If you'd like us to shortlist hotels along your route and quote them, tick the box on the booking form.",
 };
 
 const perVehicle: Faq = {

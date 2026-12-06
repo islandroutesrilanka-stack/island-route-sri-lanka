@@ -32,14 +32,18 @@ export function WaButton({
   message,
   label = "Get a fixed quote on WhatsApp",
   dark = false,
+  source,
 }: {
   message: string;
   label?: string;
   dark?: boolean;
+  /** Names the CTA in the WhatsApp click event (see components/WhatsAppTracker). */
+  source?: string;
 }) {
   return (
     <a
       href={waLink(message)}
+      data-wa-source={source}
       target="_blank"
       rel="noopener noreferrer"
       className={
@@ -99,6 +103,7 @@ export function RouteList({
           <div className="md:col-span-3 md:text-right">
             <a
               href={waLink(messageFor(r.to))}
+              data-wa-source={`route:${r.to}`}
               target="_blank"
               rel="noopener noreferrer"
               className="link-line inline-flex min-h-[44px] items-center gap-2 text-[13px] uppercase tracking-[0.16em] text-copper-deep"

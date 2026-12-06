@@ -11,9 +11,10 @@
  * the business. Names and capacities are honest; a borrowed photograph is not.
  */
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
+import { waLink } from "@/lib/site";
 import { seating, type Vehicle } from "@/lib/content";
-import { lowestDayRate, money, rateForVehicle } from "@/lib/pricing";
+import { lowestDayRate, money, rateForVehicle, vehicleWaMessage } from "@/lib/pricing";
 
 export default function FleetStrip({ fleet }: { fleet: Vehicle[] }) {
   const shown = fleet.slice(0, 3);
@@ -52,7 +53,7 @@ export default function FleetStrip({ fleet }: { fleet: Vehicle[] }) {
             <p className="mt-1.5 text-[12px] uppercase tracking-[0.14em] text-sand/65">
               {seating(v)}{v.luggage ? ` · ${v.luggage}` : ""}
             </p>
-            {/* Only the two published tiers carry a number here. A vehicle
+            {/* Only the published tiers carry a number here. A vehicle
                 quoted per route says so, rather than showing nothing — an
                 absent price on a card beside two priced ones reads as an
                 oversight. */}
@@ -61,6 +62,23 @@ export default function FleetStrip({ fleet }: { fleet: Vehicle[] }) {
                 ? `${money(rateForVehicle(v.slug)!.usdPerDay)} / day`
                 : "Quoted per route"}
             </p>
+            <a
+              href={waLink(
+                rateForVehicle(v.slug)
+                  ? vehicleWaMessage(rateForVehicle(v.slug)!)
+                  : `Hi Island Route! I'd like a quote for the ${v.name}.
+
+Dates:
+Guests:
+Route:`,
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-source={`fleet-strip:${v.slug}`}
+              className="link-line mt-3 inline-flex min-h-[44px] w-fit items-center gap-2 text-[12px] uppercase tracking-[0.16em] text-sand/80 hover:text-copper-light"
+            >
+              <MessageCircle size={14} aria-hidden /> Quote on WhatsApp
+            </a>
           </li>
         ))}
       </ul>

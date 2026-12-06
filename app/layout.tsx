@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import WhatsAppTracker from "@/components/WhatsAppTracker";
 import { siteUrl, socialProfiles } from "@/lib/site";
 import { ogDefault } from "@/lib/images";
 import { getSettings } from "@/lib/data";
@@ -240,6 +241,7 @@ export default async function RootLayout({
         <main id="main">{children}</main>
         <Footer />
         <WhatsAppFloat />
+        <WhatsAppTracker />
       </body>
     </html>
   );
