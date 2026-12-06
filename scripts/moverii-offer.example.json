@@ -1,0 +1,107 @@
+{
+  "_readme": [
+    "Example config for scripts/moverii-fill.mjs, with the December–April listings from MOVERII_OFFERS.md: Offer 1 (Winter Sun, 7 days) in general / itinerary / dates / accommodation / prices / host, and Offer 2 (South Coast Surf, Safari & Ella Explorer, 6 days) in the surf-* sections. Accommodation and host are shared. The Arugam Bay offer is parked for May–September and isn't included.",
+    "Copy it to moverii-offer.json in the project root (gitignored) and edit there.",
+    "The labels below are guesses. Run `node scripts/moverii-fill.mjs --scan` on each Moverii section first, then change each \"label\" to the exact text the scan shows, or use a \"selector\" from the scan instead.",
+    "Date format: an <input type=date> needs YYYY-MM-DD. A text date picker may want DD.MM.YYYY. Match whatever the scan shows. If Moverii rejects a start date in the past, use tomorrow's date.",
+    "Prices are left out on purpose. Enter them by hand once you know Moverii's commission and currency (see 'Prices & Extras' in MOVERII_OFFERS.md).",
+    "Never put contact details (phone, WhatsApp, email, website) in any value. The script warns if it sees one."
+  ],
+  "sections": {
+    "general": [
+      { "label": "Title", "value": "Sri Lanka in 7 Days: Private Driver Tour, Sigiriya to the South Coast" },
+      { "label": "Subtitle", "value": "Rock fortress, tea train, leopards and beach, in your own car" },
+      {
+        "label": "Description",
+        "value": "Your own air-conditioned car and English-speaking driver for a week, from the moment you land. This is the classic loop: the Sigiriya rock fortress at sunrise, Kandy's Temple of the Tooth, the famous tea-country train to Ella, a dawn leopard safari in Yala, and the beach on the South Coast. It runs in the dry, sunny months on the south and west of the island.\n\nOne price per vehicle, not per person, with fuel, tolls, parking and the driver's food and lodging included. Your luggage stays in the car while you explore. Stop wherever you like, and change the plan as you go: an extra night in Ella or a second beach day is easy."
+      },
+      {
+        "label": "Highlights",
+        "value": "Sunrise climb of Sigiriya Rock Fortress\nPainted cave temples of Dambulla\nTemple of the Sacred Tooth Relic, Kandy\nKandy to Ella train while your driver takes the luggage ahead\nNine Arch Bridge and Little Adam's Peak, Ella\nDawn leopard safari in Yala National Park\nBeach finale on the South Coast (Mirissa, Weligama or Galle)"
+      }
+    ],
+    "itinerary": [
+      { "label": "Day title", "nth": 0, "value": "Arrival → Sigiriya" },
+      { "label": "Day description", "nth": 0, "value": "Your driver meets you at arrivals at Colombo Airport (CMB) and drives you north into the Cultural Triangle. Evening at leisure beneath the rock." },
+      { "label": "Day title", "nth": 1, "value": "Sigiriya & Dambulla" },
+      { "label": "Day description", "nth": 1, "value": "A sunrise climb of Sigiriya before the heat, then the painted cave temples of Dambulla. Optional elephant safari at Minneriya in the late afternoon." },
+      { "label": "Day title", "nth": 2, "value": "Kandy" },
+      { "label": "Day description", "nth": 2, "value": "South through the spice gardens to the hill capital: the Temple of the Sacred Tooth Relic and an evening walk around Kandy Lake." },
+      { "label": "Day title", "nth": 3, "value": "Tea-country train → Ella" },
+      { "label": "Day description", "nth": 3, "value": "Ride the tea-country railway from Kandy to Ella. Your driver takes the luggage ahead by road and meets you at the station. Sunset from Little Adam's Peak." },
+      { "label": "Day title", "nth": 4, "value": "Ella → Yala" },
+      { "label": "Day description", "nth": 4, "value": "The Nine Arch Bridge in morning light and Rawana Falls, then down through the dry zone to the edge of Yala National Park." },
+      { "label": "Day title", "nth": 5, "value": "Yala safari → South Coast" },
+      { "label": "Day description", "nth": 5, "value": "A dawn game drive in leopard country, then west along the coast to Mirissa, Weligama or Galle." },
+      { "label": "Day title", "nth": 6, "value": "Beach → Departure" },
+      { "label": "Day description", "nth": 6, "value": "A last swim, then the expressway back to the airport. Or stay on at the beach, and we collect you when you're ready." }
+    ],
+    "dates": [
+      { "label": "Start date", "type": "date", "value": "2026-12-01" },
+      { "label": "End date", "type": "date", "value": "2027-04-30" }
+    ],
+    "accommodation": [
+      {
+        "label": "Accommodation description",
+        "value": "Accommodation is not included, so you can choose your own stays and keep your loyalty points and cancellation terms with the hotel. We are happy to suggest and book places along the route, from family-run guesthouses to boutique hotels, priced on request."
+      }
+    ],
+    "prices": [
+      {
+        "label": "Included",
+        "value": "Private air-conditioned vehicle with English-speaking driver for 7 days\nAirport pickup and drop-off (Colombo, CMB)\nAll fuel, highway tolls and parking\nDriver's meals and accommodation\nBottled water in the car\nFlexible daily schedule, changeable on the road"
+      },
+      {
+        "label": "Not included",
+        "value": "Hotels (book your own, or ask us to arrange them)\nEntrance fees: Sigiriya, Dambulla, Temple of the Tooth\nYala safari jeep and park entry\nTrain tickets (Kandy to Ella)\nMeals and drinks\nTips (optional)"
+      }
+    ],
+    "surf-general": [
+      { "label": "Title", "value": "South Coast Surf, Safari & Ella Explorer (6 Days)" },
+      { "label": "Subtitle", "value": "Surf the south, track leopards in Yala, end in the tea hills of Ella" },
+      {
+        "label": "Description",
+        "value": "The South Coast in its season, with your own driver and a KDH high-roof van that carries surfboards inside, not strapped to the roof. Start with two days on the surf coast, at Weligama's beginner-friendly bay or the reef and point breaks around Ahangama, Mirissa and Hiriketiya. Your driver takes you to whichever spot suits the swell and your level.\n\nThen trade the beach for the wild: a jeep safari in Yala, leopard country, or in Udawalawe for elephants, before climbing into the cool tea hills of Ella for the Nine Arch Bridge and Little Adam's Peak. Your boards and bags stay locked in the van the whole way. One price per vehicle, not per person, with fuel, tolls, parking and the driver's food and lodging included."
+      },
+      {
+        "label": "Highlights",
+        "value": "KDH high-roof van with surfboards carried inside\nTwo surf days: Weligama, Ahangama, Mirissa or Hiriketiya\nYour driver picks the break that suits the swell and your level\nGalle Fort at sunset (optional)\nJeep safari in Yala (leopards) or Udawalawe (elephants)\nNine Arch Bridge and Little Adam's Peak, Ella\nAirport pickup and drop-off included"
+      }
+    ],
+    "surf-itinerary": [
+      { "label": "Day title", "nth": 0, "value": "Airport → South Coast" },
+      { "label": "Day description", "nth": 0, "value": "Your driver meets you at arrivals at Colombo Airport (CMB) with the boards loaded inside the van. About 2½–3½ hours down the expressway to Weligama, Mirissa or Hiriketiya. Evening surf or a swim." },
+      { "label": "Day title", "nth": 1, "value": "Surf day" },
+      { "label": "Day description", "nth": 1, "value": "Your driver takes you to the break that's working: Weligama Bay for beginners, the reefs around Ahangama, or Hiriketiya's sheltered bay. Afternoon session, or Galle Fort at sunset." },
+      { "label": "Day title", "nth": 2, "value": "Last surf → safari country" },
+      { "label": "Day description", "nth": 2, "value": "A dawn session, then about 2–2½ hours east to Tissamaharama on the edge of Yala, or inland to Udawalawe. Afternoon game drive, or the evening at leisure." },
+      { "label": "Day title", "nth": 3, "value": "Safari → Ella" },
+      { "label": "Day description", "nth": 3, "value": "A dawn jeep safari: leopards, sloth bears and elephants in Yala, or the big elephant herds of Udawalawe. Then about 2–3 hours up into the hills, past Rawana Falls, to Ella." },
+      { "label": "Day title", "nth": 4, "value": "Ella" },
+      { "label": "Day description", "nth": 4, "value": "The Nine Arch Bridge in morning light, the walk up Little Adam's Peak, and the tea country. Ride the train for a stop or two if you like; your driver meets you at the next station." },
+      { "label": "Day title", "nth": 5, "value": "Ella → Airport" },
+      { "label": "Day description", "nth": 5, "value": "About 5½–7 hours back to Colombo Airport, so an evening flight works best. Or add a night on the coast or near the airport on the way." }
+    ],
+    "surf-dates": [
+      { "label": "Start date", "type": "date", "value": "2026-12-01" },
+      { "label": "End date", "type": "date", "value": "2027-04-30" }
+    ],
+    "surf-prices": [
+      {
+        "label": "Included",
+        "value": "Private KDH high-roof van with English-speaking driver for 6 days\nSurfboards carried inside the van for the whole trip\nAirport pickup and drop-off (Colombo, CMB)\nTransfers between surf breaks on the South Coast\nAll fuel, highway tolls and parking\nDriver's meals and accommodation\nFlexible daily schedule, built around the swell"
+      },
+      {
+        "label": "Not included",
+        "value": "Hotels or surf camp (book your own, or ask us to arrange them)\nSurf lessons and board hire\nSafari jeep and park entry (Yala or Udawalawe)\nTrain tickets (optional)\nMeals and drinks\nTips (optional)"
+      }
+    ],
+    "host": [
+      { "label": "Company name", "value": "Island Route Sri Lanka" },
+      {
+        "label": "About",
+        "value": "Island Route Sri Lanka began with one driver, one well-loved car, and a belief that Sri Lanka deserved better than rushed bus tours. We are a locally owned team of professional, English-speaking drivers with a late-model, insured, air-conditioned fleet: sedans for couples, SUVs for families, and high-roof vans for groups and surfboards.\n\nWe price per vehicle, not per person, and the price we agree is the price you pay: fuel, tolls, parking and the driver's food and lodging are all included. Plans bend around you. Tired kids, a good swell or a festival spotted from the window all change the day, never the price. We work with family-run guesthouses, local guides and ethical wildlife operators, so your trip gives back to the island that hosts it."
+      }
+    ]
+  }
+}

@@ -36,3 +36,8 @@ gsc-credentials*.json
 
 # Per-machine Claude Code permissions (can capture command lines with keys in them).
 .claude/settings.local.json
+
+# Moverii fill helper: browser session, scan output and your own offer config.
+.moverii-profile/
+.moverii-scan.json
+moverii-offer.json
