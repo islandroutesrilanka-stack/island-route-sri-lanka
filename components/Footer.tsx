@@ -30,6 +30,9 @@ const lookAround: [label: string, href: string][] = [
   ["Reviews", "/about#reviews"],
   ["Our fleet", "/about#fleet"],
   ["Services", "/services"],
+  ["Airport to South Coast", "/south-coast-airport-transfers"],
+  ["South Coast day trips", "/south-coast-day-trips"],
+  ["7-day Winter Sun tour", "/winter-sun-tour-7-days"],
 ];
 
 const company: [label: string, href: string][] = [

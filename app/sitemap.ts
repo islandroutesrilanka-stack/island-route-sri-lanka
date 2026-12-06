@@ -79,6 +79,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/about",
     "/book",
     "/faq",
+    "/south-coast-airport-transfers",
+    "/south-coast-day-trips",
+    "/winter-sun-tour-7-days",
   ].map((p) => entry(p, "weekly", p === "" ? 1 : 0.8));
 
   return [

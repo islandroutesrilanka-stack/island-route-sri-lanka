@@ -30,6 +30,8 @@ import { Reveal } from "@/components/motion";
 import { getServices } from "@/lib/data";
 import type { Service } from "@/lib/content";
 import { waLink } from "@/lib/site";
+import { dayRates } from "@/lib/pricing";
+import { clampDesc } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -46,9 +48,10 @@ export const revalidate = 60;
   go — see the "Looking for the journeys themselves?" band below.
 */
 export const metadata: Metadata = {
-  title: "Transfers & Private Drivers",
-  description:
-    "Airport transfers, private driver hire, taxis, surf and hotel transfers, and custom-planned routes across Sri Lanka — fixed prices and professional English-speaking chauffeurs.",
+  title: "Sri Lanka Private Driver & Airport Taxi",
+  description: clampDesc(
+    `Hire a car with driver in Sri Lanka from US$${dayRates[0].usdPerDay} a day (van US$${dayRates[1].usdPerDay}), per vehicle, not per person. Fuel, tolls, parking and the driver's meals and lodging included. Colombo Airport taxis at any hour.`,
+  ),
   alternates: { canonical: "/services" },
 };
 
@@ -96,7 +99,7 @@ export default async function ServicesPage() {
       <PageHeader
         eyebrow="What we do"
         title="However you need to move, we drive it"
-        intro="Transport and private chauffeurs across Sri Lanka — from a midnight airport pickup to a fortnight with your own driver. One trusted team, one fixed price."
+        intro="A private car or van with an English-speaking driver, anywhere in Sri Lanka — from a midnight Colombo Airport pickup to a fortnight with your own chauffeur. Priced per vehicle, per day, with tolls and the driver's own costs included."
         slot="header-services"
       />
 
@@ -306,6 +309,16 @@ export default async function ServicesPage() {
                     "Travel by experience",
                     "Start from what moves you — wildlife, surf, tea country — and we build the route.",
                     "/experiences",
+                  ],
+                  [
+                    "Airport to the South Coast",
+                    "Colombo Airport to Galle, Weligama, Mirissa or Hiriketiya — drive times, vans for boards, and a quote in one tap.",
+                    "/south-coast-airport-transfers",
+                  ],
+                  [
+                    "Day trips from the beach",
+                    "Yala leopards, Udawalawe elephants or Ella's Nine Arch Bridge, with pickup from your South Coast hotel.",
+                    "/south-coast-day-trips",
                   ],
                 ].map(([title, body, href], i) => (
                   <Reveal key={href} index={i}>
