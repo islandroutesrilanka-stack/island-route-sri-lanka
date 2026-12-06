@@ -16,7 +16,7 @@ export const revalidate = 60;
 const PATH = "/south-coast-day-trips";
 const TITLE = "Yala Safari Day Trip from Mirissa & Galle";
 const DESCRIPTION = clampDesc(
-  "Private Yala safari day trips from Mirissa, Weligama and Galle, Udawalawe elephants, Ella, or a safari on the way to Ella. Hotel pickup, priced per vehicle, quoted on WhatsApp.",
+  "Private Yala safari day trips from Mirissa, Weligama and Galle, plus Udawalawe elephants and Ella. Hotel pickup, priced per vehicle, quoted on WhatsApp.",
 );
 
 export const metadata: Metadata = {

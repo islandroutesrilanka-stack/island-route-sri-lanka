@@ -25,7 +25,7 @@ export const revalidate = 60;
 const PATH = "/south-coast-airport-transfers";
 const TITLE = "Colombo Airport to South Coast Private Taxi";
 const DESCRIPTION = clampDesc(
-  "Private taxi from Colombo Airport (CMB) to Galle, Unawatuna, Ahangama, Weligama, Mirissa and Hiriketiya. Car or surfboard van with driver, tolls included, one fixed price, any hour.",
+  "Private taxi from Colombo Airport (CMB) to Galle, Unawatuna, Ahangama, Weligama, Mirissa and Hiriketiya. Car or surfboard van, tolls included, fixed price.",
 );
 
 export const metadata: Metadata = {

@@ -17,7 +17,7 @@ const PATH = "/winter-sun-tour-7-days";
 const DAYS = 7;
 const TITLE = "7-Day Sri Lanka Itinerary with Private Driver";
 const DESCRIPTION = clampDesc(
-  `A 7-day Sri Lanka itinerary with your own driver for December to April: Sigiriya, Kandy, the Kandy to Ella train, a Yala safari and the South Coast. From US$${rateById("car").usdPerDay * DAYS} per vehicle for the week, tolls and fuel included.`,
+  `7-day Sri Lanka itinerary with your own driver, Dec to Apr: Sigiriya, Kandy, the Ella train, Yala and the South Coast. From US$${rateById("car").usdPerDay * DAYS} per vehicle, all in.`,
 );
 
 export const metadata: Metadata = {

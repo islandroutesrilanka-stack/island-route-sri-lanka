@@ -24,3 +24,15 @@ photo-candidates/
 
 # Local photo-release review sheet: absolute paths to one machine.
 photography-review.html
+
+# Google Search Console service-account key (scripts/gsc-index.mjs). Never commit.
+gsc-credentials.json
+gsc-credentials*.json
+
+# Any env file except the committed template.
+.env
+.env.*
+!.env.example
+
+# Per-machine Claude Code permissions (can capture command lines with keys in them).
+.claude/settings.local.json
