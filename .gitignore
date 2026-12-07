@@ -41,3 +41,8 @@ gsc-credentials*.json
 .moverii-profile/
 .moverii-scan.json
 moverii-offer.json
+
+# GetYourGuide fill helper: browser session, scan output and your own product config.
+.gyg-profile/
+.gyg-scan.json
+gyg-product.json

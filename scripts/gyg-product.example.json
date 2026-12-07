@@ -1,0 +1,143 @@
+{
+  "_readme": [
+    "Example config for scripts/gyg-fill.mjs, with the three December–April day tours from GETYOURGUIDE_PRODUCTS.md. Product 1 (Udawalawe & Ella) is in the p1-* sections, Product 2 (Galle, turtles & Madu River) in p2-*, Product 3 (Sigiriya & Dambulla) in p3-*.",
+    "Copy it to gyg-product.json in the project root (gitignored) and edit there.",
+    "The labels below are guesses. Run `node scripts/gyg-fill.mjs --scan` on each step of the GetYourGuide product form first, then change each \"label\" to the exact text the scan shows, or use a \"selector\" from the scan instead.",
+    "Lists (highlights, inclusions, exclusions, itinerary stops) are written as one field per row, picked with \"nth\". The script never clicks buttons, so click \"Add\" yourself until there are enough empty rows, then run the section. If the scan shows a single text box for a list instead, replace the rows with one field whose value joins the lines with \\n.",
+    "Keywords, categories, durations, the pickup map and photos are pickers or tag inputs that need clicks or Enter. Do those by hand from GETYOURGUIDE_PRODUCTS.md.",
+    "Prices are left out on purpose. Enter them by hand from the pricing table in GETYOURGUIDE_PRODUCTS.md once you have confirmed your commission rate.",
+    "Never put contact details (phone, WhatsApp, email, website) in any value. GetYourGuide rejects them, and the script warns if it sees one."
+  ],
+  "sections": {
+    "p1-basics": [
+      { "label": "Title", "exact": true, "value": "From Galle/Mirissa: Udawalawe Safari & Ella Private Tour" },
+      { "label": "Short description", "value": "Leave the beach before dawn for a private jeep safari among Udawalawe's wild elephants, then climb into Ella's tea hills for the Nine Arch Bridge. Hotel pickup included." },
+      {
+        "label": "Full description",
+        "value": "Swap the beach for the wild and the hills in one big day, with your own air-conditioned car and English-speaking driver. We collect you from your hotel on the South Coast before dawn and head inland to Udawalawe National Park, where open grassland beneath the hills makes it one of the best places in Sri Lanka to watch wild elephants: family herds, bathing calves and lone bulls, plus water buffalo, crocodiles, peacocks and eagles.\n\nAfter a three-hour morning game drive in a private safari jeep, stop at the Elephant Transit Home if the timing suits. This government-run centre raises orphaned calves for release back into the wild, and you watch feeding time from a viewing platform, with no contact with the animals.\n\nThen the road climbs past Rawana Falls into the cool tea country of Ella. Walk through the tea to the Nine Arch Bridge, the colonial-era stone viaduct where trains cross the jungle valley, with time for lunch in the village before the drive back to the coast. It is a long day, about 13 to 14 hours from Mirissa, so it suits travellers who want both the safari and the hills without changing hotels. Prefer to stay in the hills? Choose the one-way option and end the day at your hotel in Ella."
+      }
+    ],
+    "p1-highlights": [
+      { "label": "Highlight", "nth": 0, "value": "Spot wild elephant herds on a private jeep safari in Udawalawe" },
+      { "label": "Highlight", "nth": 1, "value": "Watch orphaned calves at feeding time at the Elephant Transit Home" },
+      { "label": "Highlight", "nth": 2, "value": "Walk through tea country to Ella's Nine Arch Bridge" },
+      { "label": "Highlight", "nth": 3, "value": "Stop at Rawana Falls on the winding road into the hills" },
+      { "label": "Highlight", "nth": 4, "value": "Travel in your own air-conditioned car with an English-speaking driver" }
+    ],
+    "p1-inclusions": [
+      { "label": "Inclusion", "nth": 0, "value": "Hotel pickup and drop-off on the South Coast (Galle to Hiriketiya)" },
+      { "label": "Inclusion", "nth": 1, "value": "Private air-conditioned vehicle with English-speaking driver" },
+      { "label": "Inclusion", "nth": 2, "value": "Fuel, highway tolls and parking" },
+      { "label": "Inclusion", "nth": 3, "value": "Bottled water" },
+      { "label": "Exclusion", "nth": 0, "value": "Private safari jeep and Udawalawe National Park entry fees (arranged by your driver, paid on the day)" },
+      { "label": "Exclusion", "nth": 1, "value": "Elephant Transit Home entry fee" },
+      { "label": "Exclusion", "nth": 2, "value": "Breakfast, lunch and drinks" },
+      { "label": "Exclusion", "nth": 3, "value": "Tips (optional)" }
+    ],
+    "p1-pickup": [
+      {
+        "label": "Pickup description",
+        "value": "Pickup from your hotel or villa on the South Coast: Galle, Unawatuna, Habaraduwa, Ahangama, Midigama, Weligama, Mirissa or Hiriketiya. Pickup is about 4:30 to 5:00 am from Mirissa; Galle and Unawatuna are about an hour earlier, Hiriketiya about half an hour later. Your driver confirms the exact time through GetYourGuide messages the day before. On the one-way option, you are dropped at your hotel in Ella."
+      }
+    ],
+    "p1-itinerary": [
+      { "label": "Stop name", "nth": 0, "value": "Udawalawe National Park" },
+      { "label": "Stop description", "nth": 0, "value": "A three-hour morning game drive in a private safari jeep with a tracker-driver: elephant herds, water buffalo, crocodiles and birds of prey." },
+      { "label": "Stop name", "nth": 1, "value": "Elephant Transit Home" },
+      { "label": "Stop description", "nth": 1, "value": "Watch orphaned elephant calves at feeding time from the viewing platform, if your timing matches a feeding session. Optional." },
+      { "label": "Stop name", "nth": 2, "value": "Rawana Falls" },
+      { "label": "Stop description", "nth": 2, "value": "A short photo stop at the roadside waterfall on the climb into Ella." },
+      { "label": "Stop name", "nth": 3, "value": "Ella" },
+      { "label": "Stop description", "nth": 3, "value": "Free time for lunch in the village, at a café with views over Ella Gap." },
+      { "label": "Stop name", "nth": 4, "value": "Nine Arch Bridge" },
+      { "label": "Stop description", "nth": 4, "value": "Walk through the tea to the stone viaduct and wait for a train to cross, if one is due." }
+    ],
+    "p2-basics": [
+      { "label": "Title", "exact": true, "value": "Galle Fort, Turtle Hatchery & Madu River Private Day Tour" },
+      { "label": "Short description", "value": "The South Coast's best in one easy day: Galle Fort's ramparts, a turtle conservation hatchery and a boat ride through the Madu River mangroves, with your own driver." },
+      {
+        "label": "Full description",
+        "value": "An easy, varied day along the south-west coast, with your own air-conditioned car and English-speaking driver, starting at your hotel between Galle and Mirissa.\n\nStop first for the stilt fishermen at Koggala, then walk the 17th-century ramparts of Galle Fort, a UNESCO World Heritage Site: whitewashed churches, the lighthouse, Dutch-era streets of cafés and craft shops, and the Indian Ocean breaking below the walls. Your driver drops you at the gate and you explore at your own pace.\n\nAfter lunch, head up the coast to a turtle conservation hatchery near Kosgoda, where eggs from nearby beaches are reburied in a protected sand nursery and the hatchlings are released to the sea. Then take a boat onto the Madu River, a wetland of mangrove tunnels and small islands. Look out for monitor lizards, kingfishers and water birds, and stop on Cinnamon Island to see the spice peeled by hand. Add a traditional mask workshop in Ambalangoda on the way if you like. You are back at your hotel in the early evening."
+      }
+    ],
+    "p2-highlights": [
+      { "label": "Highlight", "nth": 0, "value": "Walk the ramparts of Galle Fort, a UNESCO World Heritage Site" },
+      { "label": "Highlight", "nth": 1, "value": "Visit a turtle conservation hatchery near Kosgoda" },
+      { "label": "Highlight", "nth": 2, "value": "Cruise the mangrove tunnels of the Madu River by boat" },
+      { "label": "Highlight", "nth": 3, "value": "Watch cinnamon being peeled by hand on a river island" },
+      { "label": "Highlight", "nth": 4, "value": "Stop for photos of the stilt fishermen at Koggala" }
+    ],
+    "p2-inclusions": [
+      { "label": "Inclusion", "nth": 0, "value": "Hotel pickup and drop-off on the South Coast (Galle to Mirissa)" },
+      { "label": "Inclusion", "nth": 1, "value": "Private air-conditioned vehicle with English-speaking driver" },
+      { "label": "Inclusion", "nth": 2, "value": "Fuel, highway tolls and parking" },
+      { "label": "Inclusion", "nth": 3, "value": "Bottled water" },
+      { "label": "Exclusion", "nth": 0, "value": "Madu River boat ride (arranged by your driver, paid on the day)" },
+      { "label": "Exclusion", "nth": 1, "value": "Turtle hatchery entry fee or donation" },
+      { "label": "Exclusion", "nth": 2, "value": "Lunch and drinks" },
+      { "label": "Exclusion", "nth": 3, "value": "Tips, including for the stilt fishermen (optional)" }
+    ],
+    "p2-pickup": [
+      {
+        "label": "Pickup description",
+        "value": "Pickup from your hotel or villa between Galle and Mirissa: Galle, Unawatuna, Habaraduwa, Koggala, Ahangama, Midigama, Weligama or Mirissa. Pickup is about 8:00 am from Mirissa and later the closer you are to Galle. Your driver confirms the exact time through GetYourGuide messages the day before."
+      }
+    ],
+    "p2-itinerary": [
+      { "label": "Stop name", "nth": 0, "value": "Koggala stilt fishermen" },
+      { "label": "Stop description", "nth": 0, "value": "A photo stop at the fishermen's poles in the surf. They ask a small tip if you photograph them up close." },
+      { "label": "Stop name", "nth": 1, "value": "Galle Fort" },
+      { "label": "Stop description", "nth": 1, "value": "Explore the ramparts, the lighthouse and the Dutch-era streets at your own pace." },
+      { "label": "Stop name", "nth": 2, "value": "Lunch" },
+      { "label": "Stop description", "nth": 2, "value": "Free time for lunch in Galle Fort or on the coast road." },
+      { "label": "Stop name", "nth": 3, "value": "Ambalangoda mask workshop" },
+      { "label": "Stop description", "nth": 3, "value": "See traditional masks carved and painted by hand. Optional." },
+      { "label": "Stop name", "nth": 4, "value": "Madu River" },
+      { "label": "Stop description", "nth": 4, "value": "A boat ride through mangrove tunnels and past river islands, with a stop on Cinnamon Island." },
+      { "label": "Stop name", "nth": 5, "value": "Kosgoda turtle hatchery" },
+      { "label": "Stop description", "nth": 5, "value": "Learn how a conservation hatchery protects sea turtle eggs and releases the hatchlings." }
+    ],
+    "p3-basics": [
+      { "label": "Title", "exact": true, "value": "From Colombo: Sigiriya Rock & Dambulla Private Day Trip" },
+      { "label": "Short description", "value": "Climb Sigiriya, the 5th-century Lion Rock fortress, and explore the painted cave temples of Dambulla on a private day trip from Colombo or Negombo." },
+      {
+        "label": "Full description",
+        "value": "See the two great sights of Sri Lanka's Cultural Triangle in one day, with your own air-conditioned car and English-speaking driver. We collect you early from your hotel in Colombo or Negombo and drive north on the expressway, with a stop for breakfast on the way.\n\nClimb Sigiriya, the 5th-century rock fortress of King Kashyapa, rising nearly 200 metres out of the jungle. Pass the water gardens, the mirror wall and the cloud-maiden frescoes, then step between the giant lion's paws for the final climb to the palace ruins on the summit, with views across the plains to the hills. Allow two and a half to three hours, at your own pace.\n\nAfter lunch, visit the Dambulla Cave Temple, a UNESCO World Heritage Site where five caves beneath a granite outcrop hold more than 150 Buddha statues, with paintings covering the walls and ceilings. Then sit back for the drive home. It is a long day, about 13 to 14 hours, and the early start beats the midday heat and the crowds at the rock."
+      }
+    ],
+    "p3-highlights": [
+      { "label": "Highlight", "nth": 0, "value": "Climb Sigiriya Lion Rock, a 5th-century fortress and UNESCO site" },
+      { "label": "Highlight", "nth": 1, "value": "See the cloud-maiden frescoes and the giant lion's paws" },
+      { "label": "Highlight", "nth": 2, "value": "Explore the painted cave temples of Dambulla" },
+      { "label": "Highlight", "nth": 3, "value": "Take in views over the jungle from the summit palace ruins" },
+      { "label": "Highlight", "nth": 4, "value": "Beat the heat and the crowds with an early start and your own driver" }
+    ],
+    "p3-inclusions": [
+      { "label": "Inclusion", "nth": 0, "value": "Hotel pickup and drop-off in Colombo or Negombo" },
+      { "label": "Inclusion", "nth": 1, "value": "Private air-conditioned vehicle with English-speaking driver" },
+      { "label": "Inclusion", "nth": 2, "value": "Fuel, highway tolls and parking" },
+      { "label": "Inclusion", "nth": 3, "value": "Bottled water" },
+      { "label": "Exclusion", "nth": 0, "value": "Sigiriya Rock Fortress entrance ticket" },
+      { "label": "Exclusion", "nth": 1, "value": "Dambulla Cave Temple entrance ticket" },
+      { "label": "Exclusion", "nth": 2, "value": "Local site guide (optional, hired at the entrance)" },
+      { "label": "Exclusion", "nth": 3, "value": "Breakfast, lunch and drinks" },
+      { "label": "Exclusion", "nth": 4, "value": "Tips (optional)" }
+    ],
+    "p3-pickup": [
+      {
+        "label": "Pickup description",
+        "value": "Pickup from your hotel in Colombo, Negombo or near Colombo Airport (CMB). Departure is about 5:00 am, so you reach Sigiriya before the midday heat. Your driver confirms the exact time through GetYourGuide messages the day before."
+      }
+    ],
+    "p3-itinerary": [
+      { "label": "Stop name", "nth": 0, "value": "Breakfast stop" },
+      { "label": "Stop description", "nth": 0, "value": "A short stop for breakfast and coffee on the drive north." },
+      { "label": "Stop name", "nth": 1, "value": "Sigiriya Rock Fortress" },
+      { "label": "Stop description", "nth": 1, "value": "Climb past the water gardens, the frescoes and the lion's paws to the palace ruins on the summit, at your own pace." },
+      { "label": "Stop name", "nth": 2, "value": "Lunch" },
+      { "label": "Stop description", "nth": 2, "value": "Free time for lunch near Sigiriya or Dambulla." },
+      { "label": "Stop name", "nth": 3, "value": "Dambulla Cave Temple" },
+      { "label": "Stop description", "nth": 3, "value": "Five painted cave shrines beneath a granite outcrop, with more than 150 Buddha statues." }
+    ]
+  }
+}
