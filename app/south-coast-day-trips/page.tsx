@@ -10,6 +10,7 @@ import { siteUrl, waLink } from "@/lib/site";
 import { dayRates, rateById } from "@/lib/pricing";
 import { ogDefault } from "@/lib/media/registry";
 import { clampDesc } from "@/lib/seo";
+import InclusionsStrip from "@/components/patterns/InclusionsStrip";
 
 export const revalidate = 60;
 
@@ -47,7 +48,7 @@ type Trip = {
 };
 
 const ask = (trip: string) =>
-  `Hi Island Route! I'm staying on the South Coast and would like a quote for a private ${trip}.\n\nStaying at (hotel / town):\nDate:\nGuests:\nVehicle (sedan / crossover / electric SUV / KDH van):`;
+  `Hi Island Route! I'm staying on the South Coast and would like a quote for a private ${trip}.\n\nStaying at (hotel / town):\nDate:\nGuests:\nVehicle (compact SUV / crossover / electric SUV / high-roof van):`;
 
 const trips: Trip[] = [
   {
@@ -165,6 +166,9 @@ export default function SouthCoastDayTripsPage() {
         slot="header-experiences"
       />
 
+
+      <InclusionsStrip />
+
       <section className="py-14 md:py-20">
         <div className="mx-auto max-w-wrap px-5 md:px-8">
           <div className="flex flex-wrap items-center gap-4">
@@ -234,7 +238,7 @@ export default function SouthCoastDayTripsPage() {
             </p>
             <div className="mt-7">
               <WaButton
-                message={"Hi Island Route! I'm on the South Coast and interested in a 2-day Ella + Yala loop.\n\nStaying at:\nDates:\nGuests:\nVehicle (sedan / crossover / electric SUV / KDH van):"}
+                message={"Hi Island Route! I'm on the South Coast and interested in a 2-day Ella + Yala loop.\n\nStaying at:\nDates:\nGuests:\nVehicle (compact SUV / crossover / electric SUV / high-roof van):"}
                 label="Quote the 2-day loop"
               />
             </div>

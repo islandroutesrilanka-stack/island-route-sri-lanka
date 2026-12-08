@@ -28,9 +28,14 @@ const TOUR_DAYS = 7;
 const RETIRED = [
   /US\$\s?80\b/, /(?<![\w$])\$80\b/, /US\$\s?560\b/, /(?<![\w$])\$560\b/,
   /\beco-luxury\b/i,
-  // Dec 2026 fleet update: the SUV tier became "Comfort Crossover / Mini Van", 1–4 guests.
+  // Earlier tier names. The SUV tier now seats 1–4, not 5.
   /\bSUV \/ Mini Van\b/, /\bSedan Car\b/, /\bKDH High-Roof Van\b/, /\b1[–-]5 guests\b/i, /\bup to 5 guests\b/i,
+  /\bSedan & Compact SUV\b/i, /\bComfort Crossover\b/i, /High-Roof Tour Van \(Toyota KDH\)/,
 ];
+/* Site pages only: "KDH" is local shorthand, so on the site it may appear only in
+   brackets after the international name, "Toyota HiAce (KDH)". The kit is
+   exempt because its search research quotes what people type ("KDH van hire"). */
+const PAGE_RETIRED = [/(?<!\()\bKDH\b(?!\))/];
 
 /* ── source of truth ──────────────────────────────────────────────────── */
 const src = fs.readFileSync("lib/pricing.ts", "utf8");
@@ -73,7 +78,7 @@ for (const p of PAGES) {
   const missing = rates.filter((r) => !body.includes(usd(r.day)) && !body.includes(usd(r.week)));
   missing.length ? bad(`rate not shown: ${missing.map((r) => r.label).join(", ")}`) : ok("all current rates shown");
 
-  const stale = RETIRED.map((rx) => body.match(rx)?.[0]).filter(Boolean);
+  const stale = [...RETIRED, ...PAGE_RETIRED].map((rx) => body.match(rx)?.[0]).filter(Boolean);
   stale.length ? bad(`retired wording on page: ${[...new Set(stale)].join(", ")}`) : ok("no retired prices / vehicles");
 
   const oldYears = [...new Set((body.match(/\b20\d\d\b/g) || []).map(Number).filter((y) => y < year))];

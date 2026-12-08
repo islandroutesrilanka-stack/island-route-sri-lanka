@@ -41,7 +41,7 @@ export type FaqGroup = {
 
 const pricing: Faq = {
   q: "How does pricing work?",
-  a: "You pay by the day for the vehicle and chauffeur — US$85 a day for a sedan or compact SUV, US$95 for a comfort crossover or mini van, US$120 for the electric / hybrid SUV or the KDH high-roof van, per vehicle rather than per person, with fuel or charging, tolls, parking and the driver's own costs already inside it. There is no fixed package price on top, because accommodation moves by season and by how early you book, and we would rather you chose your own. If you'd like us to shortlist hotels along your route and quote them, tick the box on the booking form.",
+  a: "You pay by the day for the vehicle and chauffeur — US$85 a day for a compact SUV or sedan, US$95 for a mid-size crossover SUV or MPV, US$120 for the electric / hybrid SUV or the high-roof tour van (Toyota HiAce), per vehicle rather than per person, with fuel or charging, tolls, parking and the driver's own costs already inside it. There is no fixed package price on top, because accommodation moves by season and by how early you book, and we would rather you chose your own. If you'd like us to shortlist hotels along your route and quote them, tick the box on the booking form.",
 };
 
 const perVehicle: Faq = {
@@ -90,7 +90,7 @@ const whoDrives: Faq = {
 
 const vehicles: Faq = {
   q: "What are the vehicles like?",
-  a: "Air-conditioned, maintained, and sized to the group rather than to the booking — a sedan or compact SUV for up to three travellers, a comfort crossover, mini van or electric / hybrid SUV for up to four, and the KDH van when there are more of you or more luggage than a boot will take. The fleet, with capacities and what each one is suited to, is set out on the About page.",
+  a: "Air-conditioned, maintained, and sized to the group rather than to the booking — a compact SUV or sedan for up to three travellers, a mid-size crossover SUV, MPV or electric / hybrid SUV for up to four, and the high-roof tour van when there are more of you or more luggage than a boot will take. The fleet, with capacities and what each one is suited to, is set out on the About page.",
 };
 
 const airport: Faq = {

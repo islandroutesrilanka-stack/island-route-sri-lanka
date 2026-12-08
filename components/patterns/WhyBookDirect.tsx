@@ -34,7 +34,7 @@ const POINTS = [
 ] as const;
 
 const MESSAGE =
-  "Hi Island Route! I'd like a direct quote for a private driver in Sri Lanka.\n\nDates:\nGuests:\nVehicle (sedan / crossover / electric SUV / KDH van):\nRoute or places to visit:";
+  "Hi Island Route! I'd like a direct quote for a private driver in Sri Lanka.\n\nDates:\nGuests:\nVehicle (compact SUV / crossover / electric SUV / high-roof van):\nRoute or places to visit:";
 
 export default function WhyBookDirect({
   source = "why-book-direct",

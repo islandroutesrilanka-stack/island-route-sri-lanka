@@ -21,13 +21,13 @@ islandroutesrilanka.com sells private chauffeur-driven travel in Sri Lanka: airp
 
 | Tier | Guests | Per day | 7 days |
 |---|---|---|---|
-| Sedan & Compact SUV (`executive-sedan`; Toyota Raize or similar) | 1–3 | US$85 | US$595 |
-| Comfort Crossover / Mini Van (`premium-suv`; Honda Vezel or similar) | 1–4 | US$95 | US$665 |
-| Modern Electric / Hybrid SUV (`byd-electric`; BYD SUV or similar) | 1–4 | US$120 | US$840 |
-| High-Roof Tour Van (Toyota KDH) (`high-roof-van`) | 1–8 + surfboards | US$120 | US$840 |
+| Compact SUV / Sedan (`executive-sedan`; Toyota Raize / Axio or similar) | 1–3 | US$85 | US$595 |
+| Mid-Size Crossover SUV / MPV (`premium-suv`; Honda Vezel / mini van or similar) | 1–4 | US$95 | US$665 |
+| Modern Electric / Hybrid SUV (`byd-electric`; BYD Atto 3 / Sealion or similar) | 1–4 | US$120 | US$840 |
+| High-Roof Tour Van (`high-roof-van`; Toyota HiAce (KDH) high-roof) | 1–8 + surfboards | US$120 | US$840 |
 
 - The mini coach and safari jeep are **quoted per route** and never show a price.
-- **Retired, must not reappear:** US$80 / US$560, eco-luxury, the old labels "Sedan Car", "SUV / Mini Van" and "KDH High-Roof Van", and "1–5 guests" / "up to 5 guests". The full list is `RETIRED` in `scripts/promote-audit.mjs`. (The BYD electric / hybrid tier was held in Dec 2026 and restored on 9 Dec 2026.)
+- **Retired, must not reappear:** US$80 / US$560, eco-luxury, the old labels "Sedan Car", "SUV / Mini Van", "KDH High-Roof Van", "Sedan & Compact SUV", "Comfort Crossover" and "High-Roof Tour Van (Toyota KDH)", and "1–5 guests" / "up to 5 guests". Names are written for international travellers: on site pages "KDH" may appear only in brackets after "Toyota HiAce" (`PAGE_RETIRED` in the audit). Each tier's model line is `model` in `dayRates`. The full list is `RETIRED` in `scripts/promote-audit.mjs`. (The BYD electric / hybrid tier was held in Dec 2026 and restored on 9 Dec 2026.)
 - Never hard-code a rate in a page, a FAQ, JSON-LD or `MARKETING_KIT.md` prose without checking it against `dayRates`. Use `dayRates`, `rateById()`, `lowestDayRate` and `money()`.
 - When a rate changes:
   1. Edit `dayRates`.

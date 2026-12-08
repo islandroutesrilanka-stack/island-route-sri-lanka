@@ -47,6 +47,7 @@
 import type { MediaAsset, MediaProvenance } from "./types";
 import { isPlaceholder, isLocationVerified } from "./types";
 import { commonsPlaces, commonsSubjects } from "./commons";
+import { buildSitePhotos, fleetPhotos } from "./site-photos";
 
 /*
   The `u()` URL builder and the `unsplash()` provenance helper stood here.
@@ -430,6 +431,9 @@ export const media = {
 
 export type MediaKey = keyof typeof media;
 
+/** The graded WebP photography in /public/images. See lib/media/site-photos.ts. */
+export const sitePhotos = buildSitePhotos(media);
+
 /* ------------------------- Production placeholder guard --------------------- */
 /**
  * A development placeholder must never reach a visitor. Rather than trusting
@@ -537,6 +541,8 @@ const bySrc: ReadonlyMap<string, MediaAsset> = new Map(
   [
     ...Object.values(commonsPlaces),
     ...Object.values(commonsSubjects),
+    ...Object.values(fleetPhotos),
+    ...Object.values(sitePhotos),
     ...Object.values(media),
   ].map((a) => [a.src, a as MediaAsset])
 );

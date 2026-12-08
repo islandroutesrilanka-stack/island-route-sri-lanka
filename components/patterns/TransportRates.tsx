@@ -11,8 +11,10 @@
  * and the markup are identical, which is the point.
  */
 import Link from "next/link";
-import { ArrowRight, Check, Info, Leaf, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, Info, Leaf, MessageCircle, Zap } from "lucide-react";
 import { waLink } from "@/lib/site";
+import Img from "@/components/media/Img";
+import { fleetPhoto } from "@/lib/media/site-photos";
 import {
   dayRates,
   money,
@@ -112,6 +114,7 @@ export function RateCards({
   className = "",
   layout = "auto",
   cta = true,
+  photos = layout !== "stack",
 }: {
   tone?: Tone;
   className?: string;
@@ -119,6 +122,11 @@ export function RateCards({
   layout?: "auto" | "stack";
   /** A prefilled WhatsApp quote link on each card. */
   cta?: boolean;
+  /**
+   * A picture of the tier above each card. Off by default in narrow stacks,
+   * where four photographs would push the form below the fold.
+   */
+  photos?: boolean;
 }) {
   const c = t(tone);
   return (
@@ -129,7 +137,7 @@ export function RateCards({
         {dayRates.map((r) => (
           <div
             key={r.id}
-            className={`flex flex-col border p-6 md:p-7 ${
+            className={`group flex flex-col border ${
               r.highlight
                 ? tone === "dark"
                   ? "border-copper-light/50 bg-copper-light/[0.07]"
@@ -137,12 +145,15 @@ export function RateCards({
                 : `${c.border} ${c.panel}`
             }`}
           >
+            {photos && <TierPicture slug={r.vehicleSlugs[0]} model={r.model} />}
+            <div className="flex flex-1 flex-col p-6 md:p-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className={`eyebrow ${c.accent}`}>{r.label}</p>
               <span className={`text-[12px] uppercase tracking-[0.12em] ${c.muted}`}>
                 {r.pax}
               </span>
             </div>
+            <p className={`mt-1.5 text-[13px] italic ${c.muted}`}>{r.model}</p>
             {r.highlight && (
               <p
                 className={`mt-3 inline-flex w-fit items-center gap-1.5 text-[12px] uppercase tracking-[0.14em] ${
@@ -171,18 +182,65 @@ export function RateCards({
                 data-wa-source={`rate-card:${r.id}`}
                 className={`link-line mt-auto inline-flex min-h-[44px] items-center gap-2 pt-4 text-[12px] uppercase tracking-[0.16em] ${c.accent}`}
               >
-                <MessageCircle size={15} aria-hidden /> Quote the {r.label.split(" /")[0]} on WhatsApp
+                <MessageCircle size={15} aria-hidden /> Quote the {r.short} on WhatsApp
               </a>
             )}
+            </div>
           </div>
         ))}
       </div>
       {/* The unit, said once beneath the cards rather than inside each. */}
       <p className={`mt-4 text-[13px] leading-relaxed ${c.muted}`}>
-        Rates are {rateBasis}, with fuel, highway tolls, parking and the
+        Rates are {rateBasis}, with fuel or charging, highway tolls, parking and the
         driver&apos;s meals and accommodation included. The mini coach and
         safari jeep are quoted per route.
       </p>
+    </div>
+  );
+}
+
+/**
+ * The picture slot on a rate card.
+ *
+ * The fleet renders are labelled "Illustrative" in the frame, because they
+ * show the class of car rather than the car that will arrive. A tier with no
+ * picture at all (the electric SUV, for now) gets a drawn panel instead of a
+ * borrowed photograph of something else.
+ */
+export function TierPicture({
+  slug,
+  model,
+  className = "aspect-[16/10]",
+}: {
+  slug: string | undefined;
+  model: string;
+  className?: string;
+}) {
+  const photo = fleetPhoto(slug);
+  return (
+    <div className={`relative overflow-hidden bg-deep ${className}`}>
+      {photo ? (
+        <>
+          <Img
+            asset={photo}
+            sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw"
+            className="transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+          {photo.illustrative && (
+            <span className="absolute bottom-2.5 left-2.5 bg-deep/75 px-2 py-0.5 text-[10.5px] uppercase tracking-[0.14em] text-sand">
+              Illustrative
+            </span>
+          )}
+        </>
+      ) : (
+        <div className="flex h-full w-full flex-col justify-between bg-[radial-gradient(120%_90%_at_85%_10%,#0B5A50_0%,#07423C_38%,#032722_100%)] p-5 text-sand">
+          <Zap size={26} strokeWidth={1.5} aria-hidden className="text-mango" />
+          <div>
+            <p className="text-[15px] leading-snug">{model}</p>
+            <p className="mt-1 text-[12px] text-sand/70">Photograph of our car coming soon</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

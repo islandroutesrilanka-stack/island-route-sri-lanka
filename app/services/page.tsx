@@ -33,6 +33,8 @@ import { waLink } from "@/lib/site";
 import { lowestDayRate } from "@/lib/pricing";
 import { clampDesc } from "@/lib/seo";
 import WhyBookDirect from "@/components/patterns/WhyBookDirect";
+import InclusionsStrip from "@/components/patterns/InclusionsStrip";
+import ItineraryHighlights from "@/components/patterns/ItineraryHighlights";
 
 export const revalidate = 60;
 
@@ -51,7 +53,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Sri Lanka Private Driver & Airport Taxi",
   description: clampDesc(
-    `Private driver in Sri Lanka from US$${lowestDayRate} a day: sedan, crossover, electric SUV or KDH van, per vehicle not per person. Fuel, tolls and driver costs included.`,
+    `Private driver in Sri Lanka from US$${lowestDayRate} a day: compact SUV, crossover, electric SUV or tour van, priced per vehicle. Fuel, tolls and driver costs included.`,
   ),
   alternates: { canonical: "/services" },
 };
@@ -100,9 +102,11 @@ export default async function ServicesPage() {
       <PageHeader
         eyebrow="What we do"
         title="However you need to move, we drive it"
-        intro="A private sedan or compact SUV, comfort crossover or mini van, electric / hybrid SUV or KDH high-roof van with an English-speaking driver, anywhere in Sri Lanka — from a midnight Colombo Airport pickup to a fortnight with your own chauffeur. Priced per vehicle, per day, with tolls and the driver's own costs included."
+        intro="A private compact SUV or sedan, mid-size crossover or MPV, electric / hybrid SUV or high-roof Toyota HiAce van with an English-speaking driver, anywhere in Sri Lanka — from a midnight Colombo Airport pickup to a fortnight with your own chauffeur. Priced per vehicle, per day, with tolls and the driver's own costs included."
         slot="header-services"
       />
+
+      <InclusionsStrip />
 
       {services.length === 0 ? (
         <section className="py-16 md:py-24">
@@ -353,6 +357,8 @@ export default async function ServicesPage() {
           </section>
         </>
       )}
+
+      <ItineraryHighlights source="itinerary:services" />
 
       <CTABand />
     </>

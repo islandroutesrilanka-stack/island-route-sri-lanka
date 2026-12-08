@@ -19,6 +19,7 @@ import { siteUrl } from "@/lib/site";
 import { dayRates } from "@/lib/pricing";
 import { ogDefault } from "@/lib/media/registry";
 import { clampDesc } from "@/lib/seo";
+import InclusionsStrip from "@/components/patterns/InclusionsStrip";
 
 export const revalidate = 60;
 
@@ -90,7 +91,7 @@ const GENERAL_MESSAGE =
 const promises = [
   [Plane, "Met at arrivals", "Your driver is in the arrivals hall with your name, and tracks the flight — a delay moves the pickup, not the price."],
   [Snowflake, "Air-conditioned, insured", "Late-model cars and vans, maintained and matched to your group and luggage."],
-  [Waves, "Room for boards", "The high-roof KDH van carries up to 8 guests with surfboards inside, out of the sun and the rain."],
+  [Waves, "Room for boards", "The high-roof Toyota HiAce van carries up to 8 guests with surfboards inside, out of the sun and the rain."],
   [Clock, "Any hour, any day", "Flights land at all hours, and so do we. Late-night and early-morning flights are routine."],
   [Luggage, "Fixed price, per vehicle", "One price per vehicle, not per person, with expressway tolls and parking inside it. Agreed on WhatsApp before you fly, with nothing added on the day."],
   [ShieldCheck, "English-speaking driver", "A professional host at the wheel, who can stop for SIM cards, cash or a first kottu on the way."],
@@ -99,7 +100,7 @@ const promises = [
 const faqs = [
   {
     q: "How much is a taxi from Colombo Airport to Weligama, Mirissa or Galle?",
-    a: `Airport transfers are a fixed price per vehicle, not per person, and depend on the town and on which vehicle you need — a sedan or compact SUV for up to 3, a crossover or mini van for up to 4, an electric or hybrid SUV for up to 4, or the KDH van for up to 8 with boards. Expressway tolls and parking are included, so the figure we confirm on WhatsApp — usually within hours — is the figure you pay. If you keep the driver for the days that follow, our all-inclusive daily rates are ${dayRates.map((r) => `US$${r.usdPerDay} for the ${r.label}, ${r.pax}`).join(", ")}.`,
+    a: `Airport transfers are a fixed price per vehicle, not per person, and depend on the town and on which vehicle you need — a compact SUV or sedan for up to 3, a crossover SUV or MPV for up to 4, an electric or hybrid SUV for up to 4, or the high-roof tour van for up to 8 with boards. Expressway tolls and parking are included, so the figure we confirm on WhatsApp — usually within hours — is the figure you pay. If you keep the driver for the days that follow, our all-inclusive daily rates are ${dayRates.map((r) => `US$${r.usdPerDay} for the ${r.label}, ${r.pax}`).join(", ")}.`,
   },
   {
     q: "How long does it take from Colombo Airport to the South Coast?",
@@ -111,7 +112,7 @@ const faqs = [
   },
   {
     q: "Can you carry surfboards?",
-    a: "Yes. The high-roof KDH van takes boards inside alongside the luggage — tell us how many boards and their length when you book so we send the right vehicle.",
+    a: "Yes. The high-roof Toyota HiAce van takes boards inside alongside the luggage — tell us how many boards and their length when you book so we send the right vehicle.",
   },
   {
     q: "What happens if my flight is delayed?",
@@ -169,6 +170,9 @@ export default function SouthCoastAirportTransfersPage() {
         intro="A private car with driver from Colombo Airport (CMB / Bandaranaike International) to Galle, Unawatuna, Ahangama, Weligama, Mirissa and Hiriketiya. Air-conditioned cars, surfboard-friendly vans, and one fixed price — tolls included — agreed before you fly."
         slot="header-services"
       />
+
+
+      <InclusionsStrip />
 
       <section className="py-14 md:py-20">
         <div className="mx-auto max-w-wrap px-5 md:px-8">

@@ -1,4 +1,5 @@
 import { media } from "./media/registry";
+import { fleetPhotos } from "@/lib/media/site-photos";
 import { commonsPlaces, commonsSubjects } from "./media/commons";
 
 /*
@@ -155,8 +156,8 @@ export type Vehicle = {
 export const fleet: Vehicle[] = [
   {
     slug: "executive-sedan",
-    name: "Sedan & Compact SUV",
-    category: "Sedan car, Toyota Raize or similar · 1–3 guests",
+    name: "Compact SUV / Sedan",
+    category: "Toyota Raize / Axio or similar · 1–3 guests",
     passengers: 3,
     luggage: "2 large + 2 cabin",
     features: [
@@ -167,12 +168,12 @@ export const fleet: Vehicle[] = [
     ],
     idealFor:
       "Couples, business travellers, and families travelling with young children.",
-    image: media.colomboLotusTower.src,
+    image: fleetPhotos["executive-sedan"].src,
   },
   {
     slug: "premium-suv",
-    name: "Comfort Crossover / Mini Van",
-    category: "Honda Vezel, mini van or similar · 1–4 guests",
+    name: "Mid-Size Crossover SUV / MPV",
+    category: "Honda Vezel / mini van or similar · 1–4 guests",
     passengers: 4,
     luggage: "3 large + 2 cabin",
     features: [
@@ -182,7 +183,7 @@ export const fleet: Vehicle[] = [
       "Child seats on request",
     ],
     idealFor: "Families and hill-country roads in complete comfort.",
-    image: commonsPlaces["Nuwara Eliya"].src,
+    image: fleetPhotos["premium-suv"].src,
   },
   {
     // Offline seed only. The live fleet comes from Supabase, where this vehicle
@@ -190,7 +191,7 @@ export const fleet: Vehicle[] = [
     // on /about#fleet.
     slug: "byd-electric",
     name: "Modern Electric / Hybrid SUV",
-    category: "BYD SUV or similar · 1–4 guests",
+    category: "BYD Atto 3 / Sealion or similar · 1–4 guests",
     passengers: 4,
     luggage: "3 large + 2 cabin",
     features: [
@@ -200,12 +201,12 @@ export const fleet: Vehicle[] = [
       "Smooth, modern cabin",
     ],
     idealFor: "Couples and small families who want a quiet, modern, lower-emission ride.",
-    image: commonsPlaces["Nuwara Eliya"].src,
+    image: "",  // No photograph yet: the card draws a panel instead.
   },
   {
     slug: "high-roof-van",
-    name: "High-Roof Tour Van (Toyota KDH)",
-    category: "Group · up to 8 guests & surfboards",
+    name: "High-Roof Tour Van",
+    category: "Toyota HiAce (KDH) high-roof · up to 8 guests & surfboards",
     passengers: 8,
     luggage: "6 large + surfboards",
     features: [
@@ -215,7 +216,7 @@ export const fleet: Vehicle[] = [
       "Cooler box on request",
     ],
     idealFor: "Small groups, surf trips and multi-day circuits.",
-    image: media.whiskyPoint.src,
+    image: fleetPhotos["high-roof-van"].src,
   },
   {
     slug: "mini-coach",
@@ -230,7 +231,7 @@ export const fleet: Vehicle[] = [
       "Experienced long-route drivers",
     ],
     idealFor: "Wedding parties, retreats and larger tour groups.",
-    image: commonsPlaces.Pasikuda.src,
+    image: fleetPhotos["mini-coach"].src,
   },
   {
     slug: "safari-jeep",
@@ -245,7 +246,7 @@ export const fleet: Vehicle[] = [
       "Binoculars provided",
     ],
     idealFor: "Yala, Udawalawe, Wilpattu and Minneriya safaris.",
-    image: commonsSubjects.yalaSafariJeeps.src,
+    image: fleetPhotos["safari-jeep"].src,
   },
 ];
 

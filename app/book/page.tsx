@@ -14,6 +14,7 @@ import { journeys } from "@/lib/journeys";
 import { experienceCategories } from "@/lib/experiences";
 import { destinations } from "@/lib/destinations";
 import { site, waLink, defaultWaMessage } from "@/lib/site";
+import InclusionsStrip from "@/components/patterns/InclusionsStrip";
 
 /*
   Static, and it stays static.
@@ -140,6 +141,8 @@ export default async function BookPage() {
         intro="Share as much or as little as you have. A planner reads every enquiry personally and replies with a considered proposal — no deposit, no obligation."
         slot="header-book"
       />
+
+      <InclusionsStrip />
 
       <section className="py-16 md:py-24">
         <div className="mx-auto max-w-wrap px-5 md:px-8 grid gap-12 lg:grid-cols-12">

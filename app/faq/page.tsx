@@ -5,6 +5,7 @@ import { PageHeader, CTABand } from "@/components/ui";
 import { SectionHeading } from "@/components/ui-client";
 import { FAQ_GROUPS, ALL_FAQS } from "@/lib/faqs";
 import { site, siteUrl, waLink, defaultWaMessage } from "@/lib/site";
+import InclusionsStrip from "@/components/patterns/InclusionsStrip";
 
 export const revalidate = 60;
 
@@ -86,6 +87,9 @@ export default function FaqPage() {
         title="Questions, answered plainly"
         intro="The things people ask us before they commit — about money, about timing, and about what a day on the road actually looks like. If yours isn't here, ask it directly; we answer in hours, not days."
       />
+
+
+      <InclusionsStrip />
 
       {/*
         The jump rail.

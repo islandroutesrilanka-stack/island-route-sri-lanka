@@ -14,8 +14,9 @@ import { Reveal } from "@/components/motion";
 import { getFleet, getReviews } from "@/lib/data";
 import { rateForVehicle, vehicleWaMessage } from "@/lib/pricing";
 import { seating } from "@/lib/content";
-import { RateBadge, InclusionList } from "@/components/patterns/TransportRates";
-import { fromCmsUrl } from "@/lib/media/registry";
+import { RateBadge, InclusionList, TierPicture } from "@/components/patterns/TransportRates";
+import { assetBySrc, fromCmsUrl } from "@/lib/media/registry";
+import { fleetPhoto } from "@/lib/media/site-photos";
 import { waLink, defaultWaMessage, site } from "@/lib/site";
 
 /*
@@ -212,20 +213,49 @@ export default async function AboutPage() {
             </div>
           ) : (
             <div className="mt-12 space-y-14">
-              {fleet.map((v, i) => (
+              {fleet.map((v, i) => {
+                const photo = assetBySrc(v.image) ?? fromCmsUrl(v.image, v.name);
+                const known = fleetPhoto(v.slug);
+                const isKnown = !!photo && !!known && photo.src === known.src;
+                return (
                 <Reveal key={v.slug}>
                   <div className="grid gap-0 md:grid-cols-12 border border-ink/10 bg-white/50 overflow-hidden">
                     <div
-                      className={`img-frame aspect-[16/10] md:aspect-auto md:min-h-[22rem] md:col-span-5 ${i % 2 ? "md:order-2" : ""}`}
+                      className={`img-frame relative aspect-[16/10] md:aspect-auto md:min-h-[22rem] md:col-span-5 ${i % 2 ? "md:order-2" : ""}`}
                     >
-                      {/* Via <Img> so a retired or absent image degrades to the
-                          gradient treatment instead of throwing on an empty src.
-                          No verification gate: a vehicle makes no place claim. */}
-                      <Img
-                        asset={fromCmsUrl(v.image, v.name)}
-                        sizes="(max-width:768px) 100vw, 42vw"
-                        fallbackTone="moss"
-                      />
+                      {/* Via <Img> so a retired or absent image degrades
+                          instead of throwing on an empty src. No verification
+                          gate: a vehicle makes no place claim. A vehicle with
+                          no picture at all (the electric SUV, for now) gets
+                          the drawn panel the rate cards use. */}
+                      {photo ? (
+                        <Img
+                          asset={photo}
+                          sizes="(max-width:768px) 100vw, 42vw"
+                          fallbackTone="moss"
+                        />
+                      ) : (
+                        <TierPicture
+                          slug={v.slug}
+                          model={v.category.split(" · ")[0]}
+                          className="absolute inset-0"
+                        />
+                      )}
+                      {isKnown && known.illustrative && (
+                        <span className="absolute bottom-3 left-3 bg-deep/75 px-2 py-0.5 text-[10.5px] uppercase tracking-[0.14em] text-sand">
+                          Illustrative
+                        </span>
+                      )}
+                      {isKnown && known.credit && (
+                        <a
+                          href={known.credit.url}
+                          target="_blank"
+                          rel="noopener noreferrer license"
+                          className="absolute bottom-3 left-3 bg-deep/75 px-2 py-0.5 text-[11px] text-sand underline-offset-2 hover:underline"
+                        >
+                          Photo: {known.credit.author}, {known.credit.license}
+                        </a>
+                      )}
                     </div>
                     <div className="md:col-span-7 p-7 md:p-10">
                       <p className="eyebrow text-copper-deep">{v.category}</p>
@@ -295,7 +325,8 @@ Route:`,
                     </div>
                   </div>
                 </Reveal>
-              ))}
+                );
+              })}
 
               <Reveal>
                 <p className="border-t border-ink/10 pt-8 text-[15px] text-ink/70">

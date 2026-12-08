@@ -10,6 +10,8 @@ import { siteUrl } from "@/lib/site";
 import { dayRates, rateById, lowestDayRate } from "@/lib/pricing";
 import { ogDefault } from "@/lib/media/registry";
 import { clampDesc } from "@/lib/seo";
+import { winterSunItinerary as itinerary } from "@/lib/itineraries";
+import InclusionsStrip from "@/components/patterns/InclusionsStrip";
 
 export const revalidate = 60;
 
@@ -40,52 +42,8 @@ export const metadata: Metadata = {
   are dry and bright from January, Yala's main block is open, and the south-west
   coast is in its calm-sea season — which is the reason to end there.
 */
-const itinerary = [
-  {
-    day: 1,
-    place: "Airport → Sigiriya",
-    drive: "About 3½ – 4 hours",
-    detail: "Met at arrivals at Bandaranaike International and driven north into the Cultural Triangle. Evening at leisure beneath the rock.",
-  },
-  {
-    day: 2,
-    place: "Sigiriya & Dambulla",
-    drive: "Short hops",
-    detail: "A sunrise climb of Sigiriya before the heat, then the painted cave temples of Dambulla. Optional elephant safari at Minneriya in the late afternoon.",
-  },
-  {
-    day: 3,
-    place: "Kandy",
-    drive: "About 2½ hours",
-    detail: "South through spice gardens to the hill capital — the Temple of the Sacred Tooth Relic and an evening walk around Kandy Lake.",
-  },
-  {
-    day: 4,
-    place: "The Kandy to Ella train",
-    drive: "Train, or about 5 hours by road",
-    detail: "Ride the famous tea-country railway from Kandy to Ella while your driver takes the luggage ahead by road and meets you at the station. Sunset from Little Adam's Peak.",
-  },
-  {
-    day: 5,
-    place: "Ella → Yala",
-    drive: "About 2½ – 3 hours",
-    detail: "The Nine Arch Bridge in morning light and Rawana Falls, then down through the dry zone to the edge of Yala National Park.",
-  },
-  {
-    day: 6,
-    place: "Yala safari → South Coast",
-    drive: "About 2½ – 3 hours after the drive",
-    detail: "A dawn game drive in leopard country in a private jeep, then west along the coast to Mirissa, Weligama or Galle.",
-  },
-  {
-    day: 7,
-    place: "Beach morning → Airport",
-    drive: "About 2½ – 3 hours",
-    detail: "A last swim, then the expressway back to the airport — or stay on at the beach and we'll collect you when you're ready.",
-  },
-];
 
-const MESSAGE = `Hi Island Route! I'm interested in the 7-Day Winter Sun Tour (Airport → Sigiriya → Kandy → Ella → Yala → South Coast).\n\nArrival date:\nGuests:\nVehicle (sedan / crossover / electric SUV / KDH van):\nHelp with hotels (yes / no):`;
+const MESSAGE = `Hi Island Route! I'm interested in the 7-Day Winter Sun Tour (Airport → Sigiriya → Kandy → Ella → Yala → South Coast).\n\nArrival date:\nGuests:\nVehicle (compact SUV / crossover / electric SUV / high-roof van):\nHelp with hotels (yes / no):`;
 
 const faqs = [
   {
@@ -162,6 +120,9 @@ export default function WinterSunTourPage() {
         note={`From US$${lowestDayRate} a day per vehicle, all transport costs included. Hotels not included.`}
         slot="header-tours"
       />
+
+
+      <InclusionsStrip />
 
       <section className="py-14 md:py-20">
         <div className="mx-auto max-w-wrap px-5 md:px-8">

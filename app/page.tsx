@@ -11,6 +11,9 @@ import TrustBand from "@/components/patterns/TrustBand";
 import WhyBookDirect from "@/components/patterns/WhyBookDirect";
 import FleetStrip from "@/components/patterns/FleetStrip";
 import ReviewRail from "@/components/patterns/ReviewRail";
+import InclusionsStrip from "@/components/patterns/InclusionsStrip";
+import QuickRoutes from "@/components/patterns/QuickRoutes";
+import ItineraryHighlights from "@/components/patterns/ItineraryHighlights";
 import { resolveHero } from "@/lib/media/hero";
 import {
   getSettings,
@@ -167,10 +170,18 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* The all-inclusive promise, on the hero's own ground, so "is fuel
+          extra?" is answered before the first scroll. */}
+      <InclusionsStrip tone="dark" />
+
       {/* ══════════════════ 02 — WHY ISLAND ROUTE ══════════════════ */}
       <TrustBand />
 
       <WhyBookDirect source="why-direct:home" />
+
+      {/* Routes people ask about most, each a prefilled WhatsApp quote.
+          Sand, between the dune band above and the deep journeys below. */}
+      <QuickRoutes />
 
       {/* ══════════════════ 03 — SIGNATURE JOURNEYS ══════════════════
           The product, and the reason the two sections above are kept short. */}
@@ -281,6 +292,10 @@ export default async function HomePage() {
           above is unchanged until the first review is published through the
           admin. At that moment this appears by itself, with no deploy. That is
           the whole reason it is mounted now rather than later. */}
+      {/* A real week, day by day: dune, between the sand destinations
+          above and the reviews / closing band below. */}
+      <ItineraryHighlights source="itinerary:home" />
+
       <ReviewRail
         reviews={reviews}
         intro="Unedited, and written by people who have already done the drive."

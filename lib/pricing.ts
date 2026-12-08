@@ -19,8 +19,8 @@
  *
  * ── Why four rates ────────────────────────────────────────────────────────
  *
- * Four are published because four were set: sedan / compact SUV, comfort
- * crossover / mini van, the electric / hybrid SUV and the KDH tour van. The
+ * Four are published because four were set: compact SUV / sedan, mid-size
+ * crossover SUV / MPV, the electric / hybrid SUV and the high-roof tour van. The
  * mini coach and the safari jeep are still quoted per route, because inventing
  * a number for them would be worse than the honest absence of one. Add a tier
  * below when a rate actually exists.
@@ -50,6 +50,14 @@ export type DayRate = {
   vehicleSlugs: string[];
   /** Guest range, short, for card chips and WhatsApp templates ("1–3 guests"). */
   pax: string;
+  /**
+   * The models a guest can picture, "or similar" included. Names are written
+   * for international travellers: the local shorthand (KDH) only ever appears
+   * in brackets after the name the rest of the world uses (Toyota HiAce).
+   */
+  model: string;
+  /** A short lower-case name for running copy ("Quote the electric SUV"). */
+  short: string;
   /** Marks the electric / hybrid tier so cards can set it apart. */
   highlight?: string;
 };
@@ -57,20 +65,24 @@ export type DayRate = {
 export const dayRates: DayRate[] = [
   {
     id: "car",
-    label: "Sedan & Compact SUV",
+    label: "Compact SUV / Sedan",
     usdPerDay: 85,
     pax: "1–3 guests",
+    model: "Toyota Raize / Axio or similar",
+    short: "compact SUV",
     suits:
-      "A sedan car, Toyota Raize or similar. Couples, solo travellers and young families — up to 3 adults, or 2 adults with up to 3 children, with luggage.",
+      "Couples, solo travellers and young families — up to 3 adults, or 2 adults with up to 3 children, with luggage.",
     vehicleSlugs: ["executive-sedan"],
   },
   {
     id: "suv",
-    label: "Comfort Crossover / Mini Van",
+    label: "Mid-Size Crossover SUV / MPV",
     usdPerDay: 95,
     pax: "1–4 guests",
+    model: "Honda Vezel / mini van or similar",
+    short: "crossover SUV",
     suits:
-      "A Honda Vezel, mini van or similar. Families and friends who want more room and luggage space.",
+      "Families and friends who want more room and luggage space.",
     vehicleSlugs: ["premium-suv"],
   },
   {
@@ -78,16 +90,20 @@ export const dayRates: DayRate[] = [
     label: "Modern Electric / Hybrid SUV",
     usdPerDay: 120,
     pax: "1–4 guests",
+    model: "BYD Atto 3 / Sealion or similar",
+    short: "electric SUV",
     highlight: "Electric / hybrid",
     suits:
-      "A BYD SUV or similar. A modern, near-silent electric or hybrid ride — the quiet, lower-emission way round the island.",
+      "A modern, near-silent electric or hybrid ride — the quiet, lower-emission way round the island.",
     vehicleSlugs: ["byd-electric"],
   },
   {
     id: "van",
-    label: "High-Roof Tour Van (Toyota KDH)",
+    label: "High-Roof Tour Van",
     usdPerDay: 120,
     pax: "1–8 guests",
+    model: "Toyota HiAce (KDH) high-roof",
+    short: "tour van",
     suits: "Families, groups and surfers — up to 8 guests, with surfboards inside.",
     vehicleSlugs: ["high-roof-van"],
   },

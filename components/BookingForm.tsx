@@ -1015,7 +1015,7 @@ export default function BookingForm({
                       {r.label}
                     </span>
                     <span className="mt-1 text-[12px] uppercase tracking-[0.12em] text-ink/65">
-                      {r.pax}
+                      {r.pax} · {r.model}
                       {r.highlight && (
                         <span className="text-copper-deep"> · {r.highlight}</span>
                       )}
