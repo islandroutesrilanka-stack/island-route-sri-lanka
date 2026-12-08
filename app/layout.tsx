@@ -5,6 +5,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppTracker from "@/components/WhatsAppTracker";
+import MetaPixel from "@/components/MetaPixel";
+import CookieConsent from "@/components/CookieConsent";
 import { siteUrl, socialProfiles } from "@/lib/site";
 import { ogDefault } from "@/lib/images";
 import { getSettings } from "@/lib/data";
@@ -242,6 +244,10 @@ export default async function RootLayout({
         <Footer />
         <WhatsAppFloat />
         <WhatsAppTracker />
+        {/* Both render nothing until NEXT_PUBLIC_META_PIXEL_ID is set; the
+            pixel then loads only after the visitor accepts the banner. */}
+        <MetaPixel />
+        <CookieConsent />
       </body>
     </html>
   );

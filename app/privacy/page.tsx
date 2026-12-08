@@ -3,13 +3,15 @@ import Link from "next/link";
 import { PageHeader } from "@/components/ui";
 import { getSettings } from "@/lib/data";
 import { site } from "@/lib/site";
+import { metaPixelId } from "@/lib/consent";
+import { CookieSettingsButton } from "@/components/CookieConsent";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Privacy Notice",
   description:
-    "What Island Route Sri Lanka does with the details you send us, who processes them, what cookies this site sets, and how to have your data deleted.",
+    "What Island Route Sri Lanka does with the details you send us, who processes them, which cookies this site sets and when, and how to have your data deleted.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -35,12 +37,13 @@ export const metadata: Metadata = {
  *   • the field lists come from the two inserts in lib/actions.ts;
  *   • the processors are the four this project actually talks to — Supabase,
  *     Vercel, Telegram and Google;
- *   • the cookie section is exhaustive because there is nothing else to list:
- *     no analytics or advertising script is loaded anywhere. lib/track.ts does
- *     mention gtag and fbq, but only to call them *if* a pixel is present —
- *     with none installed it is a no-op and sets nothing. The day a Google or
- *     Meta pixel is added, this notice and a consent banner must be updated
- *     in the same change.
+ *   • the cookie section follows the build: the Meta pixel paragraphs render
+ *     only when NEXT_PUBLIC_META_PIXEL_ID is set, which is also the only case
+ *     in which the consent banner (components/CookieConsent.tsx) appears and
+ *     the pixel (components/MetaPixel.tsx) can load. Without the ID the site
+ *     loads no analytics or advertising script, and the notice says so.
+ *     Adding any other tracker (GA4, Google Ads) means updating this notice
+ *     and gating it on the same consent in the same change.
  *
  * ── What still needs a human ───────────────────────────────────────────────
  *
@@ -61,7 +64,7 @@ export const metadata: Metadata = {
  */
 
 /** Bump this whenever the text below changes. A stale date is worse than none. */
-const LAST_UPDATED = "23 October 2026";
+const LAST_UPDATED = "8 December 2026";
 
 function Section({
   id,
@@ -101,6 +104,7 @@ const SECTIONS: [id: string, label: string][] = [
 
 export default async function PrivacyPage() {
   const s = await getSettings();
+  const pixel = Boolean(metaPixelId);
 
   return (
     <>
@@ -165,10 +169,22 @@ export default async function PrivacyPage() {
               </Section>
 
               <Section id="what-we-collect" heading="What we collect">
-                <p>
-                  Only what you type into one of our two forms. Nothing on this
-                  site collects anything about you in the background.
-                </p>
+                {pixel ? (
+                  <p>
+                    What you type into one of our two forms and, only if you
+                    accept advertising cookies, a record of which pages you
+                    visited and whether you tapped a WhatsApp button (see{" "}
+                    <a href="#cookies" className="link-line text-copper-deep">
+                      Cookies
+                    </a>
+                    ).
+                  </p>
+                ) : (
+                  <p>
+                    Only what you type into one of our two forms. Nothing on
+                    this site collects anything about you in the background.
+                  </p>
+                )}
                 <p>
                   <strong className="font-semibold text-ink">
                     When you plan a journey
@@ -202,8 +218,9 @@ export default async function PrivacyPage() {
                   the whole enquiry.
                 </p>
                 <p>
-                  We do not sell your details, we do not share them with
-                  advertisers, and we do not add you to a marketing list. If we
+                  We do not sell your details, we never pass anything you type
+                  into our forms to advertisers, and we do not add you to a
+                  marketing list. If we
                   ever want to email you something you did not ask for, we will
                   ask first.
                 </p>
@@ -211,8 +228,9 @@ export default async function PrivacyPage() {
 
               <Section id="who-sees-it" heading="Who else sees it">
                 <p>
-                  Our own team, and the four service providers the website
-                  depends on to work. Each one only handles what it needs to:
+                  Our own team, and the {pixel ? "five" : "four"} service
+                  providers the website depends on. Each one only handles what
+                  it needs to:
                 </p>
                 <ul className="list-disc space-y-2 pl-5">
                   <li>
@@ -240,18 +258,59 @@ export default async function PrivacyPage() {
                     sent to Google Translate to be translated. Leave the site in
                     English and that second one never happens.
                   </li>
+                  {pixel && (
+                    <li>
+                      <strong className="font-semibold text-ink">Meta</strong>{" "}
+                      (Facebook and Instagram) receives the advertising events
+                      described under Cookies, and only if you accept them. It
+                      never receives your enquiry.
+                    </li>
+                  )}
                 </ul>
               </Section>
 
               <Section id="cookies" heading="Cookies">
-                <p>
-                  This website sets no analytics cookies, no advertising
-                  cookies, and no tracking cookies of any kind. There is no
-                  Google Analytics on it, no Meta pixel, and no third-party
-                  tracker — which is why you have not been shown a cookie
-                  banner. There is nothing to consent to.
-                </p>
-                <p>Two cookies can exist, and both do a job you asked for:</p>
+                {pixel ? (
+                  <>
+                    <p>
+                      This website uses one advertising tool, the Meta pixel,
+                      and only if you say yes on the cookie banner. Until you
+                      do, nothing is loaded from Meta and no advertising cookie
+                      is set. If you decline, or close the page without
+                      choosing, it stays that way. There is no Google Analytics
+                      and no other tracker.
+                    </p>
+                    <p>
+                      If you accept, the pixel sets Meta cookies (such as{" "}
+                      <code>_fbp</code>) and tells Meta which of our pages you
+                      viewed and when you tapped a WhatsApp button. We use that
+                      to measure which ads bring people to us and to show our
+                      ads to people likely to be interested. It does not send
+                      anything you type into our forms. Meta may combine it
+                      with what it already knows if you use Facebook or
+                      Instagram; its own privacy policy covers that part, and
+                      the data may be processed outside your country.
+                    </p>
+                    <p>
+                      You can <CookieSettingsButton /> at any time, and
+                      withdrawing stops anything further being sent. Your
+                      choice itself is remembered in your browser&rsquo;s local
+                      storage, so the banner does not reappear on every page.
+                    </p>
+                    <p>Two other cookies can exist, and both do a job you asked for:</p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      This website sets no analytics cookies, no advertising
+                      cookies, and no tracking cookies of any kind. There is no
+                      Google Analytics on it, no Meta pixel, and no third-party
+                      tracker — which is why you have not been shown a cookie
+                      banner. There is nothing to consent to.
+                    </p>
+                    <p>Two cookies can exist, and both do a job you asked for:</p>
+                  </>
+                )}
                 <ul className="list-disc space-y-2 pl-5">
                   <li>
                     A translation cookie, set only if you pick a language other
