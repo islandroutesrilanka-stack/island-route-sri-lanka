@@ -85,7 +85,7 @@ const itinerary = [
   },
 ];
 
-const MESSAGE = `Hi Island Route! I'm interested in the 7-Day Winter Sun Tour (Airport → Sigiriya → Kandy → Ella → Yala → South Coast).\n\nArrival date:\nGuests:\nVehicle (sedan / SUV / KDH van):\nHelp with hotels (yes / no):`;
+const MESSAGE = `Hi Island Route! I'm interested in the 7-Day Winter Sun Tour (Airport → Sigiriya → Kandy → Ella → Yala → South Coast).\n\nArrival date:\nGuests:\nVehicle (sedan / crossover / electric SUV / KDH van):\nHelp with hotels (yes / no):`;
 
 const faqs = [
   {

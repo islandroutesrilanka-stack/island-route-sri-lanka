@@ -27,7 +27,9 @@ const TOUR_DAYS = 7;
 /* Prices and wording that must never come back. Extend when a rate changes. */
 const RETIRED = [
   /US\$\s?80\b/, /(?<![\w$])\$80\b/, /US\$\s?560\b/, /(?<![\w$])\$560\b/,
-  /\bBYD\b/i, /\belectric\b/i, /\bhybrid\b/i, /\beco-luxury\b/i, /\bup to 4 guests\b/i,
+  /\beco-luxury\b/i,
+  // Dec 2026 fleet update: the SUV tier became "Comfort Crossover / Mini Van", 1–4 guests.
+  /\bSUV \/ Mini Van\b/, /\bSedan Car\b/, /\bKDH High-Roof Van\b/, /\b1[–-]5 guests\b/i, /\bup to 5 guests\b/i,
 ];
 
 /* ── source of truth ──────────────────────────────────────────────────── */

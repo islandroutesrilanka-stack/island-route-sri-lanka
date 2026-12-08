@@ -47,7 +47,7 @@ type Trip = {
 };
 
 const ask = (trip: string) =>
-  `Hi Island Route! I'm staying on the South Coast and would like a quote for a private ${trip}.\n\nStaying at (hotel / town):\nDate:\nGuests:\nVehicle (sedan / SUV / KDH van):`;
+  `Hi Island Route! I'm staying on the South Coast and would like a quote for a private ${trip}.\n\nStaying at (hotel / town):\nDate:\nGuests:\nVehicle (sedan / crossover / electric SUV / KDH van):`;
 
 const trips: Trip[] = [
   {
@@ -104,7 +104,7 @@ const faqs = [
   },
   {
     q: "How is a day trip priced?",
-    a: `The vehicle and driver are a fixed daily rate — ${dayRates.map((r) => `US$${r.usdPerDay} for the ${r.label} (${r.pax})`).join(", ")}, per vehicle, not per person, with fuel, tolls, parking and the driver's costs included. Safari jeeps and park entrance tickets are not part of the vehicle rate: we quote them alongside it at the current park price, so you get one total on WhatsApp before you confirm.`,
+    a: `The vehicle and driver are a fixed daily rate — ${dayRates.map((r) => `US$${r.usdPerDay} for the ${r.label}, ${r.pax}`).join(", ")}, per vehicle, not per person, with fuel, tolls, parking and the driver's costs included. Safari jeeps and park entrance tickets are not part of the vehicle rate: we quote them alongside it at the current park price, so you get one total on WhatsApp before you confirm.`,
   },
   {
     q: "Yala or Udawalawe?",
@@ -234,7 +234,7 @@ export default function SouthCoastDayTripsPage() {
             </p>
             <div className="mt-7">
               <WaButton
-                message={"Hi Island Route! I'm on the South Coast and interested in a 2-day Ella + Yala loop.\n\nStaying at:\nDates:\nGuests:\nVehicle (sedan / SUV / KDH van):"}
+                message={"Hi Island Route! I'm on the South Coast and interested in a 2-day Ella + Yala loop.\n\nStaying at:\nDates:\nGuests:\nVehicle (sedan / crossover / electric SUV / KDH van):"}
                 label="Quote the 2-day loop"
               />
             </div>

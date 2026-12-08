@@ -155,8 +155,8 @@ export type Vehicle = {
 export const fleet: Vehicle[] = [
   {
     slug: "executive-sedan",
-    name: "Executive Sedan",
-    category: "Comfort · 3 adults, or a family with children",
+    name: "Sedan & Compact SUV",
+    category: "Sedan car, Toyota Raize or similar · 1–3 guests",
     passengers: 3,
     luggage: "2 large + 2 cabin",
     features: [
@@ -171,9 +171,9 @@ export const fleet: Vehicle[] = [
   },
   {
     slug: "premium-suv",
-    name: "SUV / Mini Van",
-    category: "Comfort+ · up to 5 guests",
-    passengers: 5,
+    name: "Comfort Crossover / Mini Van",
+    category: "Honda Vezel, mini van or similar · 1–4 guests",
+    passengers: 4,
     luggage: "3 large + 2 cabin",
     features: [
       "Elevated seating & panoramic views",
@@ -185,9 +185,27 @@ export const fleet: Vehicle[] = [
     image: commonsPlaces["Nuwara Eliya"].src,
   },
   {
+    // Offline seed only. The live fleet comes from Supabase, where this vehicle
+    // needs adding (slug "byd-electric") for the electric / hybrid rate to show
+    // on /about#fleet.
+    slug: "byd-electric",
+    name: "Modern Electric / Hybrid SUV",
+    category: "BYD SUV or similar · 1–4 guests",
+    passengers: 4,
+    luggage: "3 large + 2 cabin",
+    features: [
+      "Near-silent electric or hybrid drive",
+      "Lower emissions on every route",
+      "Full climate control",
+      "Smooth, modern cabin",
+    ],
+    idealFor: "Couples and small families who want a quiet, modern, lower-emission ride.",
+    image: commonsPlaces["Nuwara Eliya"].src,
+  },
+  {
     slug: "high-roof-van",
-    name: "High-Roof Van (KDH)",
-    category: "Group · up to 8 guests",
+    name: "High-Roof Tour Van (Toyota KDH)",
+    category: "Group · up to 8 guests & surfboards",
     passengers: 8,
     luggage: "6 large + surfboards",
     features: [

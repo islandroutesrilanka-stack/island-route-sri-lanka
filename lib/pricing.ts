@@ -17,19 +17,22 @@
  * shows "quoted per route", never a price — so if a slug is edited in the CMS
  * the site stops quoting rather than quoting something wrong.
  *
- * ── Why three rates ───────────────────────────────────────────────────────
+ * ── Why four rates ────────────────────────────────────────────────────────
  *
- * Three are published because three were set: sedan, SUV / mini van and KDH
- * van. The mini coach and the safari jeep are still quoted per route, because
- * inventing a number for them would be worse than the honest absence of one.
- * Add a tier below when a rate actually exists.
+ * Four are published because four were set: sedan / compact SUV, comfort
+ * crossover / mini van, the electric / hybrid SUV and the KDH tour van. The
+ * mini coach and the safari jeep are still quoted per route, because inventing
+ * a number for them would be worse than the honest absence of one. Add a tier
+ * below when a rate actually exists.
  *
- * Order matters: cards render in array order, so it runs cheapest first.
+ * Order matters: cards render in array order, so it runs cheapest first, with
+ * the electric / hybrid SUV ahead of the van at the same rate, since it seats
+ * the same 1–4 as the tier before it.
  */
 
 /* ------------------------------- Day rates -------------------------------- */
 
-export type RateId = "car" | "suv" | "van";
+export type RateId = "car" | "suv" | "byd" | "van";
 
 export type DayRate = {
   /**
@@ -47,31 +50,42 @@ export type DayRate = {
   vehicleSlugs: string[];
   /** Guest range, short, for card chips and WhatsApp templates ("1–3 guests"). */
   pax: string;
-  /** Marks the eco upgrade so cards can set it apart. */
+  /** Marks the electric / hybrid tier so cards can set it apart. */
   highlight?: string;
 };
 
 export const dayRates: DayRate[] = [
   {
     id: "car",
-    label: "Sedan Car",
+    label: "Sedan & Compact SUV",
     usdPerDay: 85,
     pax: "1–3 guests",
     suits:
-      "Couples, solo travellers and young families — up to 3 adults, or 2 adults with up to 3 children, with luggage.",
+      "A sedan car, Toyota Raize or similar. Couples, solo travellers and young families — up to 3 adults, or 2 adults with up to 3 children, with luggage.",
     vehicleSlugs: ["executive-sedan"],
   },
   {
     id: "suv",
-    label: "SUV / Mini Van",
+    label: "Comfort Crossover / Mini Van",
     usdPerDay: 95,
-    pax: "1–5 guests",
-    suits: "Families and friends who want more room and luggage space — up to 5 guests.",
+    pax: "1–4 guests",
+    suits:
+      "A Honda Vezel, mini van or similar. Families and friends who want more room and luggage space.",
     vehicleSlugs: ["premium-suv"],
   },
   {
+    id: "byd",
+    label: "Modern Electric / Hybrid SUV",
+    usdPerDay: 120,
+    pax: "1–4 guests",
+    highlight: "Electric / hybrid",
+    suits:
+      "A BYD SUV or similar. A modern, near-silent electric or hybrid ride — the quiet, lower-emission way round the island.",
+    vehicleSlugs: ["byd-electric"],
+  },
+  {
     id: "van",
-    label: "KDH High-Roof Van",
+    label: "High-Roof Tour Van (Toyota KDH)",
     usdPerDay: 120,
     pax: "1–8 guests",
     suits: "Families, groups and surfers — up to 8 guests, with surfboards inside.",
@@ -194,7 +208,7 @@ export function tripDays(duration: string): number | null {
  */
 export const transportInclusions = [
   "Private vehicle and English-speaking chauffeur guide",
-  "Fuel and all vehicle running costs",
+  "Fuel or charging, and all vehicle running costs",
   "All parking fees, tolls and highway charges",
   "Driver's accommodation and meals",
   "No hidden charges — all-inclusive transport",

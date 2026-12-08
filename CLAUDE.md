@@ -17,16 +17,17 @@ islandroutesrilanka.com sells private chauffeur-driven travel in Sri Lanka: airp
 
 ## Pricing: one source of truth
 
-`lib/pricing.ts` → `dayRates`, joined onto fleet vehicles by slug. Every rate is per vehicle, per day, all-inclusive (fuel, tolls, parking, the driver's meals and lodging).
+`lib/pricing.ts` → `dayRates`, joined onto fleet vehicles by slug. Every rate is per vehicle, per day, all-inclusive (fuel or charging, tolls, parking, the driver's meals and lodging).
 
 | Tier | Guests | Per day | 7 days |
 |---|---|---|---|
-| Sedan Car (`executive-sedan`) | 1–3 | US$85 | US$595 |
-| SUV / Mini Van (`premium-suv`) | 1–5 | US$95 | US$665 |
-| KDH High-Roof Van (`high-roof-van`) | 1–8 | US$120 | US$840 |
+| Sedan & Compact SUV (`executive-sedan`; Toyota Raize or similar) | 1–3 | US$85 | US$595 |
+| Comfort Crossover / Mini Van (`premium-suv`; Honda Vezel or similar) | 1–4 | US$95 | US$665 |
+| Modern Electric / Hybrid SUV (`byd-electric`; BYD SUV or similar) | 1–4 | US$120 | US$840 |
+| High-Roof Tour Van (Toyota KDH) (`high-roof-van`) | 1–8 + surfboards | US$120 | US$840 |
 
 - The mini coach and safari jeep are **quoted per route** and never show a price.
-- **Retired, must not reappear:** US$80 / US$560, BYD / electric / hybrid / eco-luxury, "up to 4 guests". The full list is `RETIRED` in `scripts/promote-audit.mjs`.
+- **Retired, must not reappear:** US$80 / US$560, eco-luxury, the old labels "Sedan Car", "SUV / Mini Van" and "KDH High-Roof Van", and "1–5 guests" / "up to 5 guests". The full list is `RETIRED` in `scripts/promote-audit.mjs`. (The BYD electric / hybrid tier was held in Dec 2026 and restored on 9 Dec 2026.)
 - Never hard-code a rate in a page, a FAQ, JSON-LD or `MARKETING_KIT.md` prose without checking it against `dayRates`. Use `dayRates`, `rateById()`, `lowestDayRate` and `money()`.
 - When a rate changes:
   1. Edit `dayRates`.
