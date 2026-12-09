@@ -35,6 +35,7 @@ import { clampDesc } from "@/lib/seo";
 import WhyBookDirect from "@/components/patterns/WhyBookDirect";
 import InclusionsStrip from "@/components/patterns/InclusionsStrip";
 import ItineraryHighlights from "@/components/patterns/ItineraryHighlights";
+import PackageCards from "@/components/patterns/PackageCards";
 
 export const revalidate = 60;
 
@@ -226,6 +227,9 @@ export default async function ServicesPage() {
               </div>
             </div>
           </section>
+
+          {/* The three dry-season packages, priced from the rates above. */}
+          <PackageCards source="packages:services" />
 
           <section className="py-16 md:py-24">
             <div className="mx-auto max-w-wrap px-5 md:px-8 space-y-16 md:space-y-24">

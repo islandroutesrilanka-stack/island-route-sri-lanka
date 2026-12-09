@@ -14,6 +14,7 @@ import ReviewRail from "@/components/patterns/ReviewRail";
 import InclusionsStrip from "@/components/patterns/InclusionsStrip";
 import QuickRoutes from "@/components/patterns/QuickRoutes";
 import ItineraryHighlights from "@/components/patterns/ItineraryHighlights";
+import PackageCards from "@/components/patterns/PackageCards";
 import { resolveHero } from "@/lib/media/hero";
 import {
   getSettings,
@@ -292,6 +293,10 @@ export default async function HomePage() {
           above is unchanged until the first review is published through the
           admin. At that moment this appears by itself, with no deploy. That is
           the whole reason it is mounted now rather than later. */}
+      {/* The three dry-season packages, priced from the day rates: deep,
+          between the sand destinations and the dune itinerary below. */}
+      <PackageCards source="packages:home" />
+
       {/* A real week, day by day: dune, between the sand destinations
           above and the reviews / closing band below. */}
       <ItineraryHighlights source="itinerary:home" />

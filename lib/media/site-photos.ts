@@ -182,6 +182,47 @@ export function buildSitePhotos(m: Record<SourceKey, MediaAsset>) {
       depicts: "Galle Fort",
       provenance: m.galleFortStreet.provenance,
     },
+    /* Package cards (Dec 2026): own frames, graded warm, 4:3 at 1440px. */
+    packageSafari: {
+      src: "/images/packages/safari-elephant-family-track.webp",
+      alt: "A wild elephant family with a calf crossing a dirt safari track through tall grass",
+      width: 1440,
+      height: 1080,
+      focal: "50% 55%",
+      blurDataURL: "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAgCdASoQAAwAA4BaJbACdAEQ5XWp+bMX9AAA/oQPpx2mMbQjJzvFpX8MZHW7Lu26fnjouJkN2GKW9MYqC2yBZTShYjVTXVWdxKkmO/XvvgMXZBt7CgHdatAAAA==",
+      depicts: "Wild elephants on safari",
+      provenance: own(),
+    },
+    packageHillTrain: {
+      src: "/images/packages/hill-country-train-mist-curve.webp",
+      alt: "A blue hill-country train curving through misty eucalyptus forest, seen from an open carriage door",
+      width: 1440,
+      height: 1080,
+      focal: "40% 50%",
+      blurDataURL: "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAwAA4BaJaAC7AEfN2PnjryAAPzqohk+NEKhX6fjfXg7FolDGH+eBVificblhlfA82/p+qTfZWNQTkbG8mT8YYZJqyZ5glM+IAAA",
+      depicts: "Hill-country railway",
+      provenance: own(),
+    },
+    packageSigiriyaView: {
+      src: "/images/packages/sigiriya-summit-view.webp",
+      alt: "The view from the summit of Sigiriya over its ancient pool and an unbroken sweep of forest to the hills",
+      width: 1440,
+      height: 1080,
+      focal: "50% 60%",
+      blurDataURL: "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAwAA4BaJaACdAEPDvrTKmAA/uqm2KlWHPV/XG+Bnq/F+UCm0UOM9yd/ACxlnxO+5G6lb64XLYmYOT4dwD/GfREBnqAAAAA=",
+      depicts: "Sigiriya, Cultural Triangle",
+      provenance: own(),
+    },
+    packageMirissaPalms: {
+      src: "/images/packages/mirissa-coconut-tree-hill-palms.webp",
+      alt: "A traveller seen from behind on the red earth of Coconut Tree Hill, Mirissa, looking out over palms to the sea",
+      width: 1440,
+      height: 1080,
+      focal: "50% 60%",
+      blurDataURL: "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAwAA4BaJbACdADLtgLoMAD928G0tzV8Ibz2JQXR4H8VXQMCBsrLciCGAsZVxvLb4rZz+dUcv0rzSXT8bxMAgYDeAAAA",
+      depicts: "Coconut Tree Hill, Mirissa",
+      provenance: own(),
+    },
   } satisfies Record<string, MediaAsset>;
 }
 

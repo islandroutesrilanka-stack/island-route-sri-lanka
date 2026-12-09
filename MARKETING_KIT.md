@@ -814,3 +814,151 @@ These are drop-ins for the ad sets in sections 1–2. They reuse the phrasing pe
 - 7-day itineraries:
   - [Rough Guides](https://roughguides.com/sri-lanka/itineraries/7-days-in-sri-lanka-itinerary)
   - [The Common Wanderer](https://thecommonwanderer.com/blog/7-day-sri-lanka-itinerary/)
+
+---
+
+## 7. Package campaign: three dry-season private tours (added 9 December 2026)
+
+The three package cards on the homepage and `/services` (`#packages`). Data lives in `lib/itineraries.ts` → `tourPackages`; every price is `days × dayRates`, so re-check this table whenever a rate changes.
+
+| Package | Compact SUV / Sedan (1–3) | Crossover SUV / MPV (1–4) | Electric / Hybrid SUV (1–4) | High-Roof Tour Van (1–8) |
+|---|---|---|---|---|
+| 5-Day South Coast & Safari Highlights | US$425 | US$475 | US$600 | US$600 |
+| 7-Day Classic Island Loop: Culture, Hills & Beach | US$595 | US$665 | US$840 | US$840 |
+| 10-Day Grand Sri Lanka & Surf Coast Explorer | US$850 | US$950 | US$1,200 | US$1,200 |
+
+*Per vehicle, not per person.* "All-inclusive" = vehicle, chauffeur guide, fuel or charging, tolls, parking, the driver's meals and room. **Never** imply hotels, meals, entry tickets, safari jeeps or surf lessons are included.
+
+**Landing URLs:** `https://islandroutesrilanka.com/#packages` (homepage cards) · the 7-day also has `https://islandroutesrilanka.com/winter-sun-tour-7-days`. Booking deep link: `/book?tour=<package title>`.
+
+### 7.1 Campaign C settings ("Winter Sun Packages")
+
+| Setting | Value |
+|---|---|
+| Objective | Engagement → Messaging (Click-to-WhatsApp, +94 77 106 6677) — or Traffic to `/#packages` if the WhatsApp number isn't linked to the Page |
+| Pixel / dataset | `1033002276518138` (fires `Contact` on every wa.me click via `WhatsAppTracker`) |
+| Budget | Ad-set budgets, set by the owner at publish time (start low, e.g. a few US$/day per ad set, and review after 7 days) |
+| Placements | Advantage+ placements; check the 4:5 crop in Feed and 9:16-safe area in Stories/Reels |
+| UTM | `?utm_source=meta&utm_medium=paid_social&utm_campaign=C_packages&utm_content={package}` |
+
+### 7.2 Ad sets & targeting
+
+**C1 — In Sri Lanka Now**
+- Location: Sri Lanka, *People traveling in this location* (if Meta no longer offers this option, use *People living in or recently in* and narrow with the interests below)
+- Language: English (All)
+- Interests: Yala National Park, Ella, Mirissa, Galle, Sigiriya, Surfing
+- Lead creative: 5-Day South Coast & Safari
+
+**C2 — Winter Sun Source Markets**
+- Locations: United Kingdom, Germany, Australia, France, Netherlands, Switzerland (*People living in or recently in*)
+- Language: English (All)
+- Audience: Behaviours → Frequent international travellers; interests Sri Lanka, Travel to Sri Lanka, Backpacking, Surfing
+- Lead creatives: 7-Day Classic Loop and 10-Day Grand
+
+**Excluding agents, tour operators and drivers:** Meta has removed detailed-targeting *exclusions* for most ad accounts, so interest/job-title exclusions may not be available. Workarounds: exclude a Custom Audience of known trade contacts if you have one, keep Advantage+ audience *off* so interests are respected, and add a line to the WhatsApp first reply that we don't do trade rates.
+
+### 7.3 Creatives (own photography, graded, EXIF stripped)
+
+Folder: `meta-ads-creatives/` — each in `_4x5.jpg` (1080×1350, Feed) and `_1x1.jpg` (1080×1080).
+
+| Creative | Use with |
+|---|---|
+| `mirissa-coconut-tree-hill-palms` | 5-Day South Coast & Safari |
+| `safari-elephant-family-track` | 5-Day (safari angle), C1 |
+| `hill-country-train-mist-curve` | 7-Day Classic Loop |
+| `sigiriya-summit-view` / `sigiriya-summit-pool` | 10-Day Grand |
+
+There is no own surf photograph yet: don't run a surf-led creative until one exists (no stock, no AI).
+
+### 7.4 Copy
+
+**C-5 — 5-Day South Coast & Safari Highlights**
+```
+5 days, your own car and driver, the best of the south ☀️
+
+🏰 Galle Fort at sunset
+🌴 Mirissa's palm-fringed coast (whale season Dec–Apr)
+🐆 Leopard country at Yala
+🐘 Elephant herds at Udawalawe
+
+From US$425 per vehicle for all 5 days, not per person. Fuel, tolls, parking and the driver's meals & room included. You pick the hotels.
+
+👉 Tap to WhatsApp us your dates.
+```
+- Headline: `5-Day South Coast & Safari`
+- Description: `Private car + driver from US$425 per vehicle`
+
+**C-7 — 7-Day Classic Island Loop**
+```
+One week. One driver. Culture, hills and beach in the right order. 🇱🇰
+
+Sigiriya rock fortress → Kandy → the hill-country train to Ella → a Yala safari → the southern beaches.
+
+From US$595 per vehicle for 7 days (not per person). Fuel, tolls and the driver's costs included.
+
+👉 Check your dates on WhatsApp.
+```
+- Headline: `7-Day Sri Lanka, Private Driver`
+- Description: `From US$595 per vehicle, all 7 days`
+
+**C-10 — 10-Day Grand Sri Lanka & Surf Coast Explorer**
+```
+Ten days to see it all, then catch a wave. 🏄
+
+Sigiriya & Polonnaruwa → Kandy → tea country → the Ella train → Yala → the south coast's surf breaks at Weligama, Midigama and Hiriketiya.
+
+From US$850 per vehicle for 10 days, not per person. Fuel, tolls and the driver's meals & room included.
+
+👉 Tap to plan it on WhatsApp.
+```
+- Headline: `10-Day Grand Sri Lanka Tour`
+- Description: `Private car + driver from US$850 per vehicle`
+
+### 7.5 WhatsApp templates
+
+**`/5day`**
+```
+Hi {NAME}! Here's the 5-Day South Coast & Safari Highlights for {DATES} ☀️
+
+Day 1 Airport → Galle Fort
+Day 2 Galle → Mirissa (stilt fishermen, Coconut Tree Hill)
+Day 3 Mirissa → Yala, afternoon safari
+Day 4 Yala → Udawalawe elephant safari
+Day 5 Udawalawe → Airport
+
+🚗 Private transport, 5 days:
+• Compact SUV / sedan (1–3 guests): US$425
+• Mid-size crossover SUV / MPV (1–4 guests): US$475
+• Electric / hybrid SUV (1–4 guests): US$600
+• High-roof tour van, Toyota HiAce (up to 8 guests): US$600
+Per vehicle, not per person. Fuel or charging, tolls, parking, and the driver's meals & room included.
+
+Not included: hotels, entrance tickets, safari jeeps, whale-watching boat. Happy to quote these too.
+```
+
+**`/10day`**
+```
+Hi {NAME}! Here's the 10-Day Grand Sri Lanka & Surf Coast Explorer for {DATES} 🏄
+
+Day 1 Airport → Sigiriya
+Day 2 Sigiriya Rock & Dambulla caves
+Day 3 Polonnaruwa
+Day 4 Kandy, Temple of the Tooth
+Day 5 Tea country, Nuwara Eliya
+Day 6 Hill-country train → Ella
+Day 7 Nine Arch Bridge → Yala
+Day 8 Dawn safari → Weligama
+Day 9 Surf day: Weligama, Midigama, Hiriketiya
+Day 10 Galle Fort → Airport
+
+🚗 Private transport, 10 days:
+• Compact SUV / sedan (1–3 guests): US$850
+• Mid-size crossover SUV / MPV (1–4 guests): US$950
+• Electric / hybrid SUV (1–4 guests): US$1,200
+• High-roof tour van, Toyota HiAce (up to 8 guests + boards): US$1,200
+Per vehicle, not per person. Fuel or charging, tolls, parking, and the driver's meals & room included.
+
+Not included: hotels, entrance tickets, train fare, safari jeep, surf lessons.
+```
+
+For the 7-day, use `/7day` (section 4.7).
