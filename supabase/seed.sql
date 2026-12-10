@@ -66,9 +66,9 @@ insert into public.gallery (src,caption,category,sort) values ('/commons/negambo
 
 insert into public.site_settings (key,value) values ('site_name','Island Route Sri Lanka') on conflict (key) do update set value = excluded.value;
 insert into public.site_settings (key,value) values ('tagline','Private journeys across the pearl of the Indian Ocean') on conflict (key) do update set value = excluded.value;
-insert into public.site_settings (key,value) values ('phone_display','+94 77 106 6677') on conflict (key) do update set value = excluded.value;
-insert into public.site_settings (key,value) values ('phone_e164','+94771066677') on conflict (key) do update set value = excluded.value;
-insert into public.site_settings (key,value) values ('whatsapp_number','94771066677') on conflict (key) do update set value = excluded.value;
+insert into public.site_settings (key,value) values ('phone_display','+94 70 282 8819') on conflict (key) do update set value = excluded.value;
+insert into public.site_settings (key,value) values ('phone_e164','+94702828819') on conflict (key) do update set value = excluded.value;
+insert into public.site_settings (key,value) values ('whatsapp_number','94702828819') on conflict (key) do update set value = excluded.value;
 insert into public.site_settings (key,value) values ('email','islandroutesrilanka@gmail.com') on conflict (key) do update set value = excluded.value;
 insert into public.site_settings (key,value) values ('address','Colombo, Sri Lanka') on conflict (key) do update set value = excluded.value;
 insert into public.site_settings (key,value) values ('seo_title','Island Route Sri Lanka | Private Journeys & Custom Tours') on conflict (key) do update set value = excluded.value;

@@ -1,7 +1,7 @@
 # South Coast Peak Season — Marketing & Ad Kit
 
 **Island Route Sri Lanka · Season: December 2026 – April 2027**
-WhatsApp: +94 77 106 6677 · Web: islandroutesrilanka.com
+WhatsApp: +94 70 282 8819 · Web: islandroutesrilanka.com
 
 ---
 
@@ -48,7 +48,7 @@ These come from the site itself. Keep every piece of copy consistent with them, 
 | Bid strategy | Highest volume (lowest cost per conversation) |
 | Placements | Advantage+ placements, but check that **IG Reels, IG Stories, FB Reels and FB Feed** are included. Exclude Audience Network. |
 | Schedule | Always on, Dec 1 – Apr 30. Review weekly. |
-| Conversion location | WhatsApp, linked to +94 77 106 6677 (WhatsApp Business) |
+| Conversion location | WhatsApp, linked to +94 70 282 8819 (WhatsApp Business) |
 
 ### 1.2 Ad sets & targeting
 
@@ -309,7 +309,7 @@ Use only the operator's own photographs and footage (the `/photography` set on t
 
 ## 3. Seven Reel / TikTok scripts
 
-Format for all: 9:16, 15–30 s, captions burned in, trending audio at low volume under the voice/natural sound. End card: logo + "WhatsApp +94 77 106 6677".
+Format for all: 9:16, 15–30 s, captions burned in, trending audio at low volume under the voice/natural sound. End card: logo + "WhatsApp +94 70 282 8819".
 
 ### Reel 1 — "Boards ride inside" (Airport → surf town)
 
@@ -835,7 +835,7 @@ The three package cards on the homepage and `/services` (`#packages`). Data live
 
 | Setting | Value |
 |---|---|
-| Objective | Engagement → Messaging (Click-to-WhatsApp, +94 77 106 6677) — or Traffic to `/#packages` if the WhatsApp number isn't linked to the Page |
+| Objective | Engagement → Messaging (Click-to-WhatsApp, +94 70 282 8819) — or Traffic to `/#packages` if the WhatsApp number isn't linked to the Page |
 | Pixel / dataset | `1033002276518138` (fires `Contact` on every wa.me click via `WhatsAppTracker`) |
 | Budget | Ad-set budgets, set by the owner at publish time (start low, e.g. a few US$/day per ad set, and review after 7 days) |
 | Placements | Advantage+ placements; check the 4:5 crop in Feed and 9:16-safe area in Stories/Reels |
@@ -962,3 +962,68 @@ Not included: hotels, entrance tickets, train fare, safari jeep, surf lessons.
 ```
 
 For the 7-day, use `/7day` (section 4.7).
+
+## 8. Carousel ad: 5-Day South Coast & Safari (added 10 December 2026)
+
+A 4-card Facebook & Instagram carousel for Campaign C, added to both ad sets (C1 and C2) next to the single-image ads. Prices are `5 × dayRates`; re-check them whenever a rate changes.
+
+### 8.1 Cards (all 1080×1350, own photography, EXIF/GPS stripped, faces blurred)
+
+Folder: `meta-ads-creatives/`
+
+| # | File | Card headline | Card description |
+|---|---|---|---|
+| 1 | `5day-carousel-01-cover_4x5.jpg` (price graphic on the Mirissa palms photo) | `From US$425 per vehicle` | `All 5 days, all-inclusive` |
+| 2 | `5day-carousel-02-south-coast-stilt-fishing_4x5.jpg` (fisherman's face blurred) | `Galle Fort & Mirissa coast` | `South coast at your own pace` |
+| 3 | `5day-carousel-03-safari-elephant-mother-calf_4x5.jpg` | `Leopards & elephants` | `Yala and Udawalawe on the way` |
+| 4 | `5day-carousel-04-safari-elephant-herd_4x5.jpg` | `Your route, your pace` | `WhatsApp +94 70 282 8819` |
+
+The cover lists all four tiers with 5-day totals: Compact SUV / Sedan (Toyota Raize / Axio, 1–3 guests) US$425 · Mid-Size Crossover SUV / MPV (Honda Vezel / mini van, 1–4) US$475 · Modern Electric / Hybrid SUV (BYD Atto 3 / Sealion, 1–4) US$600 · High-Roof Tour Van (Toyota HiAce (KDH) high-roof, 1–8) US$600. Source HTML is regenerated from `lib/pricing.ts`, so re-render it if a rate changes. The photos aren't tagged with a location, so don't caption the elephant cards with a specific park.
+
+### 8.2 Copy
+
+**Primary text**
+```
+Your own car and driver for 5 days on Sri Lanka's south coast 🌴
+
+Galle Fort → Mirissa → leopard country at Yala → elephant herds at Udawalawe. It's your route: stay longer, add Ella, or skip a stop. Just tell your driver.
+
+From US$425 per vehicle for all 5 days, not per person. Fuel or charging, tolls, parking and your driver's meals & room are all included, so there's nothing extra to pay the driver.
+
+🚗 Toyota Raize / Axio · Honda Vezel / mini van · BYD Atto 3 / Sealion · Toyota HiAce (KDH) high-roof for groups up to 8
+
+Hotels, park fees and safari jeeps are extra. You choose them, and we can suggest some.
+
+💬 WhatsApp +94 70 282 8819 with your dates and group size, and we'll reply with your vehicle options and price.
+```
+- Headline: `5-Day South Coast & Safari, US$425`
+- Description: `Per vehicle, all-inclusive. Book on WhatsApp`
+- CTA: Send WhatsApp message
+- WhatsApp pre-filled message: `Hi! I'm interested in the 5-Day South Coast & Safari. My dates:`
+
+### 8.3 Targeting: as briefed vs as built
+
+| Brief | Built in Ads Manager | Why |
+|---|---|---|
+| C1: Sri Lanka, *People traveling in this location* | Sri Lanka, Meta's default location setting | Meta no longer offers the "traveling in" / "living in or recently in" choice on this account |
+| C2: UK, DE, AU, FR, NL, CH, *living in or recently in* | The same six countries, default location setting | As above |
+| Interests Yala, Ella, Mirissa, Galle, Sigiriya, Surfing | Surfing, safari / adventure travel, frequent international travellers, with Advantage+ audience on | Named places aren't offered as interests |
+| Exclude local agents, operators and drivers | Not available | Meta removed detailed-targeting exclusions; the WhatsApp first reply covers trade enquiries instead |
+| Pixel `1033002276518138` | UTMs only | A click-to-WhatsApp ad has no website event to attach; the pixel still fires `Contact` on site wa.me clicks |
+
+UTM: `utm_source=meta&utm_medium=paid_social&utm_campaign=C_packages&utm_content=5day_carousel_C1` (or `_C2`).
+
+## 9. WhatsApp number change to +94 70 282 8819 (10 December 2026): pending Meta steps
+
+The site, the database (`site_settings`) and this kit moved from +94 77 106 6677 to **+94 70 282 8819** on 10 December 2026. Meta still has to catch up. Nothing below has been changed in Meta yet; each step is for the owner to check and publish.
+
+| # | Where | Change | Note |
+|---|---|---|---|
+| 1 | Facebook Page → Settings → Linked accounts → WhatsApp | Link +94 70 282 8819 (replace the old number) | Meta sends a code to the WhatsApp Business app on the new phone; the owner enters it |
+| 2 | Ads Manager → C1 and C2 "5-Day Carousel - WhatsApp" → ad level → Destination | Pick +94 70 282 8819 as the WhatsApp number | Check that it shows once step 1 is done |
+| 3 | C1 and C2 → card 4 description | `WhatsApp +94 77 106 6677` → `WhatsApp +94 70 282 8819` (§8.1) | Any edit sends the ad back to review |
+| 4 | C1 and C2 → primary text | Last line → `💬 WhatsApp +94 70 282 8819 with your dates and group size…` (§8.2) | Same review |
+| 5 | Any image or reel end card with the number burned in | Re-export with +94 70 282 8819 (§3 end card) | Check `meta-ads-creatives/` before reuse |
+| 6 | Instagram bio link, once Instagram is connected | `https://wa.me/94702828819` | |
+
+Status of C1 and C2 (Active or In Review after payment was added) and of the two older single-image drafts (should stay paused) was not verified on 10 December: Ads Manager would not load in the connected browser.

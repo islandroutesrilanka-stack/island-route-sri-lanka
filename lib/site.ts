@@ -42,19 +42,21 @@ export const site = {
     wholesale on 2026-08-12: the owner supplied +94 77 106 6677 as the WhatsApp
     line, and every place the old number appeared was labelling a WhatsApp link
     with it, so keeping the two separate would have printed one number beside a
-    link that opened another.
+    link that opened another. On 2026-12-10 the WhatsApp Business line moved
+    again, to +94 70 282 8819; the live values are the `site_settings` rows
+    (supabase/update-whatsapp-number-2026-12.sql), these are the fallback.
 
     If the voice line ever genuinely differs from the WhatsApp line, split
     `phoneE164`/`phoneDisplay` from `whatsappNumber`/`whatsappDisplay` — the
     call sites are already split along exactly that seam (tel: links read
     phone*, WhatsApp buttons read whatsapp*), so it is a data change only.
   */
-  phoneDisplay: "+94 77 106 6677",
-  phoneE164: "+94771066677",
+  phoneDisplay: "+94 70 282 8819",
+  phoneE164: "+94702828819",
   /** Digits only, no `+` — the shape wa.me requires. */
-  whatsappNumber: "94771066677",
+  whatsappNumber: "94702828819",
   /** Human-readable form of `whatsappNumber`; label WhatsApp links with this. */
-  whatsappDisplay: "+94 77 106 6677",
+  whatsappDisplay: "+94 70 282 8819",
   /**
    * The account's WhatsApp username. Shown as a handle, never used to build a
    * link: wa.me resolves phone numbers, not usernames, so a `wa.me/islandrouteSL`
