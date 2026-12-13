@@ -56,7 +56,7 @@ export const journeys: Tour[] = [
     title: "The Classic All-Island Route",
     category: "Multi-Day",
     duration: "9 days · 8 nights",
-    image: "/photography/nine-arch-bridge-demodara.jpg",
+    image: "/images/destinations/ella-nine-arch-bridge.webp",
     featured: true,
     destinationSlugs: ["sigiriya", "kandy", "ella", "mirissa", "galle"],
     /* Days 2 and 6 — two real stops with no guide page to link to yet. */
@@ -153,7 +153,7 @@ export const journeys: Tour[] = [
     title: "The Cultural Odyssey",
     category: "Multi-Day",
     duration: "8 days · 7 nights",
-    image: "/photography/sigiriya-rock.jpg",
+    image: "/images/packages/sigiriya-summit-view.webp",
     featured: true,
     destinationSlugs: ["sigiriya", "kandy"],
     /* Days 2, 4 and 5. The three ancient capitals the excerpt names but that
@@ -241,7 +241,7 @@ export const journeys: Tour[] = [
     title: "Sun-Kissed Horizons: The Southern Escape",
     category: "Multi-Day",
     duration: "9 days · 8 nights",
-    image: "/photography/mirissa-coconut-tree-hill.jpg",
+    image: "/images/packages/mirissa-coconut-tree-hill-palms.webp",
     featured: true,
     destinationSlugs: ["galle", "mirissa"],
     /* Days 1, 5, 6 and 8 — the coast either side of the two towns that have
@@ -337,7 +337,7 @@ export const journeys: Tour[] = [
     title: "Luxe Serenity in the Hills",
     category: "Multi-Day",
     duration: "7 days · 6 nights",
-    image: "/photography/hill-country-train.jpg",
+    image: "/images/packages/hill-country-train-mist-curve.webp",
     featured: true,
     destinationSlugs: ["kandy", "nuwara-eliya", "ella"],
     /* Days 3 and 4 — the plateau walk and the estate above Haputale. */

@@ -202,10 +202,8 @@ export function RateCards({
 /**
  * The picture slot on a rate card.
  *
- * The fleet renders are labelled "Illustrative" in the frame, because they
- * show the class of car rather than the car that will arrive. A tier with no
- * picture at all (the electric SUV, for now) gets a drawn panel instead of a
- * borrowed photograph of something else.
+ * Only real photographs are shown (see `fleetPhotos`). A tier without one gets
+ * a drawn panel instead of a render or a borrowed photograph of another car.
  */
 export function TierPicture({
   slug,
@@ -226,15 +224,14 @@ export function TierPicture({
             sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw"
             className="transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
-          {photo.illustrative && (
-            <span className="absolute bottom-2.5 left-2.5 bg-deep/75 px-2 py-0.5 text-[10.5px] uppercase tracking-[0.14em] text-sand">
-              Illustrative
-            </span>
-          )}
         </>
       ) : (
         <div className="flex h-full w-full flex-col justify-between bg-[radial-gradient(120%_90%_at_85%_10%,#0B5A50_0%,#07423C_38%,#032722_100%)] p-5 text-sand">
-          <Zap size={26} strokeWidth={1.5} aria-hidden className="text-mango" />
+          {slug === "byd-electric" ? (
+            <Zap size={26} strokeWidth={1.5} aria-hidden className="text-mango" />
+          ) : (
+            <span aria-hidden />
+          )}
           <div>
             <p className="text-[15px] leading-snug">{model}</p>
             <p className="mt-1 text-[12px] text-sand/70">Photograph of our car coming soon</p>

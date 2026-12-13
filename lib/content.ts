@@ -137,7 +137,21 @@ export const services: Service[] = [
  */
 const seatingNotes: Record<string, string> = {
   "executive-sedan": "Up to 3 adults, or 2 adults with up to 3 children",
+  // No published seat count: groups of nine or more, sized to the booking.
+  "mini-coach": "Groups of 9 or more · coach sized to your group",
 };
+
+/**
+ * The eyebrow line on a fleet card. Per-route vehicles get a fixed line in
+ * code so a stale CMS value (the mini coach once read "up to 22 guests")
+ * can never show a seat count or price the rules don't allow.
+ */
+const categoryNotes: Record<string, string> = {
+  "mini-coach": "Groups of 9 or more · quoted per route",
+};
+
+export const categoryLabel = (v: Pick<Vehicle, "slug" | "category">): string =>
+  categoryNotes[v.slug] ?? v.category;
 
 export const seating = (v: Pick<Vehicle, "slug" | "passengers">): string =>
   seatingNotes[v.slug] ?? `Up to ${v.passengers} guests`;
@@ -168,7 +182,7 @@ export const fleet: Vehicle[] = [
     ],
     idealFor:
       "Couples, business travellers, and families travelling with young children.",
-    image: fleetPhotos["executive-sedan"].src,
+    image: "",  // No photograph of our own yet: the card draws a panel.
   },
   {
     slug: "premium-suv",
@@ -183,7 +197,7 @@ export const fleet: Vehicle[] = [
       "Child seats on request",
     ],
     idealFor: "Families and hill-country roads in complete comfort.",
-    image: fleetPhotos["premium-suv"].src,
+    image: "",  // No photograph of our own yet: the card draws a panel.
   },
   {
     // Offline seed only. The live fleet comes from Supabase, where this vehicle
@@ -216,12 +230,12 @@ export const fleet: Vehicle[] = [
       "Cooler box on request",
     ],
     idealFor: "Small groups, surf trips and multi-day circuits.",
-    image: fleetPhotos["high-roof-van"].src,
+    image: "",  // No photograph of our own yet: the card draws a panel.
   },
   {
     slug: "mini-coach",
     name: "Mini Coach",
-    category: "Groups · up to 22 guests",
+    category: "Groups of 9 or more · quoted per route",
     passengers: 22,
     luggage: "Full luggage hold",
     features: [
@@ -231,7 +245,7 @@ export const fleet: Vehicle[] = [
       "Experienced long-route drivers",
     ],
     idealFor: "Wedding parties, retreats and larger tour groups.",
-    image: fleetPhotos["mini-coach"].src,
+    image: "",  // No photograph of our own yet: the card draws a panel.
   },
   {
     slug: "safari-jeep",

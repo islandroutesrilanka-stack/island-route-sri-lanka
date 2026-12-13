@@ -422,7 +422,7 @@ export type SiteSettings = {
 
      `heroSlides` is one slide per line:
 
-         /photography/sigiriya-rock.jpg | Sigiriya rock fortress… | 50% 45%
+         /images/packages/sigiriya-summit-view.webp | The view from Sigiriya… | 50% 45%
 
      path is required; alt and focal point are optional and fall back to the
      registry entry for that path, so verified provenance is never bypassed by
@@ -554,10 +554,10 @@ const defaultSettings: SiteSettings = {
   heroSlideshowEnabled: "true",
   heroSlideDuration: "7",
   heroSlides: [
-    "/photography/sigiriya-rock.jpg",
-    "/photography/nine-arch-bridge-demodara.jpg",
+    "/images/packages/sigiriya-summit-view.webp",
+    "/images/packages/hill-country-train-mist-curve.webp",
     "/photography/arugam-bay.jpg",
-    "/photography/mirissa-coconut-tree-hill.jpg",
+    "/images/packages/mirissa-coconut-tree-hill-palms.webp",
     "/photography/yala-leopard.jpg",
   ].join("\n"),
 

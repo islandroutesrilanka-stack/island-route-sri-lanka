@@ -23,7 +23,7 @@ export const destinations: Destination[] = [
     bestFor: ["History", "Sunrise climbs", "Wildlife nearby"],
     bestTime: "Year-round · driest Jan–Sep",
     highlights: ["Sigiriya Rock Fortress", "Pidurangala sunrise viewpoint", "Dambulla cave temples", "Minneriya elephant gathering"],
-    image: "/photography/sigiriya-rock.jpg",
+    image: "/images/packages/sigiriya-summit-view.webp",
   },
   {
     slug: "kandy",
@@ -35,7 +35,7 @@ export const destinations: Destination[] = [
     bestFor: ["Culture", "Temples", "Gardens"],
     bestTime: "Dec–Apr · Esala Perahera in Jul/Aug",
     highlights: ["Temple of the Sacred Tooth", "Peradeniya Botanical Gardens", "Kandy Lake loop", "Highland railway departure point"],
-    image: "/photography/kandy-tooth-relic-temple.jpg",
+    image: "/images/destinations/kandy-temple-of-the-tooth-shrine.webp",
   },
   {
     slug: "ella",
@@ -47,7 +47,7 @@ export const destinations: Destination[] = [
     bestFor: ["Hiking", "Train rides", "Café culture"],
     bestTime: "Jan–Sep",
     highlights: ["Nine Arch Bridge", "Little Adam's Peak", "Ella Rock hike", "Rawana Falls"],
-    image: "/photography/nine-arch-bridge-demodara.jpg",
+    image: "/images/destinations/ella-nine-arch-bridge.webp",
   },
   {
     slug: "nuwara-eliya",
@@ -98,7 +98,7 @@ export const destinations: Destination[] = [
     bestFor: ["Whale watching", "Beach life", "Seafood"],
     bestTime: "Nov–Apr",
     highlights: ["Blue whale excursions", "Coconut Tree Hill", "Turtle snorkelling", "Secret Beach coves"],
-    image: "/photography/mirissa-coconut-tree-hill.jpg",
+    image: "/images/packages/mirissa-coconut-tree-hill-palms.webp",
   },
   {
     slug: "arugam-bay",

@@ -133,14 +133,14 @@ export function buildSitePhotos(m: Record<SourceKey, MediaAsset>) {
       provenance: own(),
     },
     southCoastMirissa: {
-      src: "/images/destinations/south-coast-mirissa.webp",
-      alt: "Coconut palms on the headland above the sea at Mirissa",
-      width: 1600,
-      height: 1200,
-      focal: "50% 50%",
-      blurDataURL: "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQAgCdASoQAAwAA4BaJbACdAENpj0GdsCAAM4aSQUfvaaLmknzPHCHnr1fxQPbxOU2sCPmAR+LHvkW0QRY0wyH2iQ+HDhrOdDsvnPHWmxBn6Z/3CJiyx8o71mdv79ZzWC8yJuZDgAAAA==",
+      src: "/images/packages/mirissa-coconut-tree-hill-palms.webp",
+      alt: "A traveller seen from behind on the red earth of Coconut Tree Hill, Mirissa, looking out over palms to the sea",
+      width: 1440,
+      height: 1080,
+      focal: "50% 60%",
+      blurDataURL: "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAwAA4BaJbACdADLtgLoMAD928G0tzV8Ibz2JQXR4H8VXQMCBsrLciCGAsZVxvLb4rZz+dUcv0rzSXT8bxMAgYDeAAAA",
       depicts: "Mirissa, South Coast",
-      provenance: m.mirissaCoconutHill.provenance,
+      provenance: own(),
     },
     eastCoastArugam: {
       src: "/images/destinations/east-coast-arugam-bay.webp",
@@ -163,14 +163,14 @@ export function buildSitePhotos(m: Record<SourceKey, MediaAsset>) {
       provenance: m.yalaLeopard.provenance,
     },
     kandyTemple: {
-      src: "/images/destinations/kandy-temple-of-the-tooth.webp",
-      alt: "The Temple of the Sacred Tooth Relic beside the lake in Kandy",
-      width: 1067,
-      height: 1600,
-      focal: "50% 50%",
-      blurDataURL: "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoLABAAA4BaJYwCdAEDfClxocCgAP6aHGmmvjyeHxO1HQIIdlFCnDN1bUy2JzerPpuWyeNf5Mb9Mp6py74idiM64QBqLC29Bnd5cMsu8YwAAA==",
+      src: "/images/destinations/kandy-temple-of-the-tooth-shrine.webp",
+      alt: "The inner shrine doorway of the Temple of the Tooth, Kandy, framed by elephant tusks and Buddhist flags, with two temple drummers",
+      width: 720,
+      height: 1170,
+      focal: "50% 55%",
+      blurDataURL: "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoKABAAA4BaJZgCdAD5dfl878AA/uzdU15aYwckobufkHtsgktgEXWd878tq+vKUxEgPYiDINCaZa4VoLDeuzKnfDWuMNgA",
       depicts: "Temple of the Tooth, Kandy",
-      provenance: m.kandyTempleMoat.provenance,
+      provenance: own(),
     },
     galleFort: {
       src: "/images/destinations/galle-fort.webp",
@@ -237,55 +237,15 @@ export type FleetPhoto = MediaAsset & {
 };
 
 /**
- * Vehicle images by fleet slug.
+ * Vehicle images by fleet slug: real photographs only.
  *
- * The four car, van and coach images are renders of the vehicle class, not
- * photographs of our own cars, and are labelled "illustrative" wherever they
- * appear. Replace each with a real photograph of the vehicle when one exists.
- * There is no image for the electric / hybrid SUV yet; its card uses a drawn
- * panel instead of a stand-in photograph.
+ * The car, van and coach renders that used to stand in here (Dec 2026) were
+ * removed: they showed a class of vehicle rather than ours, and one showed a
+ * man posing as a driver. A tier with no entry gets the drawn panel
+ * ("Photograph of our car coming soon"). Add an entry when a photograph of
+ * our own vehicle exists.
  */
 export const fleetPhotos: Record<string, FleetPhoto> = {
-  "executive-sedan": {
-    src: "/images/fleet/compact-suv-toyota-raize.webp",
-    alt: "A compact SUV of the Toyota Raize type, shown for illustration",
-    width: 1376,
-    height: 768,
-    focal: "50% 55%",
-    blurDataURL: "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQAAkAA4BaJQBOgB9DJmf9YAD2vbiQorqabXaOckq+LRkJstNV8rq+HQx2MnhU5VTmAKL5gDNGroWyJ0AU47IZ95zZ+lZQOBDKDdt8YAA=",
-    illustrative: true,
-    provenance: { kind: "cms", verifiedLocation: false },
-  },
-  "premium-suv": {
-    src: "/images/fleet/crossover-mpv-honda.webp",
-    alt: "A Honda crossover / mini van of the type in this tier, shown for illustration",
-    width: 1600,
-    height: 893,
-    focal: "50% 55%",
-    blurDataURL: "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAQCdASoQAAkAA4BaJZgC7AEOTYngAP7q89nDA5wLwlG/W575Wuuv4/PJ4b03ESelbpDx7DKM6D/YHOT3t3HgWAAAAA==",
-    illustrative: true,
-    provenance: { kind: "cms", verifiedLocation: false },
-  },
-  "high-roof-van": {
-    src: "/images/fleet/high-roof-van-toyota-hiace.webp",
-    alt: "A Toyota HiAce high-roof tour van, shown for illustration",
-    width: 1376,
-    height: 768,
-    focal: "50% 55%",
-    blurDataURL: "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAQCdASoQAAkAA4BaJYgC7ADY2f/oAP4LIWrdUlkAME9ac6i/y3OnNkciIYwRoGCSB3T5N1P7iPxk1D96gi67fRGINHUaYsG1j4/GkBMO1NAA",
-    illustrative: true,
-    provenance: { kind: "cms", verifiedLocation: false },
-  },
-  "mini-coach": {
-    src: "/images/fleet/mini-coach.webp",
-    alt: "A mini coach for larger groups, shown for illustration",
-    width: 1600,
-    height: 893,
-    focal: "50% 55%",
-    blurDataURL: "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADQAQCdASoQAAkAA4BaJbAC7AC9Wo/dhAD+9kYYFjVMd+YHMgi/cBJsxfDr2sfObbr2fEY++uGbrNZmzmgsQoeAArho5nkgC3jQAA==",
-    illustrative: true,
-    provenance: { kind: "cms", verifiedLocation: false },
-  },
   "safari-jeep": {
     src: "/images/fleet/safari-jeep.webp",
     alt: "Open-top safari jeeps on a track in Yala National Park",

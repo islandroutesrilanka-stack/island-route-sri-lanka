@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Users, Briefcase, Check, MessageCircle } from "lucide-react";
 import {
@@ -13,11 +12,16 @@ import EmptyState from "@/components/patterns/EmptyState";
 import { Reveal } from "@/components/motion";
 import { getFleet, getReviews } from "@/lib/data";
 import { rateForVehicle, vehicleWaMessage } from "@/lib/pricing";
-import { seating } from "@/lib/content";
+import { seating, categoryLabel } from "@/lib/content";
 import { RateBadge, InclusionList, TierPicture } from "@/components/patterns/TransportRates";
-import { assetBySrc, fromCmsUrl } from "@/lib/media/registry";
+import { assetBySrc } from "@/lib/media/registry";
 import { fleetPhoto } from "@/lib/media/site-photos";
+import { photography } from "@/lib/media/photography";
 import { waLink, defaultWaMessage, site } from "@/lib/site";
+
+/* Vehicles whose panel names the vehicle rather than its model line: the mini
+   coach's category is a group-size note, not a model. */
+const NO_PHOTO = new Set(["mini-coach"]);
 
 /*
   /fleet and /reviews were merged into this page and now 301 to #fleet and
@@ -101,26 +105,22 @@ export default async function AboutPage() {
             */}
           </div>
           <div className="md:col-span-6 grid grid-cols-2 gap-4 md:gap-6">
-            {/* Both were hotlinked Unsplash stock with no verified location —
- {/* පින්තූරය 01 - Driver */}
+            {/* Owner originals from the photo register only. The previous pair
+                (/commons/about-1.jpg, about-2.jpg) were unregistered, and the
+                first showed a man captioned as our chauffeur who could not be
+                verified as one — a claim about a real person. */}
             <Reveal index={1} className="img-frame aspect-[3/4]">
-              <Image
-                src="/commons/about-1.jpg"
-                alt="Island Route chauffeur with vehicle"
-                fill
+              <Img
+                asset={assetBySrc("/images/packages/hill-country-train-mist-curve.webp")}
                 sizes="(max-width:768px) 50vw, 25vw"
-                className="object-cover"
+                fallbackTone="moss"
               />
             </Reveal>
-
-            {/* පින්තූරය 02 - Tea Estate */}
             <Reveal index={2} className="img-frame aspect-[3/4] mt-10">
-              <Image
-                src="/commons/about-2.jpg"
-                alt="Beautiful tea estate and scenic road in Sri Lanka"
-                fill
+              <Img
+                asset={photography.teaBasketsUpThePath}
                 sizes="(max-width:768px) 50vw, 25vw"
-                className="object-cover"
+                fallbackTone="moss"
               />
             </Reveal>
           </div>
@@ -214,9 +214,11 @@ export default async function AboutPage() {
           ) : (
             <div className="mt-12 space-y-14">
               {fleet.map((v, i) => {
-                const photo = assetBySrc(v.image) ?? fromCmsUrl(v.image, v.name);
+                /* Only a real photograph from the fleet register is shown.
+                   The database may still carry the retired render URLs, so
+                   v.image is not used: anything else gets the drawn panel. */
                 const known = fleetPhoto(v.slug);
-                const isKnown = !!photo && !!known && photo.src === known.src;
+                const photo = known && !known.illustrative ? known : null;
                 return (
                 <Reveal key={v.slug}>
                   <div className="grid gap-0 md:grid-cols-12 border border-ink/10 bg-white/50 overflow-hidden">
@@ -237,28 +239,23 @@ export default async function AboutPage() {
                       ) : (
                         <TierPicture
                           slug={v.slug}
-                          model={v.category.split(" · ")[0]}
-                          className="absolute inset-0"
+                          model={NO_PHOTO.has(v.slug) ? v.name : v.category.split(" · ")[0]}
+                          className="!absolute inset-0"
                         />
                       )}
-                      {isKnown && known.illustrative && (
-                        <span className="absolute bottom-3 left-3 bg-deep/75 px-2 py-0.5 text-[10.5px] uppercase tracking-[0.14em] text-sand">
-                          Illustrative
-                        </span>
-                      )}
-                      {isKnown && known.credit && (
+                      {photo?.credit && (
                         <a
-                          href={known.credit.url}
+                          href={photo.credit.url}
                           target="_blank"
                           rel="noopener noreferrer license"
                           className="absolute bottom-3 left-3 bg-deep/75 px-2 py-0.5 text-[11px] text-sand underline-offset-2 hover:underline"
                         >
-                          Photo: {known.credit.author}, {known.credit.license}
+                          Photo: {photo.credit.author}, {photo.credit.license}
                         </a>
                       )}
                     </div>
                     <div className="md:col-span-7 p-7 md:p-10">
-                      <p className="eyebrow text-copper-deep">{v.category}</p>
+                      <p className="eyebrow text-copper-deep">{categoryLabel(v)}</p>
                       <h3 className="h-display text-3xl md:text-4xl text-ink mt-2">
                         {v.name}
                       </h3>

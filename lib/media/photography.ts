@@ -109,14 +109,21 @@ export const photography = {
    * Identifiable: the nine stone arches on the Demodara curve, with the
    * hillside and the walkway above the parapet.
    */
-  nineArchBridgeTrain: ownPhoto({
-    path: "journeys/nine-arch-bridge-train",
+  /* Cropped Dec 2026 (right edge and bottom) to take out two faces; served
+     from /public, so the Supabase original is untouched. */
+  nineArchBridgeTrain: {
+    src: "/images/journeys/nine-arch-bridge-train.webp",
     alt: "A blue train curving across a nine-arch stone viaduct set into steep jungle hillside",
-    width: 1980,
-    height: 3520,
-    blurDataURL: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAASAAoDASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAAMFBP/EACUQAAEEAQEIAwAAAAAAAAAAAAEAAgMRBCEFBhIVMTI0QVFhkf/EABUBAQEAAAAAAAAAAAAAAAAAAAIA/8QAGBEAAwEBAAAAAAAAAAAAAAAAAAESMUH/2gAMAwEAAhEDEQA/AKcm8bm47ntxpA6tHEirUYbZza8t/wClLgynTCntAjb1JBoegmuwp+I1HDV/CFPpSLhA5Xj6d0zr+6IpbCTZ1QhB4NH/2Q==",
+    width: 1640,
+    height: 3200,
+    blurDataURL: "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAgCdASoIABAAA4BaJYwCdAD0vPO+akNAAP7x+W0o3W4AC93DcfDcsuzo9xuR7vl9ItfVpk264e/7QJU5gAR1regAAA==",
     depicts: "Nine Arch Bridge, Demodara",
-  }),
+    provenance: {
+      kind: "original",
+      photographer: "Island Route Sri Lanka",
+      verifiedLocation: true,
+    },
+  },
 
   /**
    * A workshop wall of carved devil masks. One of exactly two true 16:9 frames

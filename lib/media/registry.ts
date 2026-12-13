@@ -110,53 +110,50 @@ export const media = {
    *    NOT in this block — see photo-candidates/ and the report for those.
    */
 
-  /** Identified by the rock's profile and the water-garden approach path. */
+  /** Our own frame from the Sigiriya summit (Dec 2026); replaced an Unsplash photograph of the rock. */
   sigiriyaRock: {
-    src: "/photography/sigiriya-rock.jpg",
-    alt: "Sigiriya rock fortress rising above the surrounding forest",
-    width: 2560,
-    height: 1707,
-    focal: "50% 45%",
+    src: "/images/packages/sigiriya-summit-view.webp",
+    alt: "The view from the summit of Sigiriya over its ancient pool and an unbroken sweep of forest to the hills",
+    width: 1440,
+    height: 1080,
+    focal: "50% 60%",
+    blurDataURL: "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAwAA4BaJaACdAEPDvrTKmAA/uqm2KlWHPV/XG+Bnq/F+UCm0UOM9yd/ACxlnxO+5G6lb64XLYmYOT4dwD/GfREBnqAAAAA=",
     depicts: "Sigiriya, Cultural Triangle",
     provenance: {
-      kind: "stock",
-      source: "Unsplash",
-      url: "https://unsplash.com/photos/KYBc1eq0dJo",
-      license: "Unsplash License",
+      kind: "original",
+      photographer: "Island Route Sri Lanka",
       verifiedLocation: true,
     },
   },
 
-  /** Identified by the nine-arch stone viaduct, tunnel mouth and SLR livery. */
+  /** Our own Nine Arch Bridge frame (Dec 2026); replaced an Unsplash photograph. */
   nineArchBridge: {
-    src: "/photography/nine-arch-bridge-demodara.jpg",
-    alt: "A blue train crossing the Nine Arch Bridge above jungle",
-    width: 2000,
-    height: 1333,
-    focal: "50% 50%",
+    src: "/images/destinations/ella-nine-arch-bridge.webp",
+    alt: "A blue train crossing the Nine Arch Bridge at Demodara, near Ella, between jungle-covered hills",
+    width: 1024,
+    height: 1536,
+    focal: "50% 55%",
+    blurDataURL: "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAQCdASoLABAAA4BaJZgCdADYwuGwAPjk5CT4ZXgk3AkdEDYQ+RAWiJqkzeL2oDOn1PHh6vi5bMENRYJghXSKOojBH3nUKjofCJQvYlogAAAA",
     depicts: "Nine Arch Bridge, Demodara, near Ella",
     provenance: {
-      kind: "stock",
-      source: "Unsplash",
-      url: "https://unsplash.com/photos/Dw9dWTzzsUE",
-      license: "Unsplash License",
+      kind: "original",
+      photographer: "Island Route Sri Lanka",
       verifiedLocation: true,
     },
   },
 
-  /** Identified by the octagonal Pattirippuwa tower and the moat parapet. */
+  /** Our own photograph of the inner shrine (Dec 2026), cropped to remove a guest at the bottom edge; replaced an Unsplash photograph of the moat. Key name kept so callers follow. */
   kandyTempleMoat: {
-    src: "/photography/kandy-tooth-relic-temple.jpg",
-    alt: "The Temple of the Sacred Tooth Relic reflected in its moat",
-    width: 1600,
-    height: 2400,
-    focal: "50% 40%",
+    src: "/images/destinations/kandy-temple-of-the-tooth-shrine.webp",
+    alt: "The inner shrine doorway of the Temple of the Tooth, Kandy, framed by elephant tusks and Buddhist flags, with two temple drummers",
+    width: 720,
+    height: 1170,
+    focal: "50% 55%",
+    blurDataURL: "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoKABAAA4BaJZgCdAD5dfl878AA/uzdU15aYwckobufkHtsgktgEXWd878tq+vKUxEgPYiDINCaZa4VoLDeuzKnfDWuMNgA",
     depicts: "Temple of the Sacred Tooth Relic, Kandy",
     provenance: {
-      kind: "stock",
-      source: "Unsplash",
-      url: "https://unsplash.com/photos/isdvqf04MDk",
-      license: "Unsplash License",
+      kind: "original",
+      photographer: "Island Route Sri Lanka",
       verifiedLocation: true,
     },
   },
@@ -165,6 +162,7 @@ export const media = {
   galleFortStreet: {
     src: "/photography/galle-fort-pedlar-street.jpg",
     alt: "A vintage car parked on a colonial street inside Galle Fort",
+    /* Number plate blurred in our copy (Dec 2026). */
     width: 2000,
     height: 1333,
     focal: "45% 55%",
@@ -364,24 +362,18 @@ export const media = {
     },
   },
 
-  /**
-   * Coconut Tree Hill — the red-laterite headland of leaning coconut palms
-   * above the reef, with the bay curving away behind. Corroborated by a second,
-   * independent aerial photograph in photo-candidates/ showing the same
-   * landform from above. It is also named in Mirissa's own highlights list.
-   */
+  /** Our own Coconut Tree Hill frame (Dec 2026); replaced an Unsplash photograph. */
   mirissaCoconutHill: {
-    src: "/photography/mirissa-coconut-tree-hill.jpg",
-    alt: "Coconut palms leaning over a rocky headland above turquoise water",
-    width: 2000,
-    height: 1500,
-    focal: "50% 50%",
+    src: "/images/packages/mirissa-coconut-tree-hill-palms.webp",
+    alt: "A traveller seen from behind on the red earth of Coconut Tree Hill, Mirissa, looking out over palms to the sea",
+    width: 1440,
+    height: 1080,
+    focal: "50% 60%",
+    blurDataURL: "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAwAA4BaJbACdADLtgLoMAD928G0tzV8Ibz2JQXR4H8VXQMCBsrLciCGAsZVxvLb4rZz+dUcv0rzSXT8bxMAgYDeAAAA",
     depicts: "Coconut Tree Hill, Mirissa",
     provenance: {
-      kind: "stock",
-      source: "Unsplash",
-      url: "https://unsplash.com/photos/iduEaeBB_rQ",
-      license: "Unsplash License",
+      kind: "original",
+      photographer: "Island Route Sri Lanka",
       verifiedLocation: true,
     },
   },
@@ -407,24 +399,19 @@ export const media = {
     },
   },
 
-  /**
-   * Deliberately NOT location-verified. The carriage livery and tea terraces
-   * are consistent with the highland line, but no station, sign or landmark in
-   * the frame fixes the place — so it carries no `depicts` and must never be
-   * captioned with one. It is a journey image, not a destination image.
-   */
+  /** Our own misty hill-country train curve (Dec 2026); replaced an Unsplash photograph of a traveller at a train door. */
   highlandTrainDoor: {
-    src: "/photography/hill-country-train.jpg",
-    alt: "A traveller leaning from a train door as it passes tea-covered hills",
-    width: 2000,
-    height: 1333,
-    focal: "60% 50%",
+    src: "/images/packages/hill-country-train-mist-curve.webp",
+    alt: "A blue hill-country train curving through misty eucalyptus forest, seen from an open carriage door",
+    width: 1440,
+    height: 1080,
+    focal: "40% 50%",
+    blurDataURL: "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAQAgCdASoQAAwAA4BaJaAC7AEfN2PnjryAAPzqohk+NEKhX6fjfXg7FolDGH+eBVificblhlfA82/p+qTfZWNQTkbG8mT8YYZJqyZ5glM+IAAA",
+    depicts: "Hill-country railway",
     provenance: {
-      kind: "stock",
-      source: "Unsplash",
-      url: "https://unsplash.com/photos/ePAa2c9XbtE",
-      license: "Unsplash License",
-      verifiedLocation: false,
+      kind: "original",
+      photographer: "Island Route Sri Lanka",
+      verifiedLocation: true,
     },
   },
 } satisfies Record<string, MediaAsset>;
