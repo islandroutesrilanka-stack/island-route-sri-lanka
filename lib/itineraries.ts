@@ -36,15 +36,15 @@ export const winterSunItinerary: ItineraryDay[] = [
   },
   {
     day: 4,
-    place: "The Kandy to Ella train",
-    drive: "Train, or about 5 hours by road",
-    detail: "Ride the famous tea-country railway from Kandy to Ella while your driver takes the luggage ahead by road and meets you at the station. Sunset from Little Adam's Peak.",
+    place: "Kandy → Nuwara Eliya → Ella",
+    drive: "About 3 hours by road, then the train",
+    detail: "Up through the tea estates to Nuwara Eliya: a working tea factory, Gregory Lake and the red-brick post office. Then board the hill-country train at Nanu Oya for the most scenic stretch of the line to Ella, while your driver takes the luggage by road and meets you at the station.",
   },
   {
     day: 5,
     place: "Ella → Yala",
     drive: "About 2½ – 3 hours",
-    detail: "The Nine Arch Bridge in morning light and Rawana Falls, then down through the dry zone to the edge of Yala National Park.",
+    detail: "Little Adam's Peak or the Nine Arch Bridge in morning light, Rawana Falls on the way down, then through the dry zone to the edge of Yala National Park.",
   },
   {
     day: 6,
@@ -196,8 +196,8 @@ export const tourPackages: TourPackage[] = [
     slug: "classic-island-loop-7-days",
     title: "7-Day Classic Island Loop: Culture, Hills & Beach",
     days: 7,
-    pitch: "Sigiriya, Kandy, the Ella train, a Yala safari and the southern beaches in one week.",
-    route: ["Sigiriya", "Kandy", "Ella", "Yala", "South Coast"],
+    pitch: "Sigiriya, Kandy, tea country and the Ella train, a Yala safari and the southern beaches in one week.",
+    route: ["Sigiriya", "Kandy", "Nuwara Eliya", "Ella", "Yala", "South Coast"],
     itinerary: winterSunItinerary,
     href: "/winter-sun-tour-7-days",
   },
@@ -219,3 +219,27 @@ export const packagePrices = (p: TourPackage) =>
 /** The prefilled WhatsApp message for a package. */
 export const packageWaMessage = (p: TourPackage): string =>
   `Hi Island Route! I'm interested in the ${p.title} (private car and driver, from ${money(lowestDayRate * p.days)} per vehicle).\n\nDates:\nGuests:\nPickup (airport / hotel):\nVehicle preference:`;
+
+/* ------------------------ Classic Loop: what's extra ----------------------- */
+
+/**
+ * The costs a guest pays on the road for the 7-day Classic Island Loop, per
+ * adult, in US dollars. These are not ours to set: gate prices are fixed by
+ * the Department of Wildlife Conservation, the Central Cultural Fund and Sri
+ * Lanka Railways, and they change. Every figure is an approximation, which is
+ * why the UI says "approx." and the total is rounded. Keep this in step with
+ * the Viator listing's exclusion note (US$140 per person).
+ */
+export type LoopExtra = { item: string; usd: string; note?: string };
+
+export const classicLoopExtras: LoopExtra[] = [
+  { item: "Sigiriya Rock Fortress entry", usd: "35" },
+  { item: "Temple of the Sacred Tooth Relic, Kandy", usd: "7.50" },
+  { item: "Hill-country train ticket", usd: "10–15", note: "Reserved seats, booked separately" },
+  { item: "Yala National Park entry", usd: "48", note: "Or Udawalawe, at a similar cost" },
+  { item: "Safari jeep, per person", usd: "30", note: "Shared by two; about US$60 for a whole jeep" },
+  { item: "Dambulla cave temples (optional)", usd: "7" },
+];
+
+/** The rounded total of `classicLoopExtras`, as written on the Viator listing. */
+export const classicLoopExtrasTotal = 140;

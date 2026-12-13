@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHeader, CTABand } from "@/components/ui";
-import { TripCost, InclusionList } from "@/components/patterns/TransportRates";
+import { TripCost } from "@/components/patterns/TransportRates";
+import { LoopTimeline, LoopIncludedExcluded } from "@/components/patterns/ClassicLoop";
+import FleetCompare from "@/components/patterns/FleetCompare";
+import PackageCards from "@/components/patterns/PackageCards";
 import FaqPreview from "@/components/patterns/FaqPreview";
 import WhyBookDirect from "@/components/patterns/WhyBookDirect";
 import { JsonLd, WaButton, SecondaryLink, RelatedLinks, breadcrumb, provider } from "@/components/patterns/Landing";
@@ -43,7 +46,7 @@ export const metadata: Metadata = {
   coast is in its calm-sea season — which is the reason to end there.
 */
 
-const MESSAGE = `Hi Island Route! I'm interested in the 7-Day Winter Sun Tour (Airport → Sigiriya → Kandy → Ella → Yala → South Coast).\n\nArrival date:\nGuests:\nVehicle (compact SUV / crossover / electric SUV / high-roof van):\nHelp with hotels (yes / no):`;
+const MESSAGE = `Hi Island Route! I'm interested in the 7-Day Winter Sun Tour (Airport → Sigiriya → Kandy → Nuwara Eliya → Ella → Yala → South Coast).\n\nArrival date:\nGuests:\nVehicle (compact SUV / crossover / electric SUV / high-roof van):\nHelp with hotels (yes / no):`;
 
 const faqs = [
   {
@@ -116,7 +119,7 @@ export default function WinterSunTourPage() {
       <PageHeader
         eyebrow="7-day itinerary · private driver · December to April"
         title="The Winter Sun tour: rock, rails, leopards, then the beach"
-        intro="A 7-day Sri Lanka itinerary with one private driver, the whole island in the right order — up to Sigiriya, through Kandy and the tea hills on the train to Ella, down to Yala for leopards, and out onto the South Coast for the last of it."
+        intro="A 7-day Sri Lanka itinerary with one private driver, the whole island in the right order — up to Sigiriya, through Kandy and Nuwara Eliya's tea hills, on the train to Ella, down to Yala for leopards, and out onto the South Coast for the last of it."
         note={`From US$${lowestDayRate} a day per vehicle, all transport costs included. Hotels not included.`}
         slot="header-tours"
       />
@@ -132,20 +135,9 @@ export default function WinterSunTourPage() {
           </div>
 
           <div className="mt-14 grid gap-14 lg:grid-cols-12">
-            <ol className="lg:col-span-7">
-              {itinerary.map((d) => (
-                <li key={d.day} className="grid grid-cols-[3.5rem_1fr] gap-4 border-t border-ink/12 py-6 first:border-t-0 first:pt-0">
-                  <span className="font-display text-3xl leading-none text-copper-deep">
-                    {String(d.day).padStart(2, "0")}
-                  </span>
-                  <div>
-                    <h2 className="font-display text-xl text-ink">{d.place}</h2>
-                    <p className="mt-1 text-[12px] uppercase tracking-[0.14em] text-ink/55">{d.drive}</p>
-                    <p className="mt-3 text-[15px] leading-relaxed text-ink/70">{d.detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <div className="lg:col-span-7">
+              <LoopTimeline />
+            </div>
 
             <aside className="lg:col-span-5">
               <div className="border border-ink/12 bg-white/40 p-7 lg:sticky lg:top-28">
@@ -168,13 +160,19 @@ export default function WinterSunTourPage() {
 
       <section className="border-t border-ink/10 bg-dune py-16 md:py-24">
         <div className="mx-auto max-w-wrap px-5 md:px-8">
-          <p className="eyebrow text-copper-deep">Included in the daily rate</p>
+          <p className="eyebrow text-copper-deep">Included vs. excluded</p>
           <h2 className="h-display mt-4 text-3xl text-ink md:text-4xl">Everything on the road, nothing hidden</h2>
-          <InclusionList className="mt-10" columns={2} />
+          <div className="mt-10">
+            <LoopIncludedExcluded />
+          </div>
         </div>
       </section>
 
+      <FleetCompare source="fleet-compare:winter-sun" className="bg-sand border-t border-ink/10" />
+
       <WhyBookDirect source="why-direct:winter-sun" tone="sand" />
+
+      <PackageCards source="packages:winter-sun" />
 
       <FaqPreview faqs={faqs} />
 

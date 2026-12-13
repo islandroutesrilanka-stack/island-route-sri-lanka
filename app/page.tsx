@@ -1,5 +1,13 @@
 import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
 import { HeroLine, Reveal } from "@/components/motion";
+import { WhatsAppMark } from "@/components/icons";
+import { waLink, defaultWaMessage } from "@/lib/site";
+import { lowestDayRate, money } from "@/lib/pricing";
+import { ClassicLoopFeature } from "@/components/patterns/ClassicLoop";
+import FleetCompare from "@/components/patterns/FleetCompare";
+import QuoteEstimator from "@/components/patterns/QuoteEstimator";
+import WhyTravelWithUs from "@/components/patterns/WhyTravelWithUs";
 import {
   SectionHeading,
   TourCard,
@@ -7,20 +15,15 @@ import {
   CTABand,
 } from "@/components/ui";
 import VideoHero from "@/components/media/VideoHero";
-import TrustBand from "@/components/patterns/TrustBand";
-import WhyBookDirect from "@/components/patterns/WhyBookDirect";
-import FleetStrip from "@/components/patterns/FleetStrip";
 import ReviewRail from "@/components/patterns/ReviewRail";
 import InclusionsStrip from "@/components/patterns/InclusionsStrip";
 import QuickRoutes from "@/components/patterns/QuickRoutes";
-import ItineraryHighlights from "@/components/patterns/ItineraryHighlights";
 import PackageCards from "@/components/patterns/PackageCards";
 import { resolveHero } from "@/lib/media/hero";
 import {
   getSettings,
   getFeaturedTours,
   getDestinations,
-  getFleet,
   getReviews,
 } from "@/lib/data";
 
@@ -58,12 +61,11 @@ export const revalidate = 60;
  * stays exactly five sections until real proof exists to put in it.
  */
 export default async function HomePage() {
-  const [settings, featuredTours, destinations, fleet, reviews] =
+  const [settings, featuredTours, destinations, reviews] =
     await Promise.all([
       getSettings(),
       getFeaturedTours(),
       getDestinations(),
-      getFleet(),
       getReviews(),
     ]);
 
@@ -102,72 +104,56 @@ export default async function HomePage() {
           </HeroLine>
 
           <HeroLine delay={0.25}>
-            {/* Break authored after the comma — a two-beat statement, rather
-                than leaving text-wrap:balance to guess at it. */}
-            <h1 className="h-display mt-4 max-w-4xl text-[clamp(2.75rem,10vw,7rem)] leading-[0.95] text-sand">
-              {hero.headline.includes(",") ? (
-                <>
-                  {hero.headline.split(",")[0]},
-                  <br />
-                  <span className="text-copper-light">
-                    {hero.headline.split(",").slice(1).join(",").trim()}
-                  </span>
-                </>
-              ) : (
-                hero.headline
-              )}
+            {/* The value proposition, fixed in code rather than read from the
+                admin's hero_headline: it is the promise every campaign points
+                at, so it should not drift with an edit in the CMS. */}
+            <h1 className="h-display mt-4 max-w-5xl text-[clamp(2.5rem,7.4vw,6rem)] leading-[0.98] text-sand">
+              Private chauffeur-driven journeys{" "}
+              <span className="text-copper-light">across Sri Lanka</span>
             </h1>
           </HeroLine>
 
-          {/* Subcopy and CTA share one editorial line at desktop width, which
-              keeps the hero's lower edge calm and lets the film breathe. */}
-          <div className="mt-8 flex flex-col gap-8 md:mt-10 md:flex-row md:items-end md:justify-between md:gap-12">
-            <HeroLine delay={0.45}>
-              <p className="max-w-[42ch] leading-relaxed text-sand/75 md:text-lg">
-                {hero.subcopy}
-              </p>
-            </HeroLine>
+          <HeroLine delay={0.4}>
+            <p className="mt-6 max-w-[46ch] leading-relaxed text-sand/80 md:text-lg">
+              Your own car and English-speaking chauffeur-guide, from airport
+              arrivals to your last beach day. One all-inclusive price per
+              vehicle, from {money(lowestDayRate)} a day.
+            </p>
+          </HeroLine>
 
-            <HeroLine delay={0.6}>
-              {/*
-                One button, and one text link that is not competing with it.
+          <HeroLine delay={0.5}>
+            <ul className="mt-6 flex flex-col gap-2 text-[14px] text-sand sm:flex-row sm:flex-wrap sm:gap-x-6">
+              {[
+                "100% tailor-made itineraries",
+                "English-speaking chauffeur-guides",
+                "Transparent all-inclusive vehicle rates",
+              ].map((b) => (
+                <li key={b} className="flex items-center gap-2">
+                  <Check size={16} aria-hidden className="shrink-0 text-mango" /> {b}
+                </li>
+              ))}
+            </ul>
+          </HeroLine>
 
-                These were two filled-and-outlined buttons side by side, which
-                is the arrangement that makes a visitor choose before they have
-                read anything — and the second only scrolled further down the
-                page, so it was spending a primary-CTA slot on something a thumb
-                already does for free. The link keeps that route for anyone who
-                wants it while leaving exactly one thing to press.
-
-                It renders only when a label is set, so clearing the field in
-                the admin removes it rather than leaving an empty control.
-              */}
-              <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8 md:shrink-0">
-                <Link
-                  href={hero.ctaPrimary.href}
-                  className="bg-copper-deep px-9 py-4 text-center text-[13px] uppercase tracking-[0.16em] text-sand transition-colors hover:bg-copper-light hover:text-deep"
-                >
-                  {hero.ctaPrimary.label}
-                </Link>
-                {/*
-                  `tap-target`, not padding. A 13px uppercase label makes a
-                  20px-tall box, and the hit area of an inline anchor is that
-                  box — which left the hero's only text link 4px under the
-                  24px floor of WCAG 2.5.8. The utility hangs the missing
-                  target off a transparent ::before, so the label, the hover
-                  rule and the button beside it do not move a pixel.
-                */}
-                {hero.ctaSecondary.label && (
-                  <Link
-                    href={hero.ctaSecondary.href}
-                    className="link-line tap-target text-[13px] uppercase tracking-[0.16em] text-sand/80 transition-colors hover:text-sand"
-                  >
-                    {hero.ctaSecondary.label}
-                  </Link>
-                )}
-              </div>
-            </HeroLine>
-          </div>
+          <HeroLine delay={0.6}>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 md:mt-10">
+              <a
+                href={waLink(`${defaultWaMessage} Could you send me a custom quote?\n\nArrival date:\nGuests:\nPlaces to visit:`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-source="hero:quote"
+                className="flex min-h-[56px] items-center justify-center gap-2.5 bg-[#25D366] px-7 text-[14px] font-semibold text-[#05301C] transition-colors hover:bg-[#3ee07c]"
+              >
+                <WhatsAppMark size={22} /> Get a Custom Quote on WhatsApp
+              </a>
+              <Link
+                href="/winter-sun-tour-7-days"
+                className="flex min-h-[56px] items-center justify-center gap-2 border border-sand/60 px-7 text-[14px] font-semibold text-sand transition-colors hover:border-sand hover:bg-sand/10"
+              >
+                Explore 7-Day Classic Loop <ArrowRight size={16} aria-hidden />
+              </Link>
+            </div>
+          </HeroLine>
         </div>
       </section>
 
@@ -175,14 +161,23 @@ export default async function HomePage() {
           extra?" is answered before the first scroll. */}
       <InclusionsStrip tone="dark" />
 
-      {/* ══════════════════ 02 — WHY ISLAND ROUTE ══════════════════ */}
-      <TrustBand />
+      {/* ══════════════════ 02 — THE FLAGSHIP, PRICED ══════════════════
+          Dec 2026 redesign: the product first. The flagship loop with its
+          day-by-day plan and real inclusions, the 5/7/10-day alternatives, the
+          four vehicles priced for a week, then an estimator that turns all of
+          it into a WhatsApp message. Grounds: sand, deep, dune, palm. */}
+      <ClassicLoopFeature source="classic-loop:home" />
 
-      <WhyBookDirect source="why-direct:home" />
+      <PackageCards source="packages:home" />
 
-      {/* Routes people ask about most, each a prefilled WhatsApp quote.
-          Sand, between the dune band above and the deep journeys below. */}
+      <FleetCompare source="fleet-compare:home" />
+
+      <QuoteEstimator source="estimator:home" />
+
+      {/* Routes people ask about most, each a prefilled WhatsApp quote. */}
       <QuickRoutes />
+
+      <WhyTravelWithUs />
 
       {/* ══════════════════ 03 — SIGNATURE JOURNEYS ══════════════════
           The product, and the reason the two sections above are kept short. */}
@@ -247,7 +242,6 @@ export default async function HomePage() {
             place on the page where "what do we actually drive?" is the next
             question a reader has.
           */}
-          <FleetStrip fleet={fleet} />
         </div>
       </section>
 
@@ -293,14 +287,6 @@ export default async function HomePage() {
           above is unchanged until the first review is published through the
           admin. At that moment this appears by itself, with no deploy. That is
           the whole reason it is mounted now rather than later. */}
-      {/* The three dry-season packages, priced from the day rates: deep,
-          between the sand destinations and the dune itinerary below. */}
-      <PackageCards source="packages:home" />
-
-      {/* A real week, day by day: dune, between the sand destinations
-          above and the reviews / closing band below. */}
-      <ItineraryHighlights source="itinerary:home" />
-
       <ReviewRail
         reviews={reviews}
         intro="Unedited, and written by people who have already done the drive."

@@ -23,11 +23,13 @@ export default function WhatsAppFloat() {
   return (
     <div
       style={{
-        bottom: "max(1.25rem, env(safe-area-inset-bottom))",
+        // Phones get WhatsApp from the sticky MobileQuoteBar instead, so this
+        // button is md-and-up only (where --mobile-bar is 0).
+        bottom: "calc(var(--mobile-bar, 0px) + max(1rem, env(safe-area-inset-bottom)))",
         right: "max(1.25rem, env(safe-area-inset-right))",
         animationDelay: "1.2s",
       }}
-      className="settle-in fixed z-50"
+      className="settle-in fixed z-50 hidden md:block"
     >
       <a
         href={waLink(defaultWaMessage)}

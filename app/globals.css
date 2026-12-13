@@ -181,6 +181,16 @@ body {
   taps either way. Set by Navbar on the root element; see the Escape and
   scroll-lock effect there.
 */
+/* Sticky mobile quote bar (components/MobileQuoteBar.tsx): below `md` it
+   occupies the bottom of the viewport, so the page is padded by its height
+   and the floating WhatsApp button rides above it. */
+:root { --mobile-bar: 0px; }
+@media (max-width: 767.98px) {
+  :root { --mobile-bar: calc(4rem + env(safe-area-inset-bottom)); }
+  body { padding-bottom: var(--mobile-bar); }
+}
+
+[data-nav-open] [data-mobile-bar],
 [data-nav-open] [data-wa-float] {
   opacity: 0;
   visibility: hidden;
