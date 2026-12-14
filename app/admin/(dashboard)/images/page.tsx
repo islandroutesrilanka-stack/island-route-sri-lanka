@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import BannerSlots from "@/components/admin/images/BannerSlots";
 import SlideshowEditor from "@/components/admin/images/SlideshowEditor";
 import RecordImages, { type RecordImagesConfig } from "@/components/admin/images/RecordImages";
+import { PACKAGE_SLOT_GROUP } from "@/lib/media/slots";
+
+const PACKAGE_GROUPS = [PACKAGE_SLOT_GROUP];
 
 /**
  * Admin → Image manager.
@@ -137,8 +140,29 @@ export default function AdminImagesPage() {
 
       <div role="tabpanel" className="mt-7">
         {tab === "homepage" && <SlideshowEditor />}
-        {tab === "banners" && <BannerSlots />}
-        {tab === "tours" && <RecordImages config={TOURS} />}
+        {tab === "banners" && <BannerSlots exclude={PACKAGE_GROUPS} />}
+        {tab === "tours" && (
+          <div className="space-y-12">
+            <section>
+              <BannerSlots
+                only={PACKAGE_GROUPS}
+                intro={
+                  <p className="text-sm text-ink/60">
+                    The three seasonal tours shown as cards on the homepage, Services and the
+                    7-day page. Upload a photo to replace a card&apos;s picture, then save. Clear
+                    it to go back to the built-in photo.
+                  </p>
+                }
+              />
+            </section>
+            <section>
+              <h2 className="font-display text-2xl text-ink">Journey covers</h2>
+              <div className="mt-2">
+                <RecordImages config={TOURS} />
+              </div>
+            </section>
+          </div>
+        )}
         {tab === "destinations" && <RecordImages config={DESTINATIONS} />}
         {tab === "fleet" && <RecordImages config={FLEET} />}
         {tab === "gallery" && <RecordImages config={GALLERY} />}

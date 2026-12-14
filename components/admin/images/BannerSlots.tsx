@@ -31,7 +31,18 @@ import { IMAGE_KEY_PREFIX, imageSlotGroups } from "@/lib/media/slots";
  * being able to leave the site with a hole in it — the worst case is the site
  * they already have.
  */
-export default function BannerSlots() {
+export default function BannerSlots({
+  only,
+  exclude,
+  intro,
+}: {
+  /** Show (and save) only these slot groups. */
+  only?: string[];
+  /** Leave these slot groups out. */
+  exclude?: string[];
+  /** Replaces the default paragraph at the top. */
+  intro?: React.ReactNode;
+} = {}) {
   const sb = getBrowserSupabase();
   const [values, setValues] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
@@ -39,7 +50,18 @@ export default function BannerSlots() {
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const allSlots = useMemo(() => imageSlotGroups.flatMap((g) => g.slots), []);
+  const groups = useMemo(
+    () =>
+      imageSlotGroups.filter(
+        (g) =>
+          (!only || only.includes(g.group)) && !exclude?.includes(g.group),
+      ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [only?.join("|"), exclude?.join("|")],
+  );
+  /* Only the slots shown here are written on save, so two instances on
+     different tabs can never overwrite each other's rows. */
+  const allSlots = useMemo(() => groups.flatMap((g) => g.slots), [groups]);
 
   useEffect(() => {
     if (!sb) return;
@@ -92,12 +114,14 @@ export default function BannerSlots() {
 
   return (
     <div className="max-w-3xl">
+      {intro ?? (
       <p className="text-sm text-ink/60">
         The photography built into the layout: the banners at the top of Tours,
         Destinations, Experiences, Services, About, Blog, Gallery and Book, the
-        region tiles, the experience cards and the closing band. Leave a slot
+        region tiles, the experience cards, the homepage route tiles and the closing band. Leave a slot
         empty to keep the built-in image.
       </p>
+      )}
       <p className="mt-1 text-sm text-ink/40">
         {changed} of {allSlots.length} slots customised. Saving refreshes the
         live site.
@@ -109,7 +133,7 @@ export default function BannerSlots() {
         </p>
       ) : (
         <>
-          {imageSlotGroups.map((g) => (
+          {groups.map((g) => (
             <div
               key={g.group}
               className="mt-8 border border-ink/10 bg-white/70 p-6 md:p-8"

@@ -1,9 +1,10 @@
 import type { MediaAsset } from "./types";
-import { media, fromCmsUrl } from "./registry";
+import { media, fromCmsUrl, sitePhotos } from "./registry";
 import { commonsPlaces } from "./commons";
 import { experienceMedia } from "./experiences";
 import { experienceCategories } from "@/lib/experiences";
 import { regions } from "@/lib/regions";
+import { tourPackages } from "@/lib/itineraries";
 import { photography } from "./photography";
 
 /**
@@ -184,11 +185,53 @@ const experienceSlots: ImageSlot[] = experienceCategories.map((c) => ({
   fallback: experienceMedia[c.slug] ?? media.sigiriyaRock,
 }));
 
+/* The three seasonal package cards (components/patterns/PackageCards.tsx) on
+   the homepage, /services and /winter-sun-tour-7-days. They are not rows in
+   the `tours` table, so they get slots of their own and show in the admin's
+   Tours tab. The fallbacks are the photos the cards shipped with. */
+export const PACKAGE_SLOT_GROUP = "Tour package cards";
+const packageFallbacks: Record<string, MediaAsset> = {
+  "south-coast-safari-5-days": sitePhotos.packageMirissaPalms,
+  "classic-island-loop-7-days": sitePhotos.packageHillTrain,
+  "grand-sri-lanka-surf-10-days": sitePhotos.packageSigiriyaView,
+};
+
+const packageSlots: ImageSlot[] = tourPackages.map((p) => ({
+  key: `package-${p.slug}`,
+  label: p.title,
+  group: PACKAGE_SLOT_GROUP,
+  help: `Photo on the "${p.title}" card on the homepage, /services and /winter-sun-tour-7-days.`,
+  ratio: "Landscape — about 4:3, 1400px or more across",
+  fallback: packageFallbacks[p.slug] ?? media.sigiriyaRock,
+}));
+
+/* The five "Where are you heading?" tiles on the homepage
+   (components/patterns/QuickRoutes.tsx). Their fallbacks are the photos the
+   tiles shipped with; QuickRoutes reads them from here and nowhere else. */
+const quickRoutes: [slug: string, label: string, fallback: MediaAsset][] = [
+  ["airport-mirissa", "Airport → Mirissa & Weligama", sitePhotos.southCoastMirissa],
+  ["airport-galle", "Airport → Galle", sitePhotos.galleFort],
+  ["airport-sigiriya", "Airport → Sigiriya", sitePhotos.sigiriyaSummit],
+  ["kandy-ella", "Kandy → Ella", sitePhotos.ellaNineArch],
+  ["yala-day", "South Coast → Yala safari day", sitePhotos.elephantMotherCalf],
+];
+
+const quickRouteSlots: ImageSlot[] = quickRoutes.map(([slug, label, fallback], i) => ({
+  key: `route-${slug}`,
+  label,
+  group: "Homepage route tiles",
+  help: `Tile under "Where are you heading?" on the homepage.${i === 0 ? " This one is the large tile." : ""}`,
+  ratio: "Upright — about 4:5, 1200px or more across",
+  fallback,
+}));
+
 export const imageSlots: ImageSlot[] = [
   ...headerSlots,
   ...bandSlots,
   ...regionSlots,
   ...experienceSlots,
+  ...packageSlots,
+  ...quickRouteSlots,
 ];
 
 /** Slot definitions in admin order, bucketed by their group heading. */

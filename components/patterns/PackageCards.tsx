@@ -17,19 +17,16 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import { SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import Img from "@/components/media/Img";
-import { sitePhotos } from "@/lib/media/registry";
-import type { MediaAsset } from "@/lib/media/types";
+import { slotAsset } from "@/lib/media/slots";
+import { getSettings } from "@/lib/data";
 import { packagePrices, packageWaMessage, tourPackages } from "@/lib/itineraries";
 import { lowestDayRate, money } from "@/lib/pricing";
 import { waLink } from "@/lib/site";
 
-const PHOTO: Record<string, MediaAsset> = {
-  "south-coast-safari-5-days": sitePhotos.packageMirissaPalms,
-  "classic-island-loop-7-days": sitePhotos.packageHillTrain,
-  "grand-sri-lanka-surf-10-days": sitePhotos.packageSigiriyaView,
-};
-
-export default function PackageCards({
+/* Each card's photo is the image slot `package-<slug>` (lib/media/slots.ts):
+   the admin's upload from /admin/images → Tours if there is one, otherwise
+   the photo the card shipped with. */
+export default async function PackageCards({
   source,
   className = "bg-deep",
 }: {
@@ -37,6 +34,7 @@ export default function PackageCards({
   source: string;
   className?: string;
 }) {
+  const settings = await getSettings();
   return (
     <section
       id="packages"
@@ -65,7 +63,7 @@ export default function PackageCards({
                 >
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Img
-                      asset={PHOTO[p.slug]}
+                      asset={slotAsset(settings.images, `package-${p.slug}`)!}
                       requireVerifiedLocation
                       sizes="(min-width: 1024px) 31vw, (min-width: 768px) 46vw, 92vw"
                     />

@@ -17,8 +17,8 @@
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import Img from "@/components/media/Img";
-import { sitePhotos } from "@/lib/media/registry";
-import type { MediaAsset } from "@/lib/media/types";
+import { slotAsset } from "@/lib/media/slots";
+import { getSettings } from "@/lib/data";
 import { lowestDayRate, money } from "@/lib/pricing";
 import { waLink } from "@/lib/site";
 
@@ -27,7 +27,6 @@ type Route = {
   from: string;
   to: string;
   drive: string;
-  photo: MediaAsset;
   message: string;
 };
 
@@ -40,7 +39,6 @@ const ROUTES: Route[] = [
     from: "Airport",
     to: "Mirissa & Weligama",
     drive: "About 3 hours on the expressway",
-    photo: sitePhotos.southCoastMirissa,
     message: ask("a private transfer from the airport to Mirissa / Weligama"),
   },
   {
@@ -48,7 +46,6 @@ const ROUTES: Route[] = [
     from: "Airport",
     to: "Galle",
     drive: "About 2 – 2½ hours",
-    photo: sitePhotos.galleFort,
     message: ask("a private transfer from the airport to Galle"),
   },
   {
@@ -56,7 +53,6 @@ const ROUTES: Route[] = [
     from: "Airport",
     to: "Sigiriya",
     drive: "About 3½ – 4 hours",
-    photo: sitePhotos.sigiriyaSummit,
     message: ask("a private transfer from the airport to Sigiriya"),
   },
   {
@@ -64,7 +60,6 @@ const ROUTES: Route[] = [
     from: "Kandy",
     to: "Ella",
     drive: "About 5 hours by road, through the tea country",
-    photo: sitePhotos.ellaNineArch,
     message: ask("a private driver from Kandy to Ella"),
   },
   {
@@ -72,12 +67,14 @@ const ROUTES: Route[] = [
     from: "South Coast",
     to: "Yala safari day",
     drive: "About 2½ – 3 hours each way",
-    photo: sitePhotos.elephantMotherCalf,
     message: ask("a Yala safari day trip from the South Coast"),
   },
 ];
 
-export default function QuickRoutes({ className = "" }: { className?: string }) {
+/* Each tile's photo is the image slot `route-<slug>` (lib/media/slots.ts),
+   editable from /admin/images → Page banners. */
+export default async function QuickRoutes({ className = "" }: { className?: string }) {
+  const settings = await getSettings();
   return (
     <section className={`section ${className}`} aria-labelledby="quick-routes-title">
       <div className="mx-auto max-w-wrap px-5 md:px-8">
@@ -115,7 +112,7 @@ export default function QuickRoutes({ className = "" }: { className?: string }) 
                     }`}
                   >
                     <Img
-                      asset={r.photo}
+                      asset={slotAsset(settings.images, `route-${r.slug}`)!}
                       requireVerifiedLocation
                       sizes="(min-width: 768px) 33vw, 78vw"
                       className="transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
