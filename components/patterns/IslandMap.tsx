@@ -16,12 +16,15 @@
  *    always present rather than being a fallback nobody maintains. Nothing here
  *    is available only by pointing at a shape.
  *
- * 3. Two layers, drawn as different kinds of mark. Regions are the primary
- *    index — filled, warm, on 44px targets. Destinations are points of
- *    interest — hollow, cool, smaller, on 28px targets, and painted first so a
- *    region always wins an overlapping tap. Filled-vs-hollow, warm-vs-cool and
- *    large-vs-small are three separate channels, so the distinction survives
- *    both a colour-vision deficiency and a 128px-wide phone map.
+ * 3. Two layers, drawn as different kinds of mark. Regions are filled and
+ *    warm; destinations are hollow and cool, and smaller. Every marker has a
+ *    44px target, and a touch tap goes to the nearest marker centre rather
+ *    than the topmost target, so close pins like Galle and Mirissa never
+ *    steal each other's taps.
+ *
+ * 4. On a phone a tap previews. Region pills, pins and place chips fill the
+ *    preview card under the map, and its button goes there. With a mouse,
+ *    hover previews and a click goes, as before.
  *
  * The coastline is real geometry, not a drawn approximation — see the note on
  * ISLAND_PATH below. It is still presented as an index to the regions rather
@@ -29,11 +32,11 @@
  */
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { regions } from "@/lib/regions";
-import { placeSlug } from "@/lib/region-places";
+import { placeSlug, placesForRegion, regionPlaces } from "@/lib/region-places";
 
 /**
  * What the map needs of a destination. Structural rather than an import of
@@ -180,9 +183,42 @@ const DESTINATION_PINS: Record<string, { x: number; y: number }> = {
   colombo: { x: 9.3, y: 74.4 },
 };
 
+/**
+ * What is selected: a region, or one of the 31 places named in lib/regions.
+ * A destination pin selects the place of the same name, so a pin, its chip in
+ * the preview card and its region pill all light up together.
+ */
 type Selection =
   | { kind: "region"; slug: string }
-  | { kind: "destination"; slug: string };
+  | { kind: "place"; region: string; name: string };
+
+const selKey = (s: Selection) =>
+  s.kind === "region" ? `r:${s.slug}` : `p:${s.name.toLowerCase()}`;
+
+/**
+ * Scenic routes, in viewBox units: the pin percentages with y × 1.76. They
+ * are the roads we drive most, drawn as soft curves between the hubs:
+ * Colombo, Kandy and Sigiriya; Kandy into the hills, Nuwara Eliya to Ella and
+ * on to Arugam Bay; Ella down to Yala, then west along the south coast through
+ * Mirissa and Galle and back up to Colombo. Every control point was checked to
+ * keep its curve on the land.
+ */
+const ROUTES =
+  "M9.3 130.9Q24 118 43.7 114.6Q50 100 49.4 84.7" +
+  "M43.7 114.6Q49 122 50.7 129.9Q56 133 62.2 133.6Q80 131 97.3 134.8" +
+  "M62.2 133.6Q70 150 82.5 155.8Q62 166 35.9 174.8Q30 173.5 25.3 170.2Q17 152 9.3 130.9";
+
+/** The first sentence of a place note: the one-line highlight on the card. */
+const firstSentence = (s: string) => (s.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? s).trim();
+
+type Marker = {
+  key: string;
+  x: number;
+  y: number;
+  sel: Selection;
+  href: string;
+  scroll: boolean;
+};
 
 export default function IslandMap({
   basePath = "/destinations",
@@ -190,240 +226,343 @@ export default function IslandMap({
   destinations = [],
 }: {
   /**
-   * Where a region click goes. Defaults to /destinations so the homepage and
-   * the Destinations page are untouched; /tours passes its own path to reuse
-   * the same coastline, hotspots and accessibility model rather than cloning
-   * the component.
+   * Where a region click goes. Defaults to /destinations; /tours passes its
+   * own path to reuse the same coastline, hotspots and accessibility model
+   * rather than cloning the component.
    */
   basePath?: string;
   /**
-   * Fragment appended after the query — e.g. "#regions". /destinations leads
-   * with the region explorer, and a region click should land *on* it rather
-   * than at the top of a hero the visitor has already scrolled past to reach
-   * this map. Empty by default: a fragment that matches no id is ignored by
-   * the browser, but writing one that doesn't exist is a lie in the markup, so
-   * only callers whose target page has the anchor pass it.
+   * Fragment appended after the query, e.g. "#regions", for callers whose
+   * target page has that anchor. Empty by default.
    */
   hash?: string;
   /**
-   * The second layer. Empty by default, so a caller that wants only the region
-   * index gets exactly the map it had before. Anything in here with an entry in
-   * DESTINATION_PINS is drawn; everything in here is reachable from the panel.
+   * The destination layer. Anything here with an entry in DESTINATION_PINS is
+   * drawn; a place whose name matches one links to its guide.
    */
   destinations?: MapDestination[];
 } = {}) {
+  const router = useRouter();
+  const uid = useId().replace(/:/g, "");
+  const mapRef = useRef<HTMLDivElement>(null);
+  const pillsRef = useRef<HTMLDivElement>(null);
+
   const [active, setActive] = useState<Selection>({
     kind: "region",
     slug: regions[0].slug,
   });
 
-  const destination =
-    active.kind === "destination"
-      ? destinations.find((d) => d.slug === active.slug) ?? null
-      : null;
-
   /*
-    The region shown in the panel, and the region dot that lights up. When a
-    destination is selected this resolves to its parent — so hovering Ella
-    lights Ella *and* Hill Country, and the two layers explain each other
-    instead of competing. lib/destinations stores the region as a display name,
-    which is the same string as Region.name for all nine.
+    Touch devices preview first. On a phone a tap on a pin, a chip or a region
+    pill shows the place in the preview card; the card's button (or a second
+    tap on the same pin or chip) goes there. With a mouse, hover previews and a
+    click goes, as it always has. Without JavaScript every marker is a plain
+    link.
   */
-  const region =
-    (destination
-      ? regions.find((r) => r.name === destination.region)
-      : regions.find((r) => r.slug === active.slug)) ?? regions[0];
+  /* Read from the pointer that made the tap, not from a media query: a laptop
+     with a touchscreen reports (hover: hover) yet is tapped with a finger. A
+     tap's pointerdown arrives before its mouseenter, focus and click. */
+  const pointer = useRef<string>("mouse");
+  const onPointerDownCapture = (e: React.PointerEvent) => {
+    pointer.current = e.pointerType;
+  };
+  const isTap = (e: React.MouseEvent) => e.detail !== 0 && pointer.current !== "mouse";
 
-  /* Place name -> destination, for turning the panel's place list into links.
-     Keyed lowercase: these names are CMS-editable on one side and hand-written
-     in lib/regions on the other, and "Nuwara Eliya" vs "Nuwara eliya" should
-     not decide whether a link exists. Same tolerance the region index on
-     /tours already uses for the same join. */
+  useEffect(() => {
+    // Open on the region the URL already filters by, if any.
+    const r = new URLSearchParams(window.location.search).get("region");
+    if (r && regions.some((x) => x.slug === r)) setActive({ kind: "region", slug: r });
+  }, []);
+
+  const regionSlug = active.kind === "region" ? active.slug : active.region;
+  const region = regions.find((r) => r.slug === regionSlug) ?? regions[0];
+  const regionIndex = regions.findIndex((r) => r.slug === region.slug);
+  const places = placesForRegion(region);
+
+  /* Place name -> destination, keyed lowercase: the names are CMS-editable on
+     one side and hand-written in lib/regions on the other. */
   const byName = new Map(destinations.map((d) => [d.name.toLowerCase(), d]));
 
   const regionHref = (slug: string) => `${basePath}?region=${slug}${hash}`;
   const destinationHref = (slug: string) => `/destinations/${slug}`;
-  /* A place with no guide of its own still goes somewhere: its card in the
-     region explorer on /destinations, which carries the note we wrote for it.
-     RegionExplorer reads ?region= to open the right tab and #place-… to scroll
-     to and highlight the card. */
-  const placeHref = (regionSlug: string, name: string) =>
-    `/destinations?region=${regionSlug}#place-${placeSlug(name)}`;
+  /* A place with no guide of its own goes to its card in the region explorer
+     on /destinations, which reads ?region= and #place-… to open and highlight
+     it. */
+  const placeHref = (regionSlug: string, name: string) => {
+    const d = byName.get(name.toLowerCase());
+    return d
+      ? destinationHref(d.slug)
+      : `/destinations?region=${regionSlug}#place-${placeSlug(name)}`;
+  };
 
   /*
-    The scroll jump.
-
-    A region click is a query-string change on the page you are already on, and
-    next/link resets scroll to the top on every navigation by default —
-    including that one. The visitor scrolls down to the map, taps a region, and
-    is thrown back to the header, having asked for a filter and been given a
-    trip upstairs.
-
-    `scroll={false}` is the fix rather than preventDefault(), which would take
-    the navigation with it. It applies only when the link stays on this page and
-    no fragment was requested: a cross-page click still lands at the top of the
-    new document, and a caller that passes `hash` still gets scrolled to its
-    anchor. Destination links go to another page entirely and keep the default.
+    The scroll jump. A region click is a query-string change on the page you
+    are already on, and next/link resets scroll to the top by default. So it
+    holds scroll when the link stays on this page and no fragment was asked
+    for. Destination links go to another page and keep the default.
   */
   const pathname = usePathname();
   const holdScroll = pathname === basePath && !hash;
 
+  const isSelected = (s: Selection) => selKey(s) === selKey(active);
+  const select = (s: Selection) => setActive(s);
+  const preview = (s: Selection) => {
+    if (pointer.current === "mouse") select(s);
+  };
+
+  const placeName = active.kind === "place" ? active.name : null;
+  const placeGuide = placeName ? byName.get(placeName.toLowerCase()) : undefined;
+  const highlight = placeName
+    ? placeGuide?.headline ||
+      firstSentence(regionPlaces[placeName]?.note ?? "") ||
+      region.character
+    : region.character;
+
+  const markers: Marker[] = [
+    ...destinations.flatMap((d) => {
+      const pos = DESTINATION_PINS[d.slug];
+      const r = regions.find((x) => x.name === d.region);
+      if (!pos || !r) return [];
+      return [
+        {
+          key: `d-${d.slug}`,
+          ...pos,
+          sel: { kind: "place", region: r.slug, name: d.name } as Selection,
+          href: destinationHref(d.slug),
+          scroll: true,
+        },
+      ];
+    }),
+    ...regions.flatMap((r) => {
+      const pos = HOTSPOTS[r.slug];
+      if (!pos) return [];
+      return [
+        {
+          key: `r-${r.slug}`,
+          ...pos,
+          sel: { kind: "region", slug: r.slug } as Selection,
+          href: regionHref(r.slug),
+          scroll: !holdScroll,
+        },
+      ];
+    }),
+  ];
+
+  /*
+    A tap goes to the nearest marker, not the topmost one. Every marker has a
+    44px target, and on a phone the targets for Galle and Mirissa, or Ella and
+    Nuwara Eliya, overlap. Rather than let paint order decide, a touch tap is
+    resolved to whichever marker centre is closest to the finger, so a tap
+    always lands on the place it was aimed at.
+  */
+  const onMarkerClick = (e: React.MouseEvent, m: Marker) => {
+    if (!isTap(e)) return; // mouse or keyboard: just follow the link
+    e.preventDefault();
+    let target = m;
+    const box = mapRef.current?.getBoundingClientRect();
+    if (box) {
+      let best = Infinity;
+      for (const c of markers) {
+        const dx = box.left + (c.x / 100) * box.width - e.clientX;
+        const dy = box.top + (c.y / 100) * box.height - e.clientY;
+        const dist = dx * dx + dy * dy;
+        if (dist < best) {
+          best = dist;
+          target = c;
+        }
+      }
+    }
+    if (isSelected(target.sel)) router.push(target.href, { scroll: target.scroll });
+    else select(target.sel);
+  };
+
+  /* Keep the selected region's pill in view, scrolling only the pill row. */
+  useEffect(() => {
+    const row = pillsRef.current;
+    const pill = row?.querySelector<HTMLElement>(`[data-region="${region.slug}"]`);
+    if (!row || !pill) return;
+    row.scrollTo({
+      left: pill.offsetLeft - (row.clientWidth - pill.offsetWidth) / 2,
+      behavior: "smooth",
+    });
+  }, [region.slug]);
+
+  const pulse = (
+    <span
+      aria-hidden
+      className="map-pulse pointer-events-none absolute inset-0 m-auto h-6 w-6 rounded-full border border-copper-light"
+    />
+  );
+
   return (
-    /*
-      Mobile layout, and why it is a two-column grid rather than a stack.
+    <div
+      onPointerDownCapture={onPointerDownCapture}
+      className="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:items-center lg:gap-x-12">
+      {/* ------------------ Region pills: phones and tablets ------------------
+          A swipeable row in place of the tall region list. Each pill is still a
+          link to the region's filter, so it works without JavaScript; on touch
+          a tap previews the region instead, and the card's button applies it. */}
+      <nav aria-label="Regions of Sri Lanka" className="-mx-5 min-w-0 md:-mx-8 lg:hidden">
+        <div
+          ref={pillsRef}
+          className="no-scrollbar relative flex snap-x snap-mandatory gap-2 overflow-x-auto scroll-px-5 px-5 py-1 md:scroll-px-8 md:px-8"
+        >
+          {regions.map((r) => {
+            const on = r.slug === region.slug;
+            return (
+              <Link
+                key={r.slug}
+                data-region={r.slug}
+                href={regionHref(r.slug)}
+                scroll={!holdScroll}
+                aria-current={on ? "true" : undefined}
+                onClick={(e) => {
+                  if (isTap(e)) e.preventDefault();
+                  select({ kind: "region", slug: r.slug });
+                }}
+                className={`flex min-h-[44px] shrink-0 snap-start items-center whitespace-nowrap border px-4 text-[11px] uppercase tracking-[0.14em] transition-colors duration-300 ${
+                  on
+                    ? "border-copper-light bg-copper-light text-deep"
+                    : "border-sand/20 text-sand/75 hover:border-copper-light/60 hover:text-sand"
+                }`}
+              >
+                {r.name}
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
 
-      Stacked, this section ran past 1,200px on a phone: a 280 × 493 map, then
-      the detail panel, then seven full-width rows — three screens to read one
-      component. Sri Lanka is 1 : 1.764, which is exactly the wrong shape to
-      give a full-width column and exactly the right shape to stand beside
-      text. So below `lg` the map takes an `auto` column sized by its own
-      width, the detail panel takes the `1fr` beside it, and the region index
-      spans both underneath in two columns. That is ~450px — one screen.
-
-      The map is sized by WIDTH, never by height. `aspect-[100/176]` then
-      derives the height, so the container ratio still matches the viewBox and
-      the hotspot percentages keep landing on the coastline (see the note on
-      ISLAND_PATH). Capping it with a viewport-height unit would have
-      letterboxed the SVG and quietly walked every dot off the island.
-    */
-    <div className="grid grid-cols-[auto_1fr] items-start gap-x-5 gap-y-8 sm:gap-x-8 lg:grid-cols-12 lg:items-center lg:gap-12">
       {/* ---------------------------------- Map ---------------------------------- */}
       <div className="lg:col-span-5">
-        <div className="relative aspect-[100/176] w-[clamp(8.5rem,40vw,11.5rem)] lg:mx-auto lg:w-full lg:max-w-[17.5rem]">
-          {/*
-            `overflow-visible` matters here. Sri Lanka's extremes — Point Pedro,
-            Dondra Head, Sangaman Kanda, Delft — sit exactly on the viewBox
-            edges, because the projection was fitted to the island's own bounding
-            box. A user agent clips an <svg> to its viewport by default, so any
-            stroke centred on those points loses its outer half. The halo below
-            is 4px wide and would be visibly shaved along all four sides.
-          */}
+        {/* Sized by WIDTH, never by height: aspect-[100/176] derives the
+            height so the box keeps the viewBox ratio and the marker
+            percentages stay on the coastline (see ISLAND_PATH). */}
+        <div
+          ref={mapRef}
+          className="relative mx-auto aspect-[100/176] w-[clamp(12rem,58vw,15rem)] lg:w-full lg:max-w-[17.5rem]"
+        >
+          {/* overflow-visible: the island's extremes sit on the viewBox edges,
+              and the shelf strokes would be shaved along all four sides. */}
           <svg
             viewBox="0 0 100 176"
             aria-hidden="true"
             className="absolute inset-0 h-full w-full overflow-visible"
           >
-            {/*
-              Cartographic halo, not a glow: one wider stroke at low opacity,
-              sitting behind the coastline. No blur filter — a feGaussianBlur
-              would cost a raster pass on every resize and read as neon at any
-              radius large enough to notice. Round joins because a 4px stroke
-              over a 204-point coastline throws miter spikes at the sharp
-              reversals around the Jaffna peninsula.
-
-              Same ISLAND_PATH, so the geographic boundary is untouched: this is
-              the identical geometry drawn twice, never a second outline.
-            */}
+            <defs>
+              <linearGradient id={`${uid}-land`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#0E5E53" />
+                <stop offset="1" stopColor="#07423C" />
+              </linearGradient>
+            </defs>
+            {/* Coastal depth: the same coastline, offset and dark, so the
+                island sits on the water rather than being printed on it. No
+                blur filter, which would cost a raster pass on every resize. */}
+            <path d={ISLAND_PATH} transform="translate(1.2 2.2)" className="fill-black/35" />
+            {/* The shallow shelf: two soft strokes of the same geometry. */}
             <path
               d={ISLAND_PATH}
               fill="none"
-              className="stroke-copper-light/10"
-              strokeWidth={4}
+              className="stroke-mist/[0.06]"
+              strokeWidth={16}
               strokeLinejoin="round"
               vectorEffect="non-scaling-stroke"
             />
             <path
               d={ISLAND_PATH}
-              className="fill-palm/50 stroke-copper/45"
-              strokeWidth={1.25}
+              fill="none"
+              className="stroke-mist/[0.1]"
+              strokeWidth={6}
+              strokeLinejoin="round"
               vectorEffect="non-scaling-stroke"
+            />
+            <path
+              d={ISLAND_PATH}
+              fill={`url(#${uid}-land)`}
+              className="stroke-copper-light/50"
+              strokeWidth={1.1}
+              strokeLinejoin="round"
+              vectorEffect="non-scaling-stroke"
+            />
+            {/* Scenic routes: fine copper dashes drifting slowly along the
+                roads. The offset period (-24) is a multiple of the dash period
+                (3), so the loop has no seam. */}
+            <path
+              d={ROUTES}
+              fill="none"
+              className="map-route stroke-copper-light/60"
+              strokeWidth={0.55}
+              strokeDasharray="1.6 1.4"
+              strokeLinecap="round"
             />
           </svg>
 
-          {/*
-            Destinations first, regions second — DOM order is the stacking
-            order here, and on a 128px phone map a 44px region target and a
-            28px destination target inevitably overlap. Painting regions last
-            means the region wins that tap, which is exactly what this page's
-            map did before destinations existed.
+          {markers.map((m) => {
+            const isRegion = m.sel.kind === "region";
+            const on = isSelected(m.sel);
+            const inRegion =
+              m.sel.kind === "region" ? m.sel.slug === region.slug : m.sel.region === region.slug;
+            const name = isRegion
+              ? regions.find((r) => r.slug === (m.sel as { slug: string }).slug)!.name
+              : (m.sel as { name: string }).name;
 
-            28px clears WCAG 2.2 SC 2.5.8 (24px minimum) with room, and every
-            pin also has a full-size route to the same page through the panel's
-            place list.
-          */}
-          {destinations.map((d) => {
-            const pos = DESTINATION_PINS[d.slug];
-            if (!pos) return null;
-            const isActive =
-              active.kind === "destination" && d.slug === active.slug;
+            let dot: string;
+            if (isRegion) {
+              dot = on
+                ? "h-3.5 w-3.5 bg-copper-light ring-2 ring-deep"
+                : inRegion
+                  ? "h-3 w-3 bg-copper-light/80 ring-2 ring-deep"
+                  : "h-2 w-2 bg-sand/70 ring-2 ring-deep group-hover/m:h-3 group-hover/m:w-3 group-hover/m:bg-copper-light";
+            } else {
+              dot = on
+                ? "h-3 w-3 border-2 border-sand bg-copper-light"
+                : inRegion
+                  ? "h-2.5 w-2.5 border-[1.5px] border-copper-light bg-copper-light/25 group-hover/m:bg-copper-light/60"
+                  : "h-[7px] w-[7px] border border-mist/75 group-hover/m:h-2.5 group-hover/m:w-2.5 group-hover/m:border-mist group-hover/m:bg-mist/40";
+            }
+
             return (
               <Link
-                key={d.slug}
-                href={destinationHref(d.slug)}
-                onMouseEnter={() =>
-                  setActive({ kind: "destination", slug: d.slug })
-                }
-                onFocus={() => setActive({ kind: "destination", slug: d.slug })}
-                aria-current={isActive ? "true" : undefined}
-                title={`${d.name}: open the guide`}
-                className="group/pin absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center"
-                style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
+                key={m.key}
+                href={m.href}
+                scroll={m.scroll}
+                onClick={(e) => onMarkerClick(e, m)}
+                onMouseEnter={() => preview(m.sel)}
+                onFocus={() => preview(m.sel)}
+                aria-current={on ? "true" : undefined}
+                title={isRegion ? `${name}: show its journeys` : `${name}: open the guide`}
+                className={`group/m absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full outline-offset-0 ${
+                  isRegion ? "" : "lg:h-8 lg:w-8"
+                } ${on ? "z-20" : isRegion ? "z-10" : ""}`}
+                style={{ left: `${m.x}%`, top: `${m.y}%` }}
               >
-                <span className="sr-only">{d.name}</span>
+                <span className="sr-only">{name}</span>
+                {on && pulse}
                 <span
                   aria-hidden
-                  className={`block rounded-full transition-all duration-300 ${
-                    isActive
-                      ? "h-2.5 w-2.5 border-[1.5px] border-mist bg-mist/25 ring-4 ring-mist/15"
-                      : "h-[7px] w-[7px] border border-mist/75 group-hover/pin:h-2.5 group-hover/pin:w-2.5 group-hover/pin:border-mist group-hover/pin:bg-mist/40"
-                  }`}
+                  className={`relative block rounded-full transition-all duration-300 ${dot}`}
                 />
-                {/* The name, on hover or keyboard focus, above the pin. Hidden
-                    below lg: the phone map is ~128px wide and the panel beside
-                    it already names whatever was tapped. */}
-                <span
-                  aria-hidden
-                  className={`pointer-events-none absolute bottom-full left-1/2 mb-0.5 hidden -translate-x-1/2 whitespace-nowrap bg-deep/90 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.12em] text-mist lg:block ${
-                    isActive ? "opacity-100" : "opacity-0 group-hover/pin:opacity-100"
-                  } transition-opacity duration-200`}
-                >
-                  {d.name}
-                </span>
-              </Link>
-            );
-          })}
-
-          {regions.map((r) => {
-            const pos = HOTSPOTS[r.slug];
-            if (!pos) return null;
-            const isActive = r.slug === region.slug;
-            return (
-              <Link
-                key={r.slug}
-                href={regionHref(r.slug)}
-                scroll={!holdScroll}
-                onMouseEnter={() => setActive({ kind: "region", slug: r.slug })}
-                onFocus={() => setActive({ kind: "region", slug: r.slug })}
-                aria-current={isActive ? "true" : undefined}
-                title={`${r.name}: show its journeys`}
-                className="group/hot absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center"
-                style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
-              >
-                <span className="sr-only">{r.name}</span>
-                <span
-                  aria-hidden
-                  className={`block rounded-full transition-all duration-300 ${
-                    isActive
-                      ? "h-3.5 w-3.5 bg-copper-light ring-4 ring-copper-light/25"
-                      : "h-2 w-2 bg-sand/60 group-hover/hot:h-3 group-hover/hot:w-3 group-hover/hot:bg-copper-light"
-                  }`}
-                />
+                {/* The name above the pin on hover or focus, desktop only:
+                    on a phone the preview card names whatever was tapped. */}
+                {!isRegion && (
+                  <span
+                    aria-hidden
+                    className={`pointer-events-none absolute bottom-full left-1/2 mb-0.5 hidden -translate-x-1/2 whitespace-nowrap bg-deep/90 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.12em] text-sand transition-opacity duration-200 lg:block ${
+                      on ? "opacity-100" : "opacity-0 group-hover/m:opacity-100"
+                    }`}
+                  >
+                    {name}
+                  </span>
+                )}
               </Link>
             );
           })}
         </div>
 
-        {/* Legend, shown only when there is a second layer to distinguish.
-            Both swatches are drawn in the resting state, which is what is on
-            screen for fifteen of the sixteen markers at any moment. Stacked
-            below `lg` because the map column is ~128px wide on a phone. */}
         {destinations.length > 0 && (
-          <ul className="mt-4 flex flex-col gap-1.5 text-[11px] uppercase tracking-[0.12em] text-sand/60 lg:mt-5 lg:flex-row lg:justify-center lg:gap-5">
+          <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[10px] uppercase tracking-[0.14em] text-sand/60 sm:text-[11px]">
             <li className="flex items-center gap-2">
-              <span
-                aria-hidden
-                className="h-2 w-2 shrink-0 rounded-full bg-sand/60"
-              />
+              <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-sand/70" />
               Regions
             </li>
             <li className="flex items-center gap-2">
@@ -433,117 +572,128 @@ export default function IslandMap({
               />
               Destinations
             </li>
+            <li className="flex items-center gap-2">
+              <svg aria-hidden width="18" height="4" className="shrink-0">
+                <line
+                  x1="1"
+                  y1="2"
+                  x2="17"
+                  y2="2"
+                  className="stroke-copper-light/70"
+                  strokeWidth="1.5"
+                  strokeDasharray="3 2.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+              Scenic routes
+            </li>
           </ul>
         )}
       </div>
 
-      {/* ------------------------------- Detail panel ------------------------------
-          `min-w-0` because this is the `1fr` track: without it a long region
-          name sets the column's min-content width and pushes the map off.
+      {/* ------------------------------ Preview card ------------------------------
+          One card, two subjects: a region, or a place in it. Either way it runs
+          badge, name, one line, the region's places as chips, and one clear
+          button. The chips are the full-size route to every place, so nothing
+          depends on hitting a pin. Keyed on the selection so it eases in when
+          the subject changes. */}
+      <div className="min-w-0 lg:col-span-4" aria-live="polite">
+        <div
+          key={selKey(active)}
+          className="map-card-in border border-sand/10 bg-palm/50 p-5 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.7)] sm:p-6"
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 border border-copper-light/45 px-2 py-1 text-[10px] uppercase tracking-[0.16em] text-copper-light">
+              <MapPin size={11} aria-hidden />
+              {placeName ? region.name : `Region ${regionIndex + 1} of ${regions.length}`}
+            </span>
+            {placeName && placeGuide && (
+              <span className="text-[10px] uppercase tracking-[0.16em] text-mist">
+                Full guide
+              </span>
+            )}
+          </div>
+          <h3 className="h-display mt-3 text-[1.7rem] leading-tight text-sand sm:text-3xl lg:text-4xl">
+            {placeName ?? region.name}
+          </h3>
+          <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-sand/70 sm:text-base">
+            {highlight}
+          </p>
 
-          One panel, two subjects. A destination pin is a 7px circle with no
-          label — on its own it is an anchor to somewhere unnamed, which is a
-          worse map than the one that had no destinations on it. Reading the
-          hovered or focused marker here is what makes the layer legible, and it
-          costs no layout: both readings run eyebrow, name, one line of prose,
-          a row of short caps, and the same closing link. */}
-      <div className="min-w-0 lg:col-span-4">
-        <p className="eyebrow text-copper-light">
-          {destination
-            ? `Destination · ${region.name}`
-            : `Region ${
-                regions.findIndex((r) => r.slug === region.slug) + 1
-              } of ${regions.length}`}
-        </p>
-        <h3 className="h-display mt-2 text-[1.55rem] text-sand sm:mt-3 sm:text-3xl lg:text-4xl">
-          {destination ? destination.name : region.name}
-        </h3>
-        <p className="mt-3 text-[15px] leading-relaxed text-sand/70 sm:mt-4 sm:text-base">
-          {destination ? destination.headline : region.character}
-        </p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {places.map((p) => {
+              const sel: Selection = { kind: "place", region: region.slug, name: p.name };
+              const on = isSelected(sel);
+              const guide = byName.has(p.name.toLowerCase());
+              return (
+                <li key={p.name}>
+                  <Link
+                    href={placeHref(region.slug, p.name)}
+                    aria-current={on ? "true" : undefined}
+                    title={guide ? `${p.name}: open the guide` : `${p.name}: read about it in the ${region.name} guide`}
+                    onMouseEnter={() => preview(sel)}
+                    onFocus={() => preview(sel)}
+                    onClick={(e) => {
+                      if (isTap(e) && !on) {
+                        e.preventDefault();
+                        select(sel);
+                      }
+                    }}
+                    className={`inline-flex min-h-[38px] items-center gap-1.5 border px-3 text-[11px] uppercase tracking-[0.12em] transition-colors duration-300 ${
+                      on
+                        ? "border-copper-light bg-copper-light text-deep"
+                        : "border-sand/20 text-sand/80 hover:border-copper-light/60 hover:text-sand"
+                    }`}
+                  >
+                    {guide && (
+                      <span
+                        aria-hidden
+                        className={`h-1.5 w-1.5 rounded-full ${on ? "bg-deep" : "bg-mist"}`}
+                      />
+                    )}
+                    {p.name}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
 
-        {/* A region's places, with the ones that are destinations turned into
-            links to their own page. This is the second route to every pin —
-            full-size, in the tab order, and not dependent on hitting a 7px
-            circle. The mist is the map's own destination colour, so the panel
-            and the marker layer say the same thing; the hairline underline is
-            there because colour alone is not an affordance (WCAG 1.4.1). */}
-        <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1.5 sm:mt-6 sm:gap-x-4 sm:gap-y-2">
-          {(destination ? destination.bestFor : region.places).map((label) => {
-            const linked = destination ? undefined : byName.get(label.toLowerCase());
-            const type =
-              "text-[11px] uppercase tracking-[0.12em] sm:text-[12px] sm:tracking-[0.14em]";
+          <Link
+            href={placeName ? placeHref(region.slug, placeName) : regionHref(region.slug)}
+            scroll={placeName ? undefined : !holdScroll}
+            className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 bg-copper px-5 text-[12px] uppercase tracking-[0.16em] text-white transition-colors duration-300 hover:bg-copper-deep sm:w-auto"
+          >
+            {placeName ? "Explore destination" : `Explore ${region.name}`}
+            <ArrowRight size={15} aria-hidden />
+          </Link>
+        </div>
+      </div>
+
+      {/* ------------------- Region list: desktop. Always present ------------------- */}
+      <nav aria-label="Regions of Sri Lanka" className="hidden lg:col-span-3 lg:block">
+        <ul className="border-b border-sand/10">
+          {regions.map((r) => {
+            const on = r.slug === region.slug;
             return (
-              <li key={label}>
-                {linked ? (
-                  <Link
-                    href={destinationHref(linked.slug)}
-                    className={`${type} text-mist/85 underline decoration-mist/25 underline-offset-4 transition-colors hover:text-mist hover:decoration-mist`}
-                  >
-                    {label}
-                  </Link>
-                ) : destination ? (
-                  <span className={`${type} text-sand/55`}>{label}</span>
-                ) : (
-                  <Link
-                    href={placeHref(region.slug, label)}
-                    title={`${label}: read about it in the ${region.name} guide`}
-                    className={`${type} text-sand/70 underline decoration-sand/20 decoration-dotted underline-offset-4 transition-colors hover:text-sand hover:decoration-sand/70`}
-                  >
-                    {label}
-                  </Link>
-                )}
+              <li key={r.slug} className="border-t border-sand/10">
+                <Link
+                  href={regionHref(r.slug)}
+                  scroll={!holdScroll}
+                  aria-current={on ? "true" : undefined}
+                  onMouseEnter={() => preview({ kind: "region", slug: r.slug })}
+                  onFocus={() => preview({ kind: "region", slug: r.slug })}
+                  className={`flex items-center justify-between border-l-2 py-3.5 pl-3 text-[13px] uppercase leading-tight tracking-[0.14em] transition-colors duration-300 ${
+                    on
+                      ? "border-copper-light text-copper-light"
+                      : "border-transparent text-sand/65 hover:text-sand"
+                  }`}
+                >
+                  {r.name}
+                  <ArrowRight size={14} className="opacity-60" />
+                </Link>
               </li>
             );
           })}
-        </ul>
-
-        <Link
-          href={
-            destination
-              ? destinationHref(destination.slug)
-              : regionHref(region.slug)
-          }
-          scroll={destination ? undefined : !holdScroll}
-          className="link-line mt-5 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.16em] text-copper-light sm:mt-8 sm:text-[13px]"
-        >
-          Explore {destination ? destination.name : region.name}{" "}
-          <ArrowRight size={15} />
-        </Link>
-      </div>
-
-      {/* ------------------ Always-present list: not a JS fallback -----------------
-          Two columns below `lg` — seven full-width rows were a third of the
-          section's height on a phone for content the map already shows. The
-          rules come from a `border-t` on each row plus a `border-b` on the
-          list rather than `divide-y`, which only draws between siblings and so
-          leaves a two-column grid unruled. At `lg` the result is identical to
-          the `border-y + divide-y` it replaces. The trailing arrow is desktop
-          only: at half width it steals the ~20px that keeps "West Coast &
-          Colombo" on one line. */}
-      <nav
-        aria-label="Regions of Sri Lanka"
-        className="col-span-2 lg:col-span-3"
-      >
-        <ul className="grid grid-cols-2 gap-x-5 border-b border-sand/10 sm:gap-x-8 lg:grid-cols-1 lg:gap-0">
-          {regions.map((r) => (
-            <li key={r.slug} className="border-t border-sand/10">
-              <Link
-                href={regionHref(r.slug)}
-                scroll={!holdScroll}
-                onMouseEnter={() => setActive({ kind: "region", slug: r.slug })}
-                onFocus={() => setActive({ kind: "region", slug: r.slug })}
-                className={`flex items-center justify-between py-2.5 text-[11px] uppercase leading-tight tracking-[0.1em] transition-colors sm:text-[12px] lg:py-3.5 lg:text-[13px] lg:tracking-[0.14em] ${
-                  r.slug === region.slug
-                    ? "text-copper-light"
-                    : "text-sand/65 hover:text-sand"
-                }`}
-              >
-                {r.name}
-                <ArrowRight size={14} className="hidden opacity-60 lg:block" />
-              </Link>
-            </li>
-          ))}
         </ul>
       </nav>
     </div>

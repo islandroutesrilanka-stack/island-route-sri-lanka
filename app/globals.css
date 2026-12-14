@@ -136,6 +136,46 @@ body {
   animation: rise-only var(--rise-dur, 0.45s) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/*
+  Island map (components/patterns/IslandMap.tsx). The pulse is a ring that
+  grows and fades around the selected marker; the route dashes drift slowly
+  along the scenic roads; the preview card eases in when its subject changes.
+  The reduced-motion block above stops all three.
+*/
+@keyframes map-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+.map-pulse {
+  animation: map-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes map-route {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.map-route {
+  animation: map-route 7s linear infinite;
+}
+@keyframes map-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.map-card-in {
+  animation: map-card-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 /* Mobile nav items, entering from the leading edge as the sheet opens. */
 @keyframes slide-in {
   from {
