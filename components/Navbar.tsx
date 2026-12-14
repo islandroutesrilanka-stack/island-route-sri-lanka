@@ -80,37 +80,37 @@ const links = [
 ];
 
 /**
- * The phone menu reaches every page the footer does.
+ * The phone menu reaches every page the footer does, in three groups.
  *
- * Explore is the desktop nav plus the map, set large. The two groups under it
- * are the footer's money pages and help pages, set small under a label, so the
- * sheet reads as three groups rather than one long list. Reviews and the fleet
- * are sections of /about, and contact is part of /book (see Footer.tsx).
+ * Pages are the browsing pages, set large. Under them, two small labelled
+ * groups: jumps to sections of other pages, then the key booking pages. There
+ * is no /journal route; the journal lives at /blog. Reviews and the fleet are
+ * sections of /about, and contact is part of /book (see Footer.tsx).
  */
 const menuExplore = [
   ...links.slice(0, 3),
-  { href: "/tours#map", label: "Map of Sri Lanka" },
+  { href: "/services", label: "Services" },
+  { href: "/gallery", label: "Gallery" },
   ...links.slice(3),
 ];
 
 const menuGroups: { title: string; links: { href: string; label: string }[] }[] = [
   {
-    title: "Popular trips & services",
+    title: "Quick sections & info",
     links: [
-      { href: "/winter-sun-tour-7-days", label: "7-day Winter Sun tour" },
-      { href: "/services", label: "Services" },
+      { href: "/tours#map", label: "Map of Sri Lanka" },
       { href: "/about#fleet", label: "Our fleet" },
-      { href: "/south-coast-airport-transfers", label: "Airport to South Coast" },
-      { href: "/south-coast-day-trips", label: "South Coast day trips" },
-    ],
-  },
-  {
-    title: "Help & info",
-    links: [
-      { href: "/gallery", label: "Gallery" },
       { href: "/about#reviews", label: "Reviews" },
       { href: "/faq", label: "Questions, answered" },
       { href: "/book#contact", label: "Contact us" },
+    ],
+  },
+  {
+    title: "Popular packages & transfers",
+    links: [
+      { href: "/winter-sun-tour-7-days", label: "7-day Winter Sun tour" },
+      { href: "/south-coast-airport-transfers", label: "Airport to South Coast" },
+      { href: "/south-coast-day-trips", label: "South Coast day trips" },
     ],
   },
 ];
