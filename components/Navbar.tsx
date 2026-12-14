@@ -79,13 +79,40 @@ const links = [
   { href: "/about", label: "About" },
 ];
 
-/** Kept accessible, given less weight. Mirrored in the footer.
- *  Reviews now lives inside /about — link the anchor, not the retired route. */
-const secondaryLinks = [
+/**
+ * The phone menu reaches every page the footer does.
+ *
+ * Explore is the desktop nav plus the map, set large. The two groups under it
+ * are the footer's money pages and help pages, set small under a label, so the
+ * sheet reads as three groups rather than one long list. Reviews and the fleet
+ * are sections of /about, and contact is part of /book (see Footer.tsx).
+ */
+const menuExplore = [
+  ...links.slice(0, 3),
   { href: "/tours#map", label: "Map of Sri Lanka" },
-  { href: "/services", label: "Services" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/about#reviews", label: "Reviews" },
+  ...links.slice(3),
+];
+
+const menuGroups: { title: string; links: { href: string; label: string }[] }[] = [
+  {
+    title: "Popular trips & services",
+    links: [
+      { href: "/winter-sun-tour-7-days", label: "7-day Winter Sun tour" },
+      { href: "/services", label: "Services" },
+      { href: "/about#fleet", label: "Our fleet" },
+      { href: "/south-coast-airport-transfers", label: "Airport to South Coast" },
+      { href: "/south-coast-day-trips", label: "South Coast day trips" },
+    ],
+  },
+  {
+    title: "Help & info",
+    links: [
+      { href: "/gallery", label: "Gallery" },
+      { href: "/about#reviews", label: "Reviews" },
+      { href: "/faq", label: "Questions, answered" },
+      { href: "/book#contact", label: "Contact us" },
+    ],
+  },
 ];
 
 /**
@@ -278,7 +305,10 @@ export default function Navbar() {
       style={enter(0.05, "-18px", "0.7s")}
       className={`rise-only fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
         solid
-          ? "border-b border-ink/10 bg-sand/95 backdrop-blur"
+          ? /* Opaque, not /95 with a blur: at 95% the page scrolling under
+               the bar ghosted through it, which on a phone read as faint
+               icons and text caught in the header. */
+            "border-b border-ink/10 bg-sand"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -480,66 +510,27 @@ export default function Navbar() {
             }}
             className="max-h-[calc(100svh-4rem)] overflow-y-auto px-6 pt-4 text-center"
           >
-            {links.map((l, i) => {
+            {menuExplore.map((l, i) => {
               const active = isActive(l.href);
               return (
                 <div key={l.href} style={riseDelay(i)} className={rise}>
                   <Link
                     href={l.href}
+                    onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
-                    /*
-                      `h-display` rather than a bare `font-display`, and that
-                      is the whole point of this row.
-
-                      Every display line on this site — section headings, card
-                      titles, the price figures in the booking form — carries
-                      the same three settings: Fraunces at 300, leading 1.05,
-                      tracking tight. The menu was the one place setting the
-                      face without them, which meant its links arrived a weight
-                      heavier and a hair wider than every heading they sit
-                      under. At 27px that is not a subtle difference; light
-                      Fraunces at this size is the site's voice, and regular
-                      Fraunces is a different, blunter one.
-
-                      Sharing the class rather than restating the values also
-                      means the menu cannot drift again: whatever the display
-                      face becomes, these links become it too.
-
-                      Short screens compress rather than scroll. At the generous
-                      spacing the column runs to 669px, which a 390x844 phone
-                      holds with room over and an iPhone SE does not — and a
-                      menu you have to scroll to reach the booking button is a
-                      menu that has lost the argument. Above 720px of viewport
-                      the spacing is the generous one; below it the type steps
-                      down and the padding halves, and the whole sheet fits
-                      again.
-                    */
-                    className={`h-display relative block py-4 text-[1.7rem] transition-colors [@media(max-height:720px)]:py-2 [@media(max-height:720px)]:text-[1.45rem] ${
+                    /* `h-display` keeps these in the site's display voice
+                       (Fraunces Light, tight). A size down from the old
+                       five-link column because the sheet now carries every
+                       page; short screens step down again. */
+                    className={`h-display relative block py-2.5 text-[1.55rem] transition-colors [@media(max-height:720px)]:py-1.5 [@media(max-height:720px)]:text-[1.35rem] ${
                       active ? "text-copper-deep" : "text-ink"
                     }`}
                   >
                     {l.label}
-                    {/*
-                      The same copper rule the desktop nav slides between its
-                      items, at the weight it carries there — copper-deep at
-                      70% — held still under one label. It is the flourish on
-                      a state the copper already carries, so it is absolutely
-                      positioned and cannot touch the rhythm of the column.
-
-                      It goes away on the compressed layout. There the padding
-                      is 8px, which is not enough clearance for a detached rule
-                      — it lands against the descenders and reads as an
-                      underline rather than as the mark it is on every other
-                      screen. The copper carries the state on its own.
-
-                      The hairlines that used to run under every link are gone.
-                      Edge-to-edge rules under centred type read as table rows,
-                      and the spacing does that job better.
-                    */}
                     {active && (
                       <span
                         aria-hidden
-                        className="pointer-events-none absolute inset-x-0 bottom-1.5 mx-auto h-px w-10 bg-copper-deep/70 [@media(max-height:720px)]:hidden"
+                        className="pointer-events-none absolute inset-x-0 bottom-1 mx-auto h-px w-10 bg-copper-deep/70 [@media(max-height:720px)]:hidden"
                       />
                     )}
                   </Link>
@@ -547,41 +538,43 @@ export default function Navbar() {
               );
             })}
 
-            {/* Secondary — present and reachable, given less weight, and set
-                in the desktop nav's own measure: 11px, 0.2em, ink at 70%. On a
-                wide screen that row is the navigation; here it is the footnote
-                to it, and the identical treatment is what makes the two read as
-                one menu seen at two sizes.
+            {/* The footer's money pages and help pages, as two labelled
+                groups. Each opens with the short centred rule that closes
+                the group above it. Links are 15px with py-2: a 38px row,
+                above the 24px tap floor of WCAG 2.5.8. */}
+            {menuGroups.map((g, gi) => (
+              <div
+                key={g.title}
+                style={riseDelay(menuExplore.length + gi)}
+                className={rise}
+              >
+                <div aria-hidden className="mx-auto mt-7 h-px w-12 bg-ink/15" />
+                <p className="mt-6 text-[10px] uppercase tracking-[0.28em] text-copper-deep">
+                  {g.title}
+                </p>
+                <ul className="mt-2">
+                  {g.links.map((l) => {
+                    const active = isActive(l.href);
+                    return (
+                      <li key={l.href}>
+                        <Link
+                          href={l.href}
+                          onClick={() => setOpen(false)}
+                          aria-current={active ? "page" : undefined}
+                          className={`inline-block py-2 text-[15px] transition-colors hover:text-copper-deep ${
+                            active ? "text-copper-deep" : "text-ink/80"
+                          }`}
+                        >
+                          {l.label}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
 
-                The rule above it is short and centred rather than edge to
-                edge: it closes the navigation group without drawing a box
-                around it. A shade stronger than the site's full-width hairline
-                because it is a 48px stub — at 10% a rule this short stops
-                reading as a mark and starts reading as an artifact. */}
-            <div style={riseDelay(links.length)} className={rise}>
-              <div aria-hidden className="mx-auto mt-8 h-px w-12 bg-ink/15" />
-              {/* `inline-block py-1.5` buys the tap target, not the look. An
-                  11px uppercase label is a 14px-tall box, and the hit area of
-                  an inline anchor is that box — well under the 24px floor of
-                  WCAG 2.5.8, on the one menu that only ever exists on a
-                  touchscreen. The 12px row gap pays for the padding so the
-                  cluster keeps its spacing, and `mt-6` holds the gap to the
-                  rule above it. Nothing about the type changes. */}
-              <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-1">
-                {secondaryLinks.map((l) => (
-                  <li key={l.href}>
-                    <Link
-                      href={l.href}
-                      className="inline-block py-1.5 text-[11px] uppercase tracking-[0.2em] text-ink/70 transition-colors hover:text-ink"
-                    >
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div style={riseDelay(links.length + 1)} className={rise}>
+            <div style={riseDelay(menuExplore.length + menuGroups.length)} className={rise}>
               <Link
                 href="/book"
                 className="mt-8 block bg-ink py-4 text-[13px] uppercase tracking-[0.16em] text-sand transition-colors hover:bg-copper-deep"
@@ -608,7 +601,7 @@ export default function Navbar() {
                 washed out at 17px; moss is a real colour from this palette
                 and reads as deliberate. The shape is what carries the
                 recognition, and the label carries the meaning. */}
-            <div style={riseDelay(links.length + 2)} className={rise}>
+            <div style={riseDelay(menuExplore.length + menuGroups.length + 1)} className={rise}>
               <a
                 href={waLink(defaultWaMessage)}
                 target="_blank"
@@ -638,7 +631,7 @@ export default function Navbar() {
                 a column whose type had just been made the finest. At 1.5 they
                 sit down among the hairlines, which is where the quietest thing
                 here belongs. */}
-            <div style={riseDelay(links.length + 3)} className={rise}>
+            <div style={riseDelay(menuExplore.length + menuGroups.length + 2)} className={rise}>
               <ul className="mt-8 flex items-center justify-center gap-5">
                 {menuSocials.map(({ name, handle, href }) => {
                   const Icon = menuSocialIcons[name];
