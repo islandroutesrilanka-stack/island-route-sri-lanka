@@ -21,6 +21,7 @@ type SourceKey =
   | "mirissaCoconutHill"
   | "arugamBay"
   | "yalaLeopard"
+  | "nineArchBridge"
   | "kandyTempleMoat"
   | "galleFortStreet";
 
@@ -32,16 +33,7 @@ const own = (): MediaProvenance => ({
 
 export function buildSitePhotos(m: Record<SourceKey, MediaAsset>) {
   return {
-    ellaNineArch: {
-      src: "/images/destinations/ella-nine-arch-bridge.webp",
-      alt: "A blue train crossing the Nine Arch Bridge at Demodara, near Ella, between jungle-covered hills",
-      width: 1024,
-      height: 1536,
-      focal: "50% 55%",
-      blurDataURL: "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAQCdASoLABAAA4BaJZgCdADYwuGwAPjk5CT4ZXgk3AkdEDYQ+RAWiJqkzeL2oDOn1PHh6vi5bMENRYJghXSKOojBH3nUKjofCJQvYlogAAAA",
-      depicts: "Nine Arch Bridge, Ella",
-      provenance: own(),
-    },
+    ellaNineArch: m.nineArchBridge,
     sigiriyaSummit: {
       src: "/images/destinations/sigiriya-summit-gardens.webp",
       alt: "The water gardens and green plain seen from the summit of Sigiriya rock",
@@ -152,36 +144,9 @@ export function buildSitePhotos(m: Record<SourceKey, MediaAsset>) {
       depicts: "Arugam Bay, East Coast",
       provenance: m.arugamBay.provenance,
     },
-    yalaLeopard: {
-      src: "/images/destinations/yala-leopard.webp",
-      alt: "A leopard resting in Yala National Park",
-      width: 1600,
-      height: 906,
-      focal: "50% 45%",
-      blurDataURL: "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAQCdASoQAAkAA4BaJZACdAEfwB3k/JAA9rkWCxsCGVRbwlSgDuLFUoHy4s5FDJiFNw7sL5vthtMvcB0RQAAA",
-      depicts: "Yala National Park",
-      provenance: m.yalaLeopard.provenance,
-    },
-    kandyTemple: {
-      src: "/images/destinations/kandy-temple-of-the-tooth-shrine.webp",
-      alt: "The inner shrine doorway of the Temple of the Tooth, Kandy, framed by elephant tusks and Buddhist flags, with two temple drummers",
-      width: 720,
-      height: 1170,
-      focal: "50% 55%",
-      blurDataURL: "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoKABAAA4BaJZgCdAD5dfl878AA/uzdU15aYwckobufkHtsgktgEXWd878tq+vKUxEgPYiDINCaZa4VoLDeuzKnfDWuMNgA",
-      depicts: "Temple of the Tooth, Kandy",
-      provenance: own(),
-    },
-    galleFort: {
-      src: "/images/destinations/galle-fort.webp",
-      alt: "A street of colonial houses inside Galle Fort",
-      width: 1600,
-      height: 1066,
-      focal: "50% 50%",
-      blurDataURL: "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQAgCdASoQAAsAA4BaJYwC7AEXgP4x58jsUAAA/vNZmABC6D+ipzyMZ6GW8+CMTN3u9dVoOZ4tLzsXO76mE2Hxte0w197nYsoiQF85LQRf4AAA",
-      depicts: "Galle Fort",
-      provenance: m.galleFortStreet.provenance,
-    },
+    yalaLeopard: m.yalaLeopard,
+    kandyTemple: m.kandyTempleMoat,
+    galleFort: m.galleFortStreet,
     /* Package cards (Dec 2026): own frames, graded warm, 4:3 at 1440px. */
     packageSafari: {
       src: "/images/packages/safari-elephant-family-track.webp",

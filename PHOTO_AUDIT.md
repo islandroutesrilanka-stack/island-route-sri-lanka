@@ -94,3 +94,30 @@ Legend:
 - Stock register keys (`sigiriyaRock`, `nineArchBridge`, `kandyTempleMoat`, `mirissaCoconutHill`, `highlandTrainDoor`) now point at our own frames, so every caller follows. Seed path strings in `lib/destinations.ts`, `lib/journeys.ts` and `lib/data.ts` updated to match.
 - Old stock files are left in /public so the live Supabase rows that still name them keep rendering; update those rows (destinations, journeys, site settings hero slides) with your approval.
 - Kept as-is: 27 Wikimedia Commons photos, the safari jeep (Commons), Yala and Colombo licensed stock.
+
+## Update, 14 Dec 2026 (later): sharper credited Unsplash photographs
+
+The owner chose to replace several lower-resolution own frames with sharper photographs from the `website image` folder. Each one is **stock**, credited in `lib/media/registry.ts` (`kind: "stock"`, photographer in `source`, Unsplash URL). Its location was confirmed on the Unsplash source page, not from the filename. All six were resized to 1800px on the long edge, saved as WebP at q80 with EXIF stripped, and given new blur placeholders.
+
+| Slot (registry key) | New file | Photographer, Unsplash ID | Location evidence |
+|---|---|---|---|
+| `sigiriyaRock` (hero slide 1, Sigiriya, tours) | `/images/destinations/sigiriya-rock-pidurangala.webp` | Yves Alarie, `i-oW2qqE9fk` | Page title "Sigiriya, Sri Lanka", geotag Sigiriya |
+| `nineArchBridge` (hero slide 2, Ella, tours) | `/images/destinations/nine-arch-bridge-blue-train.webp` | Yves Alarie, `3R50kTNBKiE` | Page title "Blue train to Ella, Nine Arch Bridge" |
+| `kandyTempleMoat` (Kandy, tours) | `/images/destinations/kandy-temple-of-the-tooth-exterior.webp` | Chathura Anuradha Subasinghe, `40uQmE9Zq8g` | Page names Temple of the Sacred Tooth Relic, Kandy |
+| `yalaLeopard` (hero slide 5, Yala, tours) | `/images/destinations/yala-leopard-track.webp` | Rohit Varma, `1abfbakHeno` | Geotag "Yala National Park Sri Lanka" |
+| `galleFortStreet` (Galle, tours) | `/images/destinations/galle-fort-aerial.webp` (cropped to 3:2) | Sarmat Batagov, `j5X4k3SLMo8` | Page describes Galle Fort in the Bay of Galle |
+
+Also checked but not used yet: `galle-lighthouse.webp` (Youhana Nassif, `CtZ5wzqo-ss`, Galle).
+
+These stay as they were:
+- **Mirissa**: no verified Mirissa photo in the folder.
+- **Colombo**: no Colombo photo in the folder.
+- **Vehicle cards**: still the drawn "Photograph of our car coming soon" panel, because the folder has no photos of our cars.
+
+These files were excluded:
+- `Kandy/01.jpg`, `02.jpg`, `images.jfif` and `images (1).jfif`: unknown source and small, and one is watermarked.
+- The Pexels "Xposure News" file: news-agency copyright.
+- The duplicate `mariana-proenca-5o3ODxRQCf.jpg`.
+- Frames built around a person.
+
+The own frames that were replaced stay in `/public` as a fallback. `scripts/photo-db-sync.mjs` chains the new swaps after the earlier ones, and refreshes gallery rows' alt, size, blur and place along with `src`.

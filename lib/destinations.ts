@@ -23,7 +23,7 @@ export const destinations: Destination[] = [
     bestFor: ["History", "Sunrise climbs", "Wildlife nearby"],
     bestTime: "Year-round · driest Jan–Sep",
     highlights: ["Sigiriya Rock Fortress", "Pidurangala sunrise viewpoint", "Dambulla cave temples", "Minneriya elephant gathering"],
-    image: "/images/packages/sigiriya-summit-view.webp",
+    image: "/images/destinations/sigiriya-rock-pidurangala.webp",
   },
   {
     slug: "kandy",
@@ -35,7 +35,7 @@ export const destinations: Destination[] = [
     bestFor: ["Culture", "Temples", "Gardens"],
     bestTime: "Dec–Apr · Esala Perahera in Jul/Aug",
     highlights: ["Temple of the Sacred Tooth", "Peradeniya Botanical Gardens", "Kandy Lake loop", "Highland railway departure point"],
-    image: "/images/destinations/kandy-temple-of-the-tooth-shrine.webp",
+    image: "/images/destinations/kandy-temple-of-the-tooth-exterior.webp",
   },
   {
     slug: "ella",
@@ -47,7 +47,7 @@ export const destinations: Destination[] = [
     bestFor: ["Hiking", "Train rides", "Café culture"],
     bestTime: "Jan–Sep",
     highlights: ["Nine Arch Bridge", "Little Adam's Peak", "Ella Rock hike", "Rawana Falls"],
-    image: "/images/destinations/ella-nine-arch-bridge.webp",
+    image: "/images/destinations/nine-arch-bridge-blue-train.webp",
   },
   {
     slug: "nuwara-eliya",
@@ -74,7 +74,7 @@ export const destinations: Destination[] = [
     bestFor: ["Leopards", "Photography", "Big wildlife"],
     bestTime: "Feb–Jul · park may close Sep–Oct",
     highlights: ["Private dawn game drives", "Leopard & sloth bear tracking", "Coastal dunes & lagoons", "Bundala birdlife nearby"],
-    image: "/photography/yala-leopard.jpg",
+    image: "/images/destinations/yala-leopard-track.webp",
   },
   {
     slug: "galle",
@@ -86,7 +86,7 @@ export const destinations: Destination[] = [
     bestFor: ["Boutique stays", "History", "Beaches nearby"],
     bestTime: "Nov–Apr",
     highlights: ["Rampart sunset walk", "Dutch-era architecture", "Unawatuna & Jungle Beach", "Koggala stilt fishermen"],
-    image: "/photography/galle-fort-pedlar-street.jpg",
+    image: "/images/destinations/galle-fort-aerial.webp",
   },
   {
     slug: "mirissa",

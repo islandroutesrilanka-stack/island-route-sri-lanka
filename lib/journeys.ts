@@ -56,7 +56,7 @@ export const journeys: Tour[] = [
     title: "The Classic All-Island Route",
     category: "Multi-Day",
     duration: "9 days · 8 nights",
-    image: "/images/destinations/ella-nine-arch-bridge.webp",
+    image: "/images/destinations/nine-arch-bridge-blue-train.webp",
     featured: true,
     destinationSlugs: ["sigiriya", "kandy", "ella", "mirissa", "galle"],
     /* Days 2 and 6 — two real stops with no guide page to link to yet. */
@@ -153,7 +153,7 @@ export const journeys: Tour[] = [
     title: "The Cultural Odyssey",
     category: "Multi-Day",
     duration: "8 days · 7 nights",
-    image: "/images/packages/sigiriya-summit-view.webp",
+    image: "/images/destinations/sigiriya-rock-pidurangala.webp",
     featured: true,
     destinationSlugs: ["sigiriya", "kandy"],
     /* Days 2, 4 and 5. The three ancient capitals the excerpt names but that
@@ -417,7 +417,7 @@ export const journeys: Tour[] = [
     title: "Leopard Light: A Safari Journey",
     category: "Safari",
     duration: "8 days · 7 nights",
-    image: "/photography/yala-leopard.jpg",
+    image: "/images/destinations/yala-leopard-track.webp",
     featured: true,
     destinationSlugs: ["yala"],
     /* Days 1–6. Yala is the only park on this route with a guide page, so

@@ -110,67 +110,73 @@ export const media = {
    *    NOT in this block — see photo-candidates/ and the report for those.
    */
 
-  /** Our own frame from the Sigiriya summit (Dec 2026); replaced an Unsplash photograph of the rock. */
+  /** Unsplash photograph by Yves Alarie (Dec 2026 swap). The source page is titled "Sigiriya, Sri Lanka" and geotagged Sigiriya; the rock's flat summit and Pidurangala viewpoint confirm it. Replaced our lower-resolution summit frame. */
   sigiriyaRock: {
-    src: "/images/packages/sigiriya-summit-view.webp",
-    alt: "The view from the summit of Sigiriya over its ancient pool and an unbroken sweep of forest to the hills",
-    width: 1440,
-    height: 1080,
-    focal: "50% 60%",
-    blurDataURL: "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAwAA4BaJaACdAEPDvrTKmAA/uqm2KlWHPV/XG+Bnq/F+UCm0UOM9yd/ACxlnxO+5G6lb64XLYmYOT4dwD/GfREBnqAAAAA=",
+    src: "/images/destinations/sigiriya-rock-pidurangala.webp",
+    alt: "Sigiriya rock rising above the forest plain, seen from neighbouring Pidurangala, with the central hills behind",
+    width: 1800,
+    height: 1178,
+    focal: "50% 45%",
+    blurDataURL: "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAADwAQCdASoQAAoAA4BaJbACsAEVu/lcdTAA/uq/LGBq/NgwwEIm8DLr895neK1MsGT6TSp/Aw0AfJCFUH+v28IJYDnYk+/KhAAAAA==",
     depicts: "Sigiriya, Cultural Triangle",
     provenance: {
-      kind: "original",
-      photographer: "Island Route Sri Lanka",
+      kind: "stock",
+      source: "Unsplash — Yves Alarie",
+      url: "https://unsplash.com/photos/i-oW2qqE9fk",
+      license: "Unsplash License",
       verifiedLocation: true,
     },
   },
 
-  /** Our own Nine Arch Bridge frame (Dec 2026); replaced an Unsplash photograph. */
+  /** Unsplash photograph by Yves Alarie (Dec 2026 swap). The source page is titled "Blue train to Ella, Nine Arch Bridge" and geotagged there; the curved stone viaduct and tunnel mouth are unmistakable. Replaced our portrait frame. */
   nineArchBridge: {
-    src: "/images/destinations/ella-nine-arch-bridge.webp",
-    alt: "A blue train crossing the Nine Arch Bridge at Demodara, near Ella, between jungle-covered hills",
-    width: 1024,
-    height: 1536,
-    focal: "50% 55%",
-    blurDataURL: "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAQCdASoLABAAA4BaJZgCdADYwuGwAPjk5CT4ZXgk3AkdEDYQ+RAWiJqkzeL2oDOn1PHh6vi5bMENRYJghXSKOojBH3nUKjofCJQvYlogAAAA",
+    src: "/images/destinations/nine-arch-bridge-blue-train.webp",
+    alt: "A blue train crossing the curved Nine Arch Bridge at Demodara, near Ella, through thick jungle",
+    width: 1800,
+    height: 1200,
+    focal: "50% 40%",
+    blurDataURL: "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAsAA4BaJbACdAEPhYxt+VX4AP7aqpuQ17g0Sgw2Q15lhQbHbM/TFS8BPiy6RZNbwgPAptZ0NH7XNWXXn+aH25Smn9fFwBci1rCAAAA=",
     depicts: "Nine Arch Bridge, Demodara, near Ella",
     provenance: {
-      kind: "original",
-      photographer: "Island Route Sri Lanka",
+      kind: "stock",
+      source: "Unsplash — Yves Alarie",
+      url: "https://unsplash.com/photos/3R50kTNBKiE",
+      license: "Unsplash License",
       verifiedLocation: true,
     },
   },
 
-  /** Our own photograph of the inner shrine (Dec 2026), cropped to remove a guest at the bottom edge; replaced an Unsplash photograph of the moat. Key name kept so callers follow. */
+  /** Unsplash photograph by Chathura Anuradha Subasinghe (Dec 2026 swap). The source page names the Temple of the Sacred Tooth Relic, Kandy; the octagonal Pattirippuwa and the wave-pattern wall confirm it. Key name kept so callers follow. */
   kandyTempleMoat: {
-    src: "/images/destinations/kandy-temple-of-the-tooth-shrine.webp",
-    alt: "The inner shrine doorway of the Temple of the Tooth, Kandy, framed by elephant tusks and Buddhist flags, with two temple drummers",
-    width: 720,
-    height: 1170,
-    focal: "50% 55%",
-    blurDataURL: "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoKABAAA4BaJZgCdAD5dfl878AA/uzdU15aYwckobufkHtsgktgEXWd878tq+vKUxEgPYiDINCaZa4VoLDeuzKnfDWuMNgA",
+    src: "/images/destinations/kandy-temple-of-the-tooth-exterior.webp",
+    alt: "The white walls and octagonal Pattirippuwa of the Temple of the Tooth, Kandy, at dusk",
+    width: 1800,
+    height: 1200,
+    focal: "60% 45%",
+    blurDataURL: "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAsAA4BaJYwCdAD1B/VAKZAA/mm5f5ZbALWqukK2EzerzCOVJASTP9hyXuByG00NXaXnLukbYk0Y7JUSw5GpUxmArVe13/IHRpcAAAA=",
     depicts: "Temple of the Sacred Tooth Relic, Kandy",
     provenance: {
-      kind: "original",
-      photographer: "Island Route Sri Lanka",
+      kind: "stock",
+      source: "Unsplash — Chathura Anuradha Subasinghe",
+      url: "https://unsplash.com/photos/40uQmE9Zq8g",
+      license: "Unsplash License",
       verifiedLocation: true,
     },
   },
 
-  /** Identified by the legible Pedlar's Inn Café signage on Pedlar Street. */
+  /** Unsplash photograph by Sarmat Batagov (Dec 2026 swap), cropped to 3:2. The source page describes Galle Fort in the Bay of Galle; the bastioned headland matches. Key name kept so callers follow. */
   galleFortStreet: {
-    src: "/photography/galle-fort-pedlar-street.jpg",
-    alt: "A vintage car parked on a colonial street inside Galle Fort",
-    /* Number plate blurred in our copy (Dec 2026). */
-    width: 2000,
-    height: 1333,
-    focal: "45% 55%",
-    depicts: "Pedlar Street, Galle Fort",
+    src: "/images/destinations/galle-fort-aerial.webp",
+    alt: "Galle Fort from the air: the walled old town on its headland, its bastioned ramparts ringed by the sea",
+    width: 1800,
+    height: 1200,
+    focal: "50% 55%",
+    blurDataURL: "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQAAsAA4BaJaACdAEUorKqAAD6n1OMXirTx3eVl7pwVWvNIQ6BuqjMC2HyNFeDBLUD4LFAvq9X638usIAHCAAA",
+    depicts: "Galle Fort",
     provenance: {
       kind: "stock",
-      source: "Unsplash",
-      url: "https://unsplash.com/photos/-cjtJMf5X_w",
+      source: "Unsplash — Sarmat Batagov",
+      url: "https://unsplash.com/photos/j5X4k3SLMo8",
       license: "Unsplash License",
       verifiedLocation: true,
     },
@@ -337,26 +343,19 @@ export const media = {
     provenance: { kind: "original", verifiedLocation: true },
   },
 
-  /**
-   * Location confirmed by the site owner: Yala National Park, Sri Lanka.
-   *
-   * The frame alone could not settle it — dry-zone scrub and a waterhole look
-   * much the same across the leopard's range, and a second candidate showing a
-   * leopard in a tree was rejected for exactly that reason. This one is
-   * verified on the owner's direct statement, which is the strongest evidence
-   * available for a photograph neither of us took.
-   */
+  /** Unsplash photograph by Rohit Varma (Dec 2026 swap). The source page is geotagged "Yala National Park Sri Lanka, Kataragama" and tagged Yala National Park. */
   yalaLeopard: {
-    src: "/photography/yala-leopard.jpg",
-    alt: "A leopard resting at the edge of a waterhole",
-    width: 2000,
-    height: 1132,
-    focal: "50% 40%",
+    src: "/images/destinations/yala-leopard-track.webp",
+    alt: "A leopard stepping out of the scrub onto a sandy safari track in Yala National Park",
+    width: 1800,
+    height: 1013,
+    focal: "40% 55%",
+    blurDataURL: "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAkAA4BaJZgCdAD1YacfEAD+zVezPBRBNgI43VUjMU0JWh8De2oyz1Cq6atTnVVPNnjt06wOgAAA",
     depicts: "Yala National Park",
     provenance: {
       kind: "stock",
-      source: "Unsplash",
-      url: "https://unsplash.com/photos/PPGM2ZpCrzc",
+      source: "Unsplash — Rohit Varma",
+      url: "https://unsplash.com/photos/1abfbakHeno",
       license: "Unsplash License",
       verifiedLocation: true,
     },

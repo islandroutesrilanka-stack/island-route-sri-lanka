@@ -548,17 +548,17 @@ const defaultSettings: SiteSettings = {
   /*
     Slideshow defaults ship ON, using only landscape photographs whose location
     is verified in the media registry. Sigiriya is first and therefore the LCP
-    image. Kandy and Colombo are verified but portrait (2:3) and are left out —
+    image. Colombo is verified but portrait (2:3) and is left out —
     a tall frame cropped to a 21:9 hero loses its subject.
   */
   heroSlideshowEnabled: "true",
   heroSlideDuration: "7",
   heroSlides: [
-    "/images/packages/sigiriya-summit-view.webp",
-    "/images/packages/hill-country-train-mist-curve.webp",
+    "/images/destinations/sigiriya-rock-pidurangala.webp",
+    "/images/destinations/nine-arch-bridge-blue-train.webp",
     "/photography/arugam-bay.jpg",
     "/images/packages/mirissa-coconut-tree-hill-palms.webp",
-    "/photography/yala-leopard.jpg",
+    "/images/destinations/yala-leopard-track.webp",
   ].join("\n"),
 
   // Empty → §07 falls back to the first featured tour.
