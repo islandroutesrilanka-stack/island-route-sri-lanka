@@ -32,6 +32,7 @@ import { assetBySrc } from "./media/registry";
 import { IMAGE_KEY_PREFIX } from "./media/slots";
 import { isLocationVerified } from "./media/types";
 import { site as seedSite } from "./site";
+import { DEFAULT_HERO_SLIDES } from "./media/hero-defaults";
 
 /**
  * How long any single public content query may take before we give up and
@@ -545,21 +546,10 @@ const defaultSettings: SiteSettings = {
   heroVideoUrl: "",
   heroVideoMobileUrl: "",
 
-  /*
-    Slideshow defaults ship ON, using only landscape photographs whose location
-    is verified in the media registry. Sigiriya is first and therefore the LCP
-    image. Colombo is verified but portrait (2:3) and is left out —
-    a tall frame cropped to a 21:9 hero loses its subject.
-  */
+  // Slideshow defaults ship ON; the slide list and its rules: lib/media/hero-defaults.ts
   heroSlideshowEnabled: "true",
   heroSlideDuration: "7",
-  heroSlides: [
-    "/images/destinations/sigiriya-rock-pidurangala.webp",
-    "/images/destinations/nine-arch-bridge-blue-train.webp",
-    "/photography/arugam-bay.jpg",
-    "/images/packages/mirissa-coconut-tree-hill-palms.webp",
-    "/images/destinations/yala-leopard-track.webp",
-  ].join("\n"),
+  heroSlides: DEFAULT_HERO_SLIDES.join("\n"),
 
   // Empty → §07 falls back to the first featured tour.
   featuredJourneySlug: "",

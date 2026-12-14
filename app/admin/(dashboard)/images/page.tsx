@@ -1,163 +1,148 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { Check, Loader2, Save } from "lucide-react";
-import ImageField from "@/components/admin/ImageField";
-import { getBrowserSupabase } from "@/lib/supabase/client";
-import { IMAGE_KEY_PREFIX, imageSlotGroups } from "@/lib/media/slots";
+import { useEffect, useState } from "react";
+import BannerSlots from "@/components/admin/images/BannerSlots";
+import SlideshowEditor from "@/components/admin/images/SlideshowEditor";
+import RecordImages, { type RecordImagesConfig } from "@/components/admin/images/RecordImages";
 
 /**
- * Admin → Images.
+ * Admin → Image manager.
  *
- * The pictures that belong to the layout rather than to a record. A tour's
- * photograph is edited on the tour; the photograph behind the word "Journeys"
- * belongs to no row at all, and until this page existed the only way to change
- * it was to edit a TypeScript file and deploy.
+ * Every photograph on the site in one place, one tab per kind:
  *
- * ── Why it writes to site_settings ─────────────────────────────────────────
+ * - **Homepage**: the hero slideshow and whether it or the film opens the page
+ *   (`site_settings`: hero_slides, hero_video_url, hero_video_mobile_url).
+ * - **Page banners**: the layout slots that belong to no record
+ *   (`site_settings`, `img-*` keys; lib/media/slots.ts).
+ * - **Tours / Destinations / Fleet / Gallery**: each record's photo
+ *   (`tours.image`, `destinations.image`, `vehicles.image`, `gallery.src`).
  *
- * Because the table is already there, already writable by an authenticated
- * admin under an existing RLS policy, and already read once per render by
- * `getSettings`. A dedicated `page_images` table would have needed a
- * migration, a policy, and a second round trip on every page view to buy
- * exactly nothing: this is thirty key/value pairs. The `img-` prefix keeps
- * them out of the way of the typed settings, and `getSettings` sorts them into
- * `settings.images` as it reads.
- *
- * ── Blank means default, and that is a feature ─────────────────────────────
- *
- * Every field starts empty and shows the built-in photograph marked "Default".
- * "Use default" empties it again. So the client can experiment without ever
- * being able to leave the site with a hole in it — the worst case is the site
- * they already have.
+ * Uploads go to the public `media` bucket, resized and stripped of EXIF in the
+ * browser first (lib/media/optimize-upload.ts). Every save purges the live
+ * pages through /api/revalidate. Access is the dashboard layout's admin check,
+ * and the database and bucket policies refuse writes from anyone else anyway.
  */
+
+const TOURS: RecordImagesConfig = {
+  table: "tours",
+  column: "image",
+  select: "title, slug, category",
+  order: "sort",
+  label: (r) => String(r.title ?? ""),
+  sub: (r) => String(r.category ?? ""),
+  href: (r) => (r.slug ? `/tours/${r.slug}` : null),
+  folder: "tours",
+  hint: "The cover on the tour card and the top of the tour page. Landscape, at least 1600px wide.",
+  editorHref: "/admin/content/tours",
+  intro:
+    "The cover photo of each journey: the tour card on Tours and the banner on the tour's own page. Each tour has one cover; a per-tour photo gallery would need a new database column.",
+};
+
+const DESTINATIONS: RecordImagesConfig = {
+  table: "destinations",
+  column: "image",
+  select: "name, slug, region",
+  order: "sort",
+  label: (r) => String(r.name ?? ""),
+  sub: (r) => String(r.region ?? ""),
+  href: (r) => (r.slug ? `/destinations/${r.slug}` : null),
+  folder: "destinations",
+  hint: "Shown on the destination card and as the banner of its page. Must show this place. Landscape, at least 1600px wide.",
+  editorHref: "/admin/content/destinations",
+  intro:
+    "One photo per destination, used for both its card and the banner of its page. A photo you upload here counts as checked by you to show the place, so it appears; a pasted link from elsewhere is only shown if it is a photo the site already knows.",
+};
+
+const FLEET: RecordImagesConfig = {
+  table: "vehicles",
+  column: "image",
+  select: "name, slug",
+  order: "sort",
+  label: (r) => String(r.name ?? ""),
+  sub: (r) => String(r.slug ?? ""),
+  href: () => "/services#rates",
+  folder: "fleet",
+  hint: "A photo of our own car. Shown on the rate cards and the About page. Landscape, at least 1200px wide.",
+  editorHref: "/admin/content/vehicles",
+  allowUrl: false,
+  intro:
+    "Upload a photograph of our own vehicle and it replaces the “Photograph of our car coming soon” panel on the rate cards (Services, airport transfers, day trips) and the fleet on About. Only uploads count, so an old stock picture or render can never come back by accident.",
+};
+
+const GALLERY: RecordImagesConfig = {
+  table: "gallery",
+  column: "src",
+  select: "caption, alt, category, slug",
+  order: "sort",
+  label: (r) => String(r.caption || r.alt || "Untitled photo"),
+  sub: (r) => String(r.category ?? ""),
+  href: () => "/gallery",
+  folder: "gallery",
+  hint: "Any orientation. The size and blur-up preview are stored with the photo.",
+  editorHref: "/admin/content/gallery",
+  storesMeta: true,
+  intro:
+    "Replace any photo on the Gallery page. Captions, categories and new photos are added in Content → Gallery.",
+};
+
+const TABS = [
+  { id: "homepage", label: "Homepage" },
+  { id: "banners", label: "Page banners" },
+  { id: "tours", label: "Tours" },
+  { id: "destinations", label: "Destinations" },
+  { id: "fleet", label: "Fleet" },
+  { id: "gallery", label: "Gallery" },
+] as const;
+type Tab = (typeof TABS)[number]["id"];
+
 export default function AdminImagesPage() {
-  const sb = getBrowserSupabase();
-  const [values, setValues] = useState<Record<string, string>>({});
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [tab, setTab] = useState<Tab>("homepage");
 
-  const allSlots = useMemo(() => imageSlotGroups.flatMap((g) => g.slots), []);
-
+  // The tab lives in the hash, so a reload or a shared link lands on it.
   useEffect(() => {
-    if (!sb) return;
-    (async () => {
-      const { data } = await sb.from("site_settings").select("*");
-      const v: Record<string, string> = {};
-      data?.forEach((r: { key: string; value: string | null }) => {
-        if (r.key.startsWith(IMAGE_KEY_PREFIX)) {
-          v[r.key.slice(IMAGE_KEY_PREFIX.length)] = r.value ?? "";
-        }
-      });
-      setValues(v);
-      setLoading(false);
-    })();
-  }, [sb]);
-
-  if (!sb)
-    return (
-      <div className="border border-copper/40 bg-copper/5 p-6 text-sm text-ink/70">
-        Supabase isn&apos;t configured yet — see SETUP.md.
-      </div>
-    );
-
-  const save = async () => {
-    setSaving(true);
-    setError(null);
-    /* Every slot is written, including the empty ones. An emptied row has to
-       reach the database or "Use default" would only ever work until the next
-       reload — the stale override would still be sitting there. */
-    const { error: err } = await sb.from("site_settings").upsert(
-      allSlots.map((s) => ({
-        key: IMAGE_KEY_PREFIX + s.key,
-        value: (values[s.key] ?? "").trim(),
-      })),
-    );
-    if (err) {
-      setError(err.message);
-      setSaving(false);
-      return;
-    }
-    /* Fire-and-forget, and after the write: pages revalidate within a minute
-       anyway, so a failed purge is slow, not wrong. */
-    void fetch("/api/revalidate", { method: "POST" }).catch(() => {});
-    setSaving(false);
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2500);
+    const h = window.location.hash.slice(1);
+    if (TABS.some((t) => t.id === h)) setTab(h as Tab);
+  }, []);
+  const go = (t: Tab) => {
+    setTab(t);
+    history.replaceState(null, "", `#${t}`);
   };
-
-  const changed = allSlots.filter((s) => (values[s.key] ?? "").trim()).length;
 
   return (
     <div className="max-w-3xl">
-      <h1 className="font-display text-3xl text-ink">Images</h1>
+      <h1 className="font-display text-3xl text-ink">Image manager</h1>
       <p className="mt-1 text-sm text-ink/55">
-        The photography built into the layout — page headers, the region tiles
-        on Journeys, the experience cards and the closing band. Upload a picture
-        or paste a URL. Leave a slot empty to keep the built-in image.
-      </p>
-      <p className="mt-1 text-sm text-ink/40">
-        {changed} of {allSlots.length} slots customised. Changes appear on the
-        live site within a minute.
+        Upload, replace and preview every photo on the site. Photos are resized
+        and their location data removed before upload. Saving updates the live
+        site straight away.
       </p>
 
-      {loading ? (
-        <p className="mt-8 flex items-center gap-2 text-sm text-ink/50">
-          <Loader2 size={15} className="animate-spin" /> Loading…
-        </p>
-      ) : (
-        <>
-          {imageSlotGroups.map((g) => (
-            <div
-              key={g.group}
-              className="mt-8 border border-ink/10 bg-white/70 p-6 md:p-8"
-            >
-              <h2 className="font-display text-2xl text-ink">{g.group}</h2>
-              <div className="mt-6 space-y-7">
-                {g.slots.map((slot) => (
-                  <div key={slot.key}>
-                    <label className="eyebrow mb-1.5 block text-ink/50">
-                      {slot.label}
-                    </label>
-                    <ImageField
-                      value={values[slot.key] ?? ""}
-                      onChange={(v) =>
-                        setValues((s) => ({ ...s, [slot.key]: v }))
-                      }
-                      fallbackSrc={slot.fallback.src}
-                      folder={`slots/${slot.key}`}
-                      hint={`${slot.help} ${slot.ratio}.`}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
+      <div role="tablist" aria-label="Image sections" className="mt-6 flex flex-wrap gap-x-1 gap-y-2 border-b border-ink/10">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            role="tab"
+            aria-selected={tab === t.id}
+            onClick={() => go(t.id)}
+            className={`-mb-px border-b-2 px-3.5 py-2.5 text-[13px] transition-colors ${
+              tab === t.id
+                ? "border-copper text-ink"
+                : "border-transparent text-ink/50 hover:text-ink"
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
 
-          <div className="sticky bottom-0 mt-6 flex flex-wrap items-center gap-4 border-t border-ink/10 bg-sand/95 py-4 backdrop-blur">
-            <button
-              onClick={save}
-              disabled={saving}
-              className="inline-flex items-center gap-2 bg-ink px-6 py-3 text-[12px] uppercase tracking-[0.14em] text-sand transition-colors hover:bg-copper disabled:opacity-60"
-            >
-              {saving ? (
-                <Loader2 size={14} className="animate-spin" />
-              ) : (
-                <Save size={14} />
-              )}
-              Save images
-            </button>
-            {saved && (
-              <span className="inline-flex items-center gap-1.5 text-sm text-moss">
-                <Check size={15} /> Saved — live within a minute
-              </span>
-            )}
-            {error && <span className="text-sm text-red-700">{error}</span>}
-          </div>
-        </>
-      )}
+      <div role="tabpanel" className="mt-7">
+        {tab === "homepage" && <SlideshowEditor />}
+        {tab === "banners" && <BannerSlots />}
+        {tab === "tours" && <RecordImages config={TOURS} />}
+        {tab === "destinations" && <RecordImages config={DESTINATIONS} />}
+        {tab === "fleet" && <RecordImages config={FLEET} />}
+        {tab === "gallery" && <RecordImages config={GALLERY} />}
+      </div>
     </div>
   );
 }

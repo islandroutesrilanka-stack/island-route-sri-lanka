@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Clock, MapPin } from "lucide-react";
 import { PageHeader, CTABand } from "@/components/ui";
-import { RateCards } from "@/components/patterns/TransportRates";
+import FleetRateCards from "@/components/patterns/FleetRateCards";
 import FaqPreview from "@/components/patterns/FaqPreview";
 import WhyBookDirect from "@/components/patterns/WhyBookDirect";
 import { JsonLd, WaButton, SecondaryLink, RelatedLinks, breadcrumb, provider } from "@/components/patterns/Landing";
@@ -244,7 +244,7 @@ export default function SouthCoastDayTripsPage() {
             </div>
           </div>
           <div className="md:col-span-7">
-            <RateCards />
+            <FleetRateCards />
           </div>
         </div>
       </section>

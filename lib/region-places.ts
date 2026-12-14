@@ -212,3 +212,16 @@ export function placesForRegion(region: Region): RegionPlace[] {
     (name) => regionPlaces[name] ?? { name, note: "" }
   );
 }
+
+/**
+ * URL-safe id for a place name, shared by the island map's links and the
+ * region explorer's card anchors: "Nuwara Eliya" → "nuwara-eliya". Both sides
+ * must agree, so neither spells it out by hand.
+ */
+export function placeSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}

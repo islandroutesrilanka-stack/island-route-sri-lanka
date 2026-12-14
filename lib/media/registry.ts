@@ -48,6 +48,7 @@ import type { MediaAsset, MediaProvenance } from "./types";
 import { isPlaceholder, isLocationVerified } from "./types";
 import { commonsPlaces, commonsSubjects } from "./commons";
 import { buildSitePhotos, fleetPhotos } from "./site-photos";
+import { isAdminUpload } from "./admin-uploads";
 
 /*
   The `u()` URL builder and the `unsplash()` provenance helper stood here.
@@ -586,7 +587,17 @@ export function destinationAsset(d: {
     was: cms, unverified. Nothing is globally forced true.
   */
   const known = bySrc.get(d.image);
-  return known ? { ...base, provenance: known.provenance } : base;
+  if (known) return { ...base, provenance: known.provenance };
+  /*
+    A photo the owner uploaded through Admin → Images for this destination is
+    the owner vouching that it shows the place: they chose it, for that row,
+    behind an admin login. That is the same human check the registry records,
+    so it passes the gate. A pasted URL from anywhere else still does not.
+  */
+  if (isAdminUpload(d.image)) {
+    return { ...base, provenance: { kind: "cms", verifiedLocation: true } };
+  }
+  return base;
 }
 
 /** Build a MediaAsset from a bare CMS URL, so components stay contract-pure. */

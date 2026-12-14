@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from "react";
 import { AlertTriangle, ImageUp, Loader2, RotateCcw, X } from "lucide-react";
 import { getBrowserSupabase } from "@/lib/supabase/client";
+import { formatBytes, prepareImage } from "@/lib/media/optimize-upload";
 
 /**
  * One editable picture: preview, upload, paste-a-URL, clear.
@@ -29,18 +30,24 @@ import { getBrowserSupabase } from "@/lib/supabase/client";
  * year because the name is unique — the URL for a given file never needs to be
  * re-fetched, and a changed picture is a different URL.
  *
- * ── What it does not do ────────────────────────────────────────────────────
+ * ── What happens to the file first ─────────────────────────────────────────
  *
- * It does not resize, re-encode or strip EXIF. next/image handles delivery —
- * it re-encodes to AVIF/WebP at the size each breakpoint asks for — so the
- * useful thing to upload is the largest good original, and shrinking it here
- * would only throw away the detail the desktop breakpoint wants. The size
- * ceiling below is a guard against a 40MB phone burst, not a quality policy.
+ * `prepareImage` (lib/media/optimize-upload.ts) runs in the browser before the
+ * upload: it checks the file is a photo, turns it upright, caps the long edge at
+ * 2560px, re-encodes to WebP and drops EXIF (including a phone's GPS position).
+ * 2560px keeps every desktop slot sharp at 2x; next/image still serves each
+ * visitor a sized AVIF/WebP from it.
  */
 
-/** Refuse politely rather than let a huge file sit uploading for two minutes. */
-const MAX_BYTES = 12 * 1024 * 1024;
-const ACCEPT = "image/jpeg,image/png,image/webp,image/avif";
+const ACCEPT = "image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif";
+
+/** What an upload produced, for tables that store more than the URL. */
+export type UploadedImage = {
+  url: string;
+  width: number;
+  height: number;
+  blurDataURL: string;
+};
 
 export default function ImageField({
   value,
@@ -51,6 +58,8 @@ export default function ImageField({
   folder = "uploads",
   hint,
   compact = false,
+  allowUrl = true,
+  onUploaded,
 }: {
   value: string;
   onChange: (next: string) => void;
@@ -58,56 +67,67 @@ export default function ImageField({
   folder?: string;
   hint?: string;
   compact?: boolean;
+  /** Show the paste-a-URL box. Off where only uploads are honoured (fleet). */
+  allowUrl?: boolean;
+  /** Called after a successful upload, with the stored file's metadata. */
+  onUploaded?: (img: UploadedImage) => void;
 }) {
   const sb = getBrowserSupabase();
   const inputId = useId();
   const fileRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(null);
 
   const shown = value.trim() || fallbackSrc || "";
   const isOverride = Boolean(value.trim());
 
   const upload = async (file: File) => {
     setError(null);
+    setNote(null);
     if (!sb) {
-      setError("Not signed in to Supabase — reload the admin and try again.");
-      return;
-    }
-    if (file.size > MAX_BYTES) {
-      setError(
-        `That file is ${(file.size / 1024 / 1024).toFixed(1)}MB. Please keep uploads under 12MB.`,
-      );
+      setError("Not signed in to Supabase. Reload the admin and try again.");
       return;
     }
     setBusy(true);
-    /* Sanitised, timestamped, and the original extension preserved: Storage
-       keys are URL path segments, so spaces and accents in a phone's filename
-       would come back percent-encoded and be a nuisance to read in the bucket
-       listing forever. */
-    const dot = file.name.lastIndexOf(".");
-    const ext = (dot > -1 ? file.name.slice(dot + 1) : "jpg").toLowerCase();
-    const stem = (dot > -1 ? file.name.slice(0, dot) : file.name)
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "")
-      .slice(0, 48);
-    const path = `${folder}/${Date.now()}-${stem || "image"}.${ext}`;
+    try {
+      const img = await prepareImage(file);
+      /* Sanitised and timestamped: Storage keys are URL path segments, so
+         spaces and accents in a phone's filename would come back
+         percent-encoded and be a nuisance to read in the bucket forever. */
+      const dot = file.name.lastIndexOf(".");
+      const stem = (dot > -1 ? file.name.slice(0, dot) : file.name)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 48);
+      const path = `${folder}/${Date.now()}-${stem || "image"}.${img.ext}`;
 
-    const { error: upErr } = await sb.storage.from("media").upload(path, file, {
-      cacheControl: "31536000",
-      upsert: false,
-      contentType: file.type || undefined,
-    });
-    if (upErr) {
-      setError(upErr.message);
+      const { error: upErr } = await sb.storage.from("media").upload(path, img.blob, {
+        cacheControl: "31536000",
+        upsert: false,
+        contentType: img.ext === "webp" ? "image/webp" : "image/jpeg",
+      });
+      if (upErr) throw new Error(upErr.message);
+
+      const { data } = sb.storage.from("media").getPublicUrl(path);
+      onChange(data.publicUrl);
+      onUploaded?.({
+        url: data.publicUrl,
+        width: img.width,
+        height: img.height,
+        blurDataURL: img.blurDataURL,
+      });
+      setNote(
+        `Uploaded ${img.width}×${img.height}, ${formatBytes(img.bytesBefore)} → ${formatBytes(img.bytesAfter)}, location data removed. Remember to save.` +
+          (img.warning ? ` ${img.warning}` : ""),
+      );
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "The upload failed. Please try again.");
+    } finally {
       setBusy(false);
-      return;
+      if (fileRef.current) fileRef.current.value = "";
     }
-    const { data } = sb.storage.from("media").getPublicUrl(path);
-    onChange(data.publicUrl);
-    setBusy(false);
-    if (fileRef.current) fileRef.current.value = "";
   };
 
   return (
@@ -182,6 +202,7 @@ export default function ImageField({
             )}
           </div>
 
+          {allowUrl && (
           <input
             type="text"
             value={value}
@@ -196,6 +217,8 @@ export default function ImageField({
             }}
             className="w-full border border-ink/15 bg-white px-3 py-2 text-[12px] text-ink/70 focus:border-copper focus:outline-none"
           />
+          )}
+          {note && <p className="text-[11px] text-moss">{note}</p>}
           {hint && <p className="text-[11px] text-ink/40">{hint}</p>}
         </div>
       </div>

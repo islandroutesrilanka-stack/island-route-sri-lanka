@@ -17,7 +17,7 @@ import { destinationAsset } from "@/lib/media/registry";
 import { commonsPlaceAsset, type CommonsPlaceAsset } from "@/lib/media/commons";
 import { isLocationVerified } from "@/lib/media/types";
 import { regions } from "@/lib/regions";
-import { placesForRegion } from "@/lib/region-places";
+import { placeSlug, placesForRegion } from "@/lib/region-places";
 import { splitIfLong } from "@/lib/copy";
 
 /**
@@ -108,6 +108,7 @@ export default function RegionExplorer({
     main content invisible for its first third of a second.)
   */
   const [changed, setChanged] = useState(false);
+  const [focusPlace, setFocusPlace] = useState<string | null>(null);
   const select = useCallback((slug: string) => {
     setChanged(true);
     setActive(slug);
@@ -134,7 +135,29 @@ export default function RegionExplorer({
   useEffect(() => {
     const slug = new URLSearchParams(window.location.search).get("region");
     if (slug && regions.some((r) => r.slug === slug)) setActive(slug);
+    /* #place-<slug>: a place the map names but that has no guide of its own.
+       Remember it; the effect below scrolls to its card once the region's
+       cards are the ones on screen. */
+    const m = window.location.hash.match(/^#place-([a-z0-9-]+)$/);
+    if (m) setFocusPlace(m[1]);
   }, []);
+
+  useEffect(() => {
+    if (!focusPlace) return;
+    const el = document.getElementById(`place-${focusPlace}`);
+    if (!el) return;
+    /* A frame late, for the same reason as ScrollToAnchor: the router's own
+       scroll handling runs in the commit this effect follows. */
+    const raf = requestAnimationFrame(() =>
+      el.scrollIntoView({ behavior: "auto", block: "center" }),
+    );
+    const t = window.setTimeout(() => setFocusPlace(null), 3200);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(t);
+    };
+    // `active` is a dependency so the scroll waits for the right tab's cards.
+  }, [focusPlace, active]);
 
   const activeIndex = Math.max(
     0,
@@ -494,7 +517,12 @@ export default function RegionExplorer({
                   */
                 <li
                   key={p.name}
-                  className="rise-in"
+                  id={`place-${placeSlug(p.name)}`}
+                  className={`rise-in scroll-mt-24 transition-shadow duration-700 ${
+                    focusPlace === placeSlug(p.name)
+                      ? "ring-2 ring-copper ring-offset-8 ring-offset-dune"
+                      : ""
+                  }`}
                   style={
                     {
                       "--rise-from": "16px",

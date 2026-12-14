@@ -11,10 +11,12 @@ import Img from "@/components/media/Img";
 import EmptyState from "@/components/patterns/EmptyState";
 import { Reveal } from "@/components/motion";
 import { getFleet, getReviews } from "@/lib/data";
+import { isAdminUpload } from "@/lib/media/admin-uploads";
+import type { FleetPhoto } from "@/lib/media/site-photos";
 import { rateForVehicle, vehicleWaMessage } from "@/lib/pricing";
 import { seating, categoryLabel } from "@/lib/content";
 import { RateBadge, InclusionList, TierPicture } from "@/components/patterns/TransportRates";
-import { assetBySrc } from "@/lib/media/registry";
+import { assetBySrc, fromCmsUrl } from "@/lib/media/registry";
 import { fleetPhoto } from "@/lib/media/site-photos";
 import { photography } from "@/lib/media/photography";
 import { waLink, defaultWaMessage, site } from "@/lib/site";
@@ -214,11 +216,16 @@ export default async function AboutPage() {
           ) : (
             <div className="mt-12 space-y-14">
               {fleet.map((v, i) => {
-                /* Only a real photograph from the fleet register is shown.
-                   The database may still carry the retired render URLs, so
-                   v.image is not used: anything else gets the drawn panel. */
+                /* A photograph the owner uploaded for this vehicle in the
+                   admin wins. Otherwise only a real photograph from the fleet
+                   register is shown: an old render URL in v.image is ignored,
+                   and anything else gets the drawn panel. */
                 const known = fleetPhoto(v.slug);
-                const photo = known && !known.illustrative ? known : null;
+                const photo: FleetPhoto | null = isAdminUpload(v.image)
+                  ? fromCmsUrl(v.image, `Our ${v.name}`)
+                  : known && !known.illustrative
+                    ? known
+                    : null;
                 return (
                 <Reveal key={v.slug}>
                   <div className="grid gap-0 md:grid-cols-12 border border-ink/10 bg-white/50 overflow-hidden">

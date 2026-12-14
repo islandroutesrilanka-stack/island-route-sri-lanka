@@ -15,6 +15,8 @@ import { ArrowRight, Check, Info, Leaf, MessageCircle, Zap } from "lucide-react"
 import { waLink } from "@/lib/site";
 import Img from "@/components/media/Img";
 import { fleetPhoto } from "@/lib/media/site-photos";
+import { fromCmsUrl } from "@/lib/media/registry";
+import { isAdminUpload } from "@/lib/media/admin-uploads";
 import {
   dayRates,
   money,
@@ -115,6 +117,7 @@ export function RateCards({
   layout = "auto",
   cta = true,
   photos = layout !== "stack",
+  vehiclePhotos,
 }: {
   tone?: Tone;
   className?: string;
@@ -127,6 +130,9 @@ export function RateCards({
    * where four photographs would push the form below the fold.
    */
   photos?: boolean;
+  /** Vehicle slug → image URL from the vehicles table. Only admin uploads are
+   *  used (see lib/media/admin-uploads.ts); pass it via FleetRateCards. */
+  vehiclePhotos?: Record<string, string>;
 }) {
   const c = t(tone);
   return (
@@ -145,7 +151,13 @@ export function RateCards({
                 : `${c.border} ${c.panel}`
             }`}
           >
-            {photos && <TierPicture slug={r.vehicleSlugs[0]} model={r.model} />}
+            {photos && (
+              <TierPicture
+                slug={r.vehicleSlugs[0]}
+                model={r.model}
+                photoUrl={vehiclePhotos?.[r.vehicleSlugs[0]]}
+              />
+            )}
             <div className="flex flex-1 flex-col p-6 md:p-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className={`eyebrow ${c.accent}`}>{r.label}</p>
@@ -209,12 +221,17 @@ export function TierPicture({
   slug,
   model,
   className = "aspect-[16/10]",
+  photoUrl,
 }: {
   slug: string | undefined;
   model: string;
   className?: string;
+  /** The vehicle row's image. Wins over the register only if it is an admin upload. */
+  photoUrl?: string;
 }) {
-  const photo = fleetPhoto(slug);
+  const photo = isAdminUpload(photoUrl)
+    ? fromCmsUrl(photoUrl, `Our ${model}`)
+    : fleetPhoto(slug);
   return (
     <div className={`relative overflow-hidden bg-deep ${className}`}>
       {photo ? (

@@ -33,6 +33,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { regions } from "@/lib/regions";
+import { placeSlug } from "@/lib/region-places";
 
 /**
  * What the map needs of a destination. Structural rather than an import of
@@ -242,6 +243,12 @@ export default function IslandMap({
 
   const regionHref = (slug: string) => `${basePath}?region=${slug}${hash}`;
   const destinationHref = (slug: string) => `/destinations/${slug}`;
+  /* A place with no guide of its own still goes somewhere: its card in the
+     region explorer on /destinations, which carries the note we wrote for it.
+     RegionExplorer reads ?region= to open the right tab and #place-… to scroll
+     to and highlight the card. */
+  const placeHref = (regionSlug: string, name: string) =>
+    `/destinations?region=${regionSlug}#place-${placeSlug(name)}`;
 
   /*
     The scroll jump.
@@ -348,7 +355,8 @@ export default function IslandMap({
                 }
                 onFocus={() => setActive({ kind: "destination", slug: d.slug })}
                 aria-current={isActive ? "true" : undefined}
-                className="absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+                title={`${d.name}: open the guide`}
+                className="group/pin absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center"
                 style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
               >
                 <span className="sr-only">{d.name}</span>
@@ -357,9 +365,20 @@ export default function IslandMap({
                   className={`block rounded-full transition-all duration-300 ${
                     isActive
                       ? "h-2.5 w-2.5 border-[1.5px] border-mist bg-mist/25 ring-4 ring-mist/15"
-                      : "h-[7px] w-[7px] border border-mist/75"
+                      : "h-[7px] w-[7px] border border-mist/75 group-hover/pin:h-2.5 group-hover/pin:w-2.5 group-hover/pin:border-mist group-hover/pin:bg-mist/40"
                   }`}
                 />
+                {/* The name, on hover or keyboard focus, above the pin. Hidden
+                    below lg: the phone map is ~128px wide and the panel beside
+                    it already names whatever was tapped. */}
+                <span
+                  aria-hidden
+                  className={`pointer-events-none absolute bottom-full left-1/2 mb-0.5 hidden -translate-x-1/2 whitespace-nowrap bg-deep/90 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.12em] text-mist lg:block ${
+                    isActive ? "opacity-100" : "opacity-0 group-hover/pin:opacity-100"
+                  } transition-opacity duration-200`}
+                >
+                  {d.name}
+                </span>
               </Link>
             );
           })}
@@ -376,7 +395,8 @@ export default function IslandMap({
                 onMouseEnter={() => setActive({ kind: "region", slug: r.slug })}
                 onFocus={() => setActive({ kind: "region", slug: r.slug })}
                 aria-current={isActive ? "true" : undefined}
-                className="absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+                title={`${r.name}: show its journeys`}
+                className="group/hot absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center"
                 style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
               >
                 <span className="sr-only">{r.name}</span>
@@ -385,7 +405,7 @@ export default function IslandMap({
                   className={`block rounded-full transition-all duration-300 ${
                     isActive
                       ? "h-3.5 w-3.5 bg-copper-light ring-4 ring-copper-light/25"
-                      : "h-2 w-2 bg-sand/60"
+                      : "h-2 w-2 bg-sand/60 group-hover/hot:h-3 group-hover/hot:w-3 group-hover/hot:bg-copper-light"
                   }`}
                 />
               </Link>
@@ -462,8 +482,16 @@ export default function IslandMap({
                   >
                     {label}
                   </Link>
-                ) : (
+                ) : destination ? (
                   <span className={`${type} text-sand/55`}>{label}</span>
+                ) : (
+                  <Link
+                    href={placeHref(region.slug, label)}
+                    title={`${label}: read about it in the ${region.name} guide`}
+                    className={`${type} text-sand/70 underline decoration-sand/20 decoration-dotted underline-offset-4 transition-colors hover:text-sand hover:decoration-sand/70`}
+                  >
+                    {label}
+                  </Link>
                 )}
               </li>
             );

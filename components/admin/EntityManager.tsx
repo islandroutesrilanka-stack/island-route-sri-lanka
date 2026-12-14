@@ -120,6 +120,7 @@ export default function EntityManager({ config }: { config: EntityConfig }) {
     }
     setEditing(null);
     load();
+    refreshSite();
   };
 
   const remove = async (row: Row) => {
@@ -127,6 +128,7 @@ export default function EntityManager({ config }: { config: EntityConfig }) {
       return;
     await sb.from(config.table).delete().eq("id", row.id);
     load();
+    refreshSite();
   };
 
   const togglePublished = async (row: Row) => {
@@ -135,6 +137,7 @@ export default function EntityManager({ config }: { config: EntityConfig }) {
       .update({ published: !row.published })
       .eq("id", row.id);
     load();
+    refreshSite();
   };
 
   return (
@@ -389,4 +392,11 @@ export default function EntityManager({ config }: { config: EntityConfig }) {
       </div>
     </MotionConfig>
   );
+}
+
+/** Purge the public pages' cache so a saved change shows at once rather than
+ *  within the minute ISR would take. Admin-only on the server; failure is slow,
+ *  not wrong. */
+export function refreshSite() {
+  void fetch("/api/revalidate", { method: "POST" }).catch(() => {});
 }

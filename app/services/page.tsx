@@ -21,11 +21,8 @@ import { fromCmsUrl } from "@/lib/media/registry";
 import { PageHeader, CTABand, SectionHeading } from "@/components/ui";
 import EmptyState from "@/components/patterns/EmptyState";
 
-import {
-  RateCards,
-  InclusionList,
-  ScopeNote,
-} from "@/components/patterns/TransportRates";
+import { InclusionList, ScopeNote } from "@/components/patterns/TransportRates";
+import FleetRateCards from "@/components/patterns/FleetRateCards";
 import { Reveal } from "@/components/motion";
 import { getServices } from "@/lib/data";
 import type { Service } from "@/lib/content";
@@ -196,7 +193,7 @@ export default async function ServicesPage() {
               />
 
               <Reveal className="mt-12">
-                <RateCards />
+                <FleetRateCards />
               </Reveal>
 
               <div className="mt-14 grid gap-12 md:grid-cols-12 md:gap-16">

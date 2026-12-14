@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Plane, Waves, Snowflake, Clock, Luggage, ShieldCheck } from "lucide-react";
 import { PageHeader, CTABand } from "@/components/ui";
-import { RateCards, ScopeNote } from "@/components/patterns/TransportRates";
+import { ScopeNote } from "@/components/patterns/TransportRates";
+import FleetRateCards from "@/components/patterns/FleetRateCards";
 import FaqPreview from "@/components/patterns/FaqPreview";
 import WhyBookDirect from "@/components/patterns/WhyBookDirect";
 import {
@@ -225,7 +226,7 @@ export default function SouthCoastAirportTransfersPage() {
             </p>
           </div>
           <div className="md:col-span-7">
-            <RateCards />
+            <FleetRateCards />
           </div>
         </div>
         <div className="mx-auto mt-14 max-w-wrap px-5 md:px-8">

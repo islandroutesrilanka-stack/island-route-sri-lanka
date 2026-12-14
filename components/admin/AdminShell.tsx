@@ -41,7 +41,7 @@ const nav = [
   /* Page furniture rather than a content type: the photographs behind the
      headers, the region tiles and the closing band, none of which is a row in
      any table. See lib/media/slots.ts. */
-  { href: "/admin/images", label: "Images", icon: ImagePlus },
+  { href: "/admin/images", label: "Image manager", icon: ImagePlus },
   { href: "/admin/settings", label: "Site & SEO", icon: Settings },
 ];
 
