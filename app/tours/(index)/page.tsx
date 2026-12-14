@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MapPin } from "lucide-react";
 import { PageHeader, TourCard, CTABand, SectionHeading } from "@/components/ui";
 import EmptyState from "@/components/patterns/EmptyState";
 import IslandMap from "@/components/patterns/IslandMap";
@@ -414,7 +415,15 @@ export default async function ToursPage() {
           /admin/images; the default is what ships.
         */
         slot="header-tours"
-      />
+      >
+        <a
+          href="#map"
+          className="group inline-flex items-center gap-2 border border-ink/20 px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-ink transition-colors hover:border-copper hover:text-copper-deep"
+        >
+          <MapPin size={15} className="text-copper-deep" aria-hidden />
+          Browse journeys on the map
+        </a>
+      </PageHeader>
 
       {/* ═══════════ Journeys by region — map ═══════════
           IslandMap is reused rather than cloned, with basePath pointing at this
@@ -430,7 +439,7 @@ export default async function ToursPage() {
           pins say what is actually in it. Without them the map answered "where
           would I go?" with a shape and a name; with them it answers with
           Sigiriya, Ella and Yala sitting where they really are. */}
-      <section className="section grain relative overflow-hidden bg-deep">
+      <section id="map" className="scroll-mt-20 section grain relative overflow-hidden bg-deep">
         <div className="relative z-10 mx-auto max-w-wrap px-5 md:px-8">
           <SectionHeading
             dark

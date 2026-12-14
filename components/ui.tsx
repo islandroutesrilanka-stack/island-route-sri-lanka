@@ -298,7 +298,10 @@ export async function PageHeader({
   note,
   slot,
   image,
+  children,
 }: {
+  /** Optional actions under the deck, e.g. a jump link to an on-page map. */
+  children?: React.ReactNode;
   eyebrow: string;
   title: string;
   intro?: string;
@@ -427,6 +430,7 @@ export async function PageHeader({
               {note}
             </p>
           )}
+          {children && <div className="mt-6">{children}</div>}
         </div>
       </div>
     </>

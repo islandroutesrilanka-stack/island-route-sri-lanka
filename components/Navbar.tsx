@@ -82,6 +82,7 @@ const links = [
 /** Kept accessible, given less weight. Mirrored in the footer.
  *  Reviews now lives inside /about — link the anchor, not the retired route. */
 const secondaryLinks = [
+  { href: "/tours#map", label: "Map of Sri Lanka" },
   { href: "/services", label: "Services" },
   { href: "/gallery", label: "Gallery" },
   { href: "/about#reviews", label: "Reviews" },

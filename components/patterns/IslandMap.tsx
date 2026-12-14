@@ -289,7 +289,7 @@ export default function IslandMap({
     <div className="grid grid-cols-[auto_1fr] items-start gap-x-5 gap-y-8 sm:gap-x-8 lg:grid-cols-12 lg:items-center lg:gap-12">
       {/* ---------------------------------- Map ---------------------------------- */}
       <div className="lg:col-span-5">
-        <div className="relative aspect-[100/176] w-[clamp(7.5rem,34vw,10.5rem)] lg:mx-auto lg:w-full lg:max-w-[17.5rem]">
+        <div className="relative aspect-[100/176] w-[clamp(8.5rem,40vw,11.5rem)] lg:mx-auto lg:w-full lg:max-w-[17.5rem]">
           {/*
             `overflow-visible` matters here. Sri Lanka's extremes — Point Pedro,
             Dondra Head, Sangaman Kanda, Delft — sit exactly on the viewBox
