@@ -34,9 +34,14 @@ export default function WhatsAppFloat() {
  * drop shadow so it reads over any page. WhatsApp sits at the bottom.
  *
  * Motion: the discs pop in one after another once the page has settled, then
- * each blinks (dims and brightens) in turn, staggered so the three never
- * blink together. Each disc lifts on hover and dips on press.
- * Reduced-motion users get still buttons (the global rule in globals.css).
+ * Instagram and call stay still. WhatsApp alone sends out a soft sonar ring
+ * every 2.5s: a green ring behind the disc that grows and fades (transform and
+ * opacity only). The disc itself never changes size. Each disc lifts on hover
+ * and dips on press. Reduced-motion users get still buttons and no ring (the
+ * global rule in globals.css; the ring rests at opacity 0).
+ *
+ * The ring grows to 1.42x, about 11px past the disc on each side, so it stays
+ * inside the 12px gap to the screen edge and never widens the page.
  *
  * - 52px discs clear the 44px tap-target minimum. The stack is 12px from the
  *   edge and inside the safe area, so it adds nothing to the scroll width.
@@ -46,7 +51,7 @@ export default function WhatsAppFloat() {
  *   hides while the mobile menu is open (`[data-nav-open]`), which has its
  *   own WhatsApp button.
  *
- * The pop-in and the blink live on a wrapper and each anchor owns its fade,
+ * The pop-in lives on a wrapper and each anchor owns its fade,
  * because an animation holding `opacity` on an element outranks the
  * nav-open rule.
  */
@@ -91,7 +96,7 @@ function MobileContactStack() {
         <div
           key={b.key}
           className="contact-pop"
-          style={{ animationDelay: `${1.1 + i * 0.12}s, ${2 + i * 0.8}s` }}
+          style={{ animationDelay: `${1.1 + i * 0.12}s` }}
         >
           <a
             href={b.href}
@@ -101,6 +106,9 @@ function MobileContactStack() {
             data-wa-float
             className={`relative flex h-[52px] w-[52px] items-center justify-center rounded-full ${b.disc} shadow-[0_6px_16px_rgba(0,0,0,0.22)] transition-[transform,opacity,visibility] duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.06] active:scale-[0.92]`}
           >
+            {b.key === "whatsapp" && (
+              <span aria-hidden className="contact-sonar pointer-events-none absolute inset-0 -z-10 rounded-full bg-[#25D366]" />
+            )}
             {b.icon}
           </a>
         </div>

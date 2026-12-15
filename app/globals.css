@@ -209,22 +209,27 @@ body {
 }
 
 /* Mobile contact stack (components/WhatsAppFloat.tsx). Each disc pops in
-   once, staggered, then blinks (dims and brightens) on a loop, offset per
-   disc so the three take turns. Delays are set inline, one per animation.
-   Only opacity and transform animate, so the page never widens. */
+   once, staggered (delays set inline), then stays still. The WhatsApp disc
+   alone sends out a soft sonar ring every 2.5s from a span behind it. Only
+   opacity and transform animate. The ring peaks at 1.42x (about 11px past the
+   52px disc, inside the 12px edge gap), so the page never widens. The ring
+   rests at opacity 0, so with reduced motion it simply never shows. */
 @keyframes contact-pop {
   0% { opacity: 0; transform: translateY(14px) scale(0.6); }
   70% { opacity: 1; transform: translateY(-2px) scale(1.06); }
   100% { opacity: 1; transform: none; }
 }
-@keyframes contact-blink {
-  0%, 60%, 100% { opacity: 1; transform: scale(1); }
-  75% { opacity: 0.35; transform: scale(0.94); }
-}
 .contact-pop {
-  animation:
-    contact-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both,
-    contact-blink 2.4s ease-in-out infinite;
+  animation: contact-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes contact-sonar {
+  0% { opacity: 0.5; transform: scale(1); }
+  75%, 100% { opacity: 0; transform: scale(1.42); }
+}
+.contact-sonar {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: contact-sonar 2.5s cubic-bezier(0, 0, 0.2, 1) 2s infinite;
 }
 
 /*
