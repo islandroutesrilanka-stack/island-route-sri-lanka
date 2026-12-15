@@ -321,7 +321,14 @@ export default function IslandMap({
   const markers: Marker[] = [
     ...destinations.flatMap((d) => {
       const pos = DESTINATION_PINS[d.slug];
-      const r = regions.find((x) => x.name === d.region);
+      /* Placed by the region whose place list names it (lib/regions), not by
+         its CMS region label: the live labels are editorial ("Hill Capital",
+         "Deep South") and are shown on cards and in page titles, so they need
+         not match a map region's name. The label is the fallback. */
+      const lower = d.name.toLowerCase();
+      const r =
+        regions.find((x) => x.places.some((p) => p.toLowerCase() === lower)) ??
+        regions.find((x) => x.name === d.region);
       if (!pos || !r) return [];
       return [
         {
