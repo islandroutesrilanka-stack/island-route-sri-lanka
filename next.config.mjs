@@ -3,6 +3,12 @@ import withBundleAnalyzer from "@next/bundle-analyzer";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  experimental: {
+    /* /review's optional photo is sent through a server action. The browser
+       shrinks it to ~1600px first, so it is normally well under 1 MB; this
+       ceiling covers a phone that can't (lib/review-actions.ts caps at 4 MB). */
+    serverActions: { bodySizeLimit: "5mb" },
+  },
   compress: true,
   images: {
     // Modern formats first — typically 30–50% smaller than JPEG

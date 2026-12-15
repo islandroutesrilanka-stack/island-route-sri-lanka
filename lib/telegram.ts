@@ -90,7 +90,7 @@ export async function sendTelegramMessage(text: string): Promise<TelegramResult>
 }
 
 /** Escape for Telegram's HTML parse mode. `&` first, or it double-escapes. */
-const esc = (s: string) =>
+export const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export type TelegramBookingData = {

@@ -120,7 +120,12 @@ create table if not exists public.reviews (
       ('direct', 'google', 'tripadvisor', 'getyourguide', 'facebook', 'instagram')),
   source_url text,
   review_date date,
-  featured boolean not null default false
+  featured boolean not null default false,
+  -- 0003: guest submissions from /review land here as pending drafts; the
+  -- insert policy and the private review-proofs bucket live in
+  -- migrations/0003_guest_review_submissions.sql.
+  guest_submitted boolean not null default false,
+  proof_path text
 );
 
 create table if not exists public.posts (

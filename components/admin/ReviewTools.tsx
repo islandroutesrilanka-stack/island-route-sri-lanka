@@ -4,8 +4,12 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Check,
+  Copy,
+  Download,
   ExternalLink,
+  Link2,
   Loader2,
+  MessageCircle,
   RefreshCw,
   Star,
   X,
@@ -17,6 +21,8 @@ import {
   type ReviewPlatform,
   safeUrl,
 } from "@/lib/reviews";
+import { qrSvg } from "@/lib/qr";
+import { siteUrl } from "@/lib/site";
 import { refreshSite } from "./EntityManager";
 
 const inputCls =
@@ -63,15 +69,20 @@ const emptyDraft = (): Draft => ({
 });
 
 /**
- * Reviews-only tools above the list: Quick Import and Google sync.
- * Rendered by EntityManager through its `extras` slot.
+ * Reviews-only tools above the list: the review request helper, guest
+ * submissions from /review awaiting approval, then Quick Import and Google
+ * sync. Rendered by EntityManager through its `extras` slot.
  */
 export default function ReviewTools({ onChanged }: { onChanged: () => void }) {
   return (
-    <div className="mt-6 grid gap-4 lg:grid-cols-2">
-      <QuickImport onSaved={onChanged} />
-      <GoogleSync />
-    </div>
+    <>
+      <RequestReview />
+      <GuestSubmissions onChanged={onChanged} />
+      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+        <QuickImport onSaved={onChanged} />
+        <GoogleSync />
+      </div>
+    </>
   );
 }
 
@@ -523,6 +534,301 @@ function GoogleSync() {
           </p>
         </div>
       )}
+    </section>
+  );
+}
+
+/* --------------------------- Request a review ---------------------------- */
+
+const REVIEW_LINK = `${siteUrl}/review`;
+
+function requestMessage(guest: string, trip: string): string {
+  const first = guest.trim().split(/\s+/)[0] ?? "";
+  const hello = first ? `Hi ${first}!` : "Hello!";
+  const about = trip.trim() ? `your ${trip.trim()} with us` : "travelling with us";
+  return (
+    `${hello} Thank you so much for ${about}. We hope you had a wonderful time in Sri Lanka. 🌴\n\n` +
+    `If you have a minute, would you share a few words about your journey? ` +
+    `It really helps other travellers find a driver they can trust:\n` +
+    `${REVIEW_LINK}\n\n` +
+    `Thank you, and we hope to see you again!\n— Island Route Sri Lanka`
+  );
+}
+
+/** wa.me wants the number in international form, digits only. */
+const waDigits = (phone: string) => phone.replace(/\D/g, "").replace(/^00/, "");
+
+function useCopy() {
+  const [copied, setCopied] = useState<string | null>(null);
+  const copy = async (what: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(what);
+      setTimeout(() => setCopied((c) => (c === what ? null : c)), 1800);
+    } catch {
+      window.prompt("Copy this:", text);
+    }
+  };
+  return { copied, copy };
+}
+
+function RequestReview() {
+  const [googleUrl, setGoogleUrl] = useState("");
+  const [savedUrl, setSavedUrl] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [urlMsg, setUrlMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [guest, setGuest] = useState("");
+  const [trip, setTrip] = useState("");
+  const [phone, setPhone] = useState("");
+  const { copied, copy } = useCopy();
+
+  useEffect(() => {
+    getBrowserSupabase()
+      ?.from("site_settings")
+      .select("value")
+      .eq("key", "review_url_google")
+      .maybeSingle()
+      .then(({ data }) => {
+        const v = (data?.value as string | null) ?? "";
+        setGoogleUrl(v);
+        setSavedUrl(v);
+      });
+  }, []);
+
+  const saveUrl = async () => {
+    const v = googleUrl.trim();
+    if (v && !safeUrl(v)) {
+      setUrlMsg({ ok: false, text: "That doesn’t look like a web address. It should start with https://" });
+      return;
+    }
+    const sb = getBrowserSupabase();
+    if (!sb) return setUrlMsg({ ok: false, text: "Supabase isn't configured." });
+    setSaving(true);
+    setUrlMsg(null);
+    const { error } = await sb
+      .from("site_settings")
+      .upsert({ key: "review_url_google", value: v });
+    setSaving(false);
+    if (error) {
+      setUrlMsg({ ok: false, text: error.message });
+      return;
+    }
+    setSavedUrl(v);
+    setUrlMsg({ ok: true, text: v ? "Saved. The Google button on /review updates within a minute." : "Cleared. /review now shows the website form only." });
+    refreshSite();
+  };
+
+  const message = requestMessage(guest, trip);
+  const digits = waDigits(phone);
+  const waHref = `https://wa.me/${digits.length >= 8 ? digits : ""}?text=${encodeURIComponent(message)}`;
+  const qr = qrSvg(REVIEW_LINK);
+  const qrHref = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(qr)}`;
+  const btn =
+    "inline-flex items-center justify-center gap-2 border border-ink/20 bg-white px-3.5 py-2.5 text-[12px] uppercase tracking-[0.14em] text-ink transition-colors hover:border-ink";
+
+  return (
+    <section className="mt-6 border border-copper/30 bg-white/70 p-5">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="font-display text-xl text-ink">Share review link / Request a Google review</h2>
+        <a href="/review" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[13px] text-copper-deep underline underline-offset-4">
+          {REVIEW_LINK.replace(/^https?:\/\//, "")} <ExternalLink size={13} />
+        </a>
+      </div>
+
+      <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
+        {/* Google URL + guest details */}
+        <div className="min-w-0 space-y-4">
+          <div>
+            <label htmlFor="rr-google" className={labelCls}>Google review URL</label>
+            <div className="flex gap-2">
+              <input
+                id="rr-google"
+                value={googleUrl}
+                onChange={(e) => setGoogleUrl(e.target.value)}
+                placeholder="https://g.page/r/…/review"
+                className={inputCls}
+              />
+              <button onClick={saveUrl} disabled={saving || googleUrl.trim() === savedUrl} className={`${btn} shrink-0 disabled:opacity-50`}>
+                {saving ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} Save
+              </button>
+            </div>
+            <p className={`mt-1.5 text-[12px] ${urlMsg ? (urlMsg.ok ? "text-moss" : "text-red-700") : "text-ink/50"}`}>
+              {urlMsg?.text ??
+                "From Google Business Profile → “Ask for reviews”. Leave blank to hide the Google button on /review. Same setting as Settings → Review profiles."}
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="rr-guest" className={labelCls}>Guest name</label>
+              <input id="rr-guest" value={guest} onChange={(e) => setGuest(e.target.value)} placeholder="e.g. Sarah" className={inputCls} />
+            </div>
+            <div>
+              <label htmlFor="rr-trip" className={labelCls}>Route / tour</label>
+              <input id="rr-trip" value={trip} onChange={(e) => setTrip(e.target.value)} placeholder="e.g. airport transfer to Mirissa" className={inputCls} />
+            </div>
+          </div>
+          <div>
+            <label htmlFor="rr-phone" className={labelCls}>Guest WhatsApp (optional)</label>
+            <input id="rr-phone" value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" placeholder="+44 7700 900123 — blank lets you pick the chat" className={inputCls} />
+          </div>
+        </div>
+
+        {/* Message preview + actions */}
+        <div className="min-w-0">
+          <span className={labelCls}>Message preview</span>
+          <pre className="max-h-56 overflow-auto whitespace-pre-wrap break-words border border-ink/10 bg-sand/60 p-3.5 font-sans text-[13.5px] leading-relaxed text-ink/85">
+            {message}
+          </pre>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-[#1f8f4e] px-3.5 py-2.5 text-[12px] uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#17703c]">
+              <MessageCircle size={14} /> Open WhatsApp
+            </a>
+            <button onClick={() => copy("msg", message)} className={btn}>
+              {copied === "msg" ? <Check size={14} /> : <Copy size={14} />} {copied === "msg" ? "Copied" : "Copy message"}
+            </button>
+            <button onClick={() => copy("link", REVIEW_LINK)} className={btn}>
+              {copied === "link" ? <Check size={14} /> : <Link2 size={14} />} {copied === "link" ? "Copied" : "Copy link"}
+            </button>
+          </div>
+        </div>
+
+        {/* QR */}
+        <div className="flex flex-col items-center gap-2 lg:w-44">
+          <span className={`${labelCls} self-start lg:self-center`}>QR for drop-offs</span>
+          <div
+            className="w-40 border border-ink/10 bg-white p-1"
+            role="img"
+            aria-label={`QR code for ${REVIEW_LINK}`}
+            dangerouslySetInnerHTML={{ __html: qr }}
+          />
+          <a href={qrHref} download="island-route-review-qr.svg" className="inline-flex items-center gap-1.5 text-[12px] text-ink/70 underline underline-offset-4 hover:text-ink">
+            <Download size={13} /> Download SVG
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* --------------------- Guest submissions (from /review) -------------------- */
+
+type GuestRow = {
+  id: string;
+  name: string;
+  country: string | null;
+  trip: string | null;
+  rating: number;
+  text: string;
+  created_at: string;
+  proof_path: string | null;
+};
+
+function GuestSubmissions({ onChanged }: { onChanged: () => void }) {
+  const [rows, setRows] = useState<GuestRow[] | null>(null);
+  const [missing, setMissing] = useState(false);
+  const [proofs, setProofs] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = async () => {
+    const sb = getBrowserSupabase();
+    if (!sb) return setRows([]);
+    const { data, error: err } = await sb
+      .from("reviews")
+      .select("id,name,country,trip,rating,text,created_at,proof_path")
+      .eq("guest_submitted", true)
+      .eq("published", false)
+      .order("created_at", { ascending: false });
+    if (err) {
+      if (/guest_submitted|proof_path|column/i.test(err.message)) setMissing(true);
+      else setError(err.message);
+      setRows([]);
+      return;
+    }
+    const list = (data ?? []) as GuestRow[];
+    setRows(list);
+    const signed: Record<string, string> = {};
+    await Promise.all(
+      list
+        .filter((r) => r.proof_path)
+        .map(async (r) => {
+          const { data: s } = await sb.storage.from("review-proofs").createSignedUrl(r.proof_path!, 3600);
+          if (s?.signedUrl) signed[r.id] = s.signedUrl;
+        }),
+    );
+    setProofs(signed);
+  };
+
+  useEffect(() => {
+    load();
+  }, []);
+
+  const publish = async (id: string) => {
+    const sb = getBrowserSupabase();
+    if (!sb) return;
+    setBusy(id);
+    setError(null);
+    const { error: err } = await sb.from("reviews").update({ published: true }).eq("id", id);
+    setBusy(null);
+    if (err) return setError(err.message);
+    setRows((r) => r?.filter((x) => x.id !== id) ?? null);
+    onChanged();
+    refreshSite();
+  };
+
+  if (missing) {
+    return (
+      <section className="mt-4 border border-ink/10 bg-white/70 p-5 text-sm text-ink/60">
+        <h2 className="font-display text-xl text-ink">Guest reviews awaiting approval</h2>
+        <p className="mt-1">
+          Run <code>supabase/migrations/0003_guest_review_submissions.sql</code> to turn on the /review form.
+        </p>
+      </section>
+    );
+  }
+  if (!rows || rows.length === 0) return null;
+
+  return (
+    <section className="mt-4 border border-copper/30 bg-white/70 p-5">
+      <h2 className="font-display text-xl text-ink">
+        Guest reviews awaiting approval <span className="text-copper-deep">({rows.length})</span>
+      </h2>
+      <p className="mt-1 text-sm text-ink/55">
+        Sent from /review. Unverified until you check them: publish to show one on the site, or edit or delete it in the list below.
+      </p>
+      {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
+      <ul className="mt-4 divide-y divide-ink/10">
+        {rows.map((r) => (
+          <li key={r.id} className="flex flex-col gap-3 py-4 sm:flex-row sm:items-start">
+            {proofs[r.id] && (
+              <a href={proofs[r.id]} target="_blank" rel="noopener noreferrer" className="shrink-0" title="Guest’s photo (private)">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={proofs[r.id]} alt={`Photo from ${r.name}`} className="h-20 w-20 border border-ink/15 object-cover" />
+              </a>
+            )}
+            <div className="min-w-0 flex-1">
+              <p className="text-[14px] text-ink">
+                <strong>{r.name}</strong>
+                {r.country ? `, ${r.country}` : ""}
+                <span className="ml-2 text-copper-deep">{"★".repeat(r.rating)}<span className="text-ink/20">{"★".repeat(5 - r.rating)}</span></span>
+              </p>
+              <p className="mt-0.5 text-[12px] text-ink/50">
+                {r.trip ? `${r.trip} · ` : ""}
+                {new Date(r.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                {r.proof_path ? " · photo attached" : ""}
+              </p>
+              <p className="mt-2 whitespace-pre-line break-words text-[14px] leading-relaxed text-ink/80">{r.text}</p>
+            </div>
+            <button
+              onClick={() => publish(r.id)}
+              disabled={busy === r.id}
+              className="inline-flex shrink-0 items-center justify-center gap-2 bg-ink px-4 py-2.5 text-[12px] uppercase tracking-[0.14em] text-sand transition-colors hover:bg-copper-deep disabled:opacity-50"
+            >
+              {busy === r.id ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />} Approve &amp; publish
+            </button>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
