@@ -75,6 +75,8 @@ const links = [
   { href: "/tours", label: "Journeys" },
   { href: "/destinations", label: "Destinations" },
   { href: "/experiences", label: "Experiences" },
+  { href: "/services", label: "Services" },
+  { href: "/gallery", label: "Gallery" },
   { href: "/blog", label: "Journal" },
   { href: "/about", label: "About" },
 ];
@@ -87,12 +89,7 @@ const links = [
  * is no /journal route; the journal lives at /blog. Reviews and the fleet are
  * sections of /about, and contact is part of /book (see Footer.tsx).
  */
-const menuExplore = [
-  ...links.slice(0, 3),
-  { href: "/services", label: "Services" },
-  { href: "/gallery", label: "Gallery" },
-  ...links.slice(3),
-];
+const menuExplore = links;
 
 const menuGroups: { title: string; links: { href: string; label: string }[] }[] = [
   {
@@ -335,7 +332,7 @@ export default function Navbar() {
       )}
       {/* `z-10` so the language panel, which drops out of this bar, paints
           over the sheet below it — a later sibling would otherwise win. */}
-      <div className="relative z-10 mx-auto max-w-[1600px] px-5 md:px-8 xl:px-14">
+      <div className="relative z-10 mx-auto max-w-[1600px] px-5 md:px-8 lg:px-6 xl:px-10 min-[1440px]:px-12 min-[1600px]:px-14">
         {/* Height is unchanged (h-16 / md:h-20). Every page's top padding is
             calibrated to it, so anything added here has to fit inside it. */}
         {/* Three zones from lg up: wordmark left, links centred, language +
@@ -361,11 +358,11 @@ export default function Navbar() {
                 alt=""
                 width={132}
                 height={160}
-                className="h-9 w-auto md:h-11 lg:h-10 xl:h-11"
+                className="h-9 w-auto md:h-11 lg:h-9 xl:h-11"
               />
               <span className="flex items-baseline gap-2.5">
               <span
-                className={`font-display text-xl tracking-[-0.015em] transition-colors md:text-[1.6rem] lg:text-[1.4rem] xl:text-[1.6rem] ${
+                className={`font-display text-xl tracking-[-0.015em] transition-colors md:text-[1.6rem] lg:text-[1.3rem] xl:text-[1.6rem] ${
                   solid ? "text-ink" : "text-sand"
                 }`}
               >
@@ -395,7 +392,7 @@ export default function Navbar() {
           <nav
             ref={navRef}
             aria-label="Main"
-            className="relative hidden items-center gap-5 lg:flex xl:gap-9"
+            className="relative hidden items-center gap-3.5 lg:flex xl:gap-6 min-[1440px]:gap-7 min-[1600px]:gap-9"
           >
             {links.map((l, i) => {
               const active = isActive(l.href);
@@ -409,7 +406,7 @@ export default function Navbar() {
                     href={l.href}
                     data-nav-active={active ? "" : undefined}
                     aria-current={active ? "page" : undefined}
-                    className={`relative block whitespace-nowrap py-1 text-[11px] uppercase tracking-[0.16em] xl:tracking-[0.2em] transition-colors duration-300 ${
+                    className={`relative block whitespace-nowrap py-1 text-[11px] uppercase tracking-[0.08em] xl:tracking-[0.14em] min-[1440px]:tracking-[0.16em] min-[1600px]:tracking-[0.2em] transition-colors duration-300 ${
                       solid
                         ? active
                           ? "text-copper-deep"
@@ -437,7 +434,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right zone: language and the one call to action. */}
-          <div className="hidden shrink-0 items-center justify-self-end gap-3 lg:flex xl:gap-5">
+          <div className="hidden shrink-0 items-center justify-self-end gap-2.5 lg:flex xl:gap-4 min-[1600px]:gap-5">
             <div
               className="rise-only"
               style={enter(0.275 + links.length * 0.055, "-8px", "0.5s")}
@@ -452,7 +449,7 @@ export default function Navbar() {
               <Link
                 href="/book"
                 aria-current={isActive("/book") ? "page" : undefined}
-                className={`inline-block whitespace-nowrap px-4 py-3 text-[11px] uppercase tracking-[0.16em] xl:px-6 xl:tracking-[0.2em] transition-all duration-300 ${
+                className={`inline-block whitespace-nowrap px-3.5 py-3 text-[11px] uppercase tracking-[0.12em] xl:px-5 xl:tracking-[0.16em] min-[1600px]:px-6 min-[1600px]:tracking-[0.2em] transition-all duration-300 ${
                   solid
                     ? "bg-ink text-sand hover:bg-copper-deep"
                     : "bg-sand text-ink hover:bg-copper-deep hover:text-sand"
