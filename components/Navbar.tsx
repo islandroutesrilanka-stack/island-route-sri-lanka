@@ -335,19 +335,23 @@ export default function Navbar() {
       )}
       {/* `z-10` so the language panel, which drops out of this bar, paints
           over the sheet below it — a later sibling would otherwise win. */}
-      <div className="relative z-10 mx-auto max-w-wrap px-5 md:px-8">
+      <div className="relative z-10 mx-auto max-w-[1600px] px-5 md:px-8 xl:px-14">
         {/* Height is unchanged (h-16 / md:h-20). Every page's top padding is
             calibrated to it, so anything added here has to fit inside it. */}
-        <div className="flex h-16 items-center justify-between md:h-20">
+        {/* Three zones from lg up: wordmark left, links centred, language +
+            CTA right. On xl+ a 1fr/auto/1fr grid centres the links on the
+            bar itself; at lg (1024–1279) there is not enough width for two
+            equal side columns, so it stays flex and the links sit between. */}
+        <div className="flex h-16 items-center justify-between gap-5 md:h-20 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-10">
           {/* Wordmark. Tighter optical tracking on the display face, and the
               locality set in small caps rather than as a second-class label. */}
-          <div className="rise-only" style={enter(0.22, "-8px", "0.5s")}>
+          <div className="rise-only shrink-0 justify-self-start" style={enter(0.22, "-8px", "0.5s")}>
             {/* A brand name, not a phrase: `translate` keeps it reading
                 Island Route in every language the switcher offers. */}
             <Link
               href="/"
               translate="no"
-              className="group flex items-center gap-2.5"
+              className="group flex items-center gap-2.5 whitespace-nowrap"
             >
               {/* The island mark. Full colour on the solid bar; a sand
                   silhouette over the hero photos, where the teal would sink. */}
@@ -357,18 +361,18 @@ export default function Navbar() {
                 alt=""
                 width={132}
                 height={160}
-                className="h-9 w-auto md:h-11"
+                className="h-9 w-auto md:h-11 lg:h-10 xl:h-11"
               />
               <span className="flex items-baseline gap-2.5">
               <span
-                className={`font-display text-xl tracking-[-0.015em] transition-colors md:text-[1.6rem] ${
+                className={`font-display text-xl tracking-[-0.015em] transition-colors md:text-[1.6rem] lg:text-[1.4rem] xl:text-[1.6rem] ${
                   solid ? "text-ink" : "text-sand"
                 }`}
               >
                 Island Route
               </span>
               <span
-                className={`hidden text-[10px] uppercase tracking-[0.28em] transition-colors 2xl:inline ${
+                className={`hidden text-[10px] uppercase tracking-[0.28em] transition-colors min-[1400px]:inline ${
                   solid ? "text-copper-deep" : "text-sand/70"
                 }`}
               >
@@ -391,7 +395,7 @@ export default function Navbar() {
           <nav
             ref={navRef}
             aria-label="Main"
-            className="relative hidden items-center gap-9 lg:flex"
+            className="relative hidden items-center gap-5 lg:flex xl:gap-9"
           >
             {links.map((l, i) => {
               const active = isActive(l.href);
@@ -405,7 +409,7 @@ export default function Navbar() {
                     href={l.href}
                     data-nav-active={active ? "" : undefined}
                     aria-current={active ? "page" : undefined}
-                    className={`relative block py-1 text-[11px] uppercase tracking-[0.2em] transition-colors duration-300 ${
+                    className={`relative block whitespace-nowrap py-1 text-[11px] uppercase tracking-[0.16em] xl:tracking-[0.2em] transition-colors duration-300 ${
                       solid
                         ? active
                           ? "text-copper-deep"
@@ -430,7 +434,10 @@ export default function Navbar() {
                 }`}
               />
             )}
+          </nav>
 
+          {/* Right zone: language and the one call to action. */}
+          <div className="hidden shrink-0 items-center justify-self-end gap-3 lg:flex xl:gap-5">
             <div
               className="rise-only"
               style={enter(0.275 + links.length * 0.055, "-8px", "0.5s")}
@@ -445,7 +452,7 @@ export default function Navbar() {
               <Link
                 href="/book"
                 aria-current={isActive("/book") ? "page" : undefined}
-                className={`ml-1 inline-block px-6 py-3 text-[11px] uppercase tracking-[0.2em] transition-all duration-300 ${
+                className={`inline-block whitespace-nowrap px-4 py-3 text-[11px] uppercase tracking-[0.16em] xl:px-6 xl:tracking-[0.2em] transition-all duration-300 ${
                   solid
                     ? "bg-ink text-sand hover:bg-copper-deep"
                     : "bg-sand text-ink hover:bg-copper-deep hover:text-sand"
@@ -454,7 +461,7 @@ export default function Navbar() {
                 Plan your journey
               </Link>
             </div>
-          </nav>
+          </div>
 
           {/* The mobile pair. Two controls, both 44px, both reachable with
               the thumb that is already holding the phone. */}
