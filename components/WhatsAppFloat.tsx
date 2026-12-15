@@ -64,7 +64,17 @@ function MobileWhatsAppTab() {
         data-wa-float
         className="flex w-10 flex-col items-center gap-2 rounded-l-xl bg-[#25D366] pb-3.5 pt-3 text-[#05301C] shadow-[-4px_6px_18px_rgba(5,48,28,0.28)] ring-1 ring-[#05301C]/15 transition-[opacity,visibility,background-color] duration-200 ease-out active:bg-[#1fbd5a]"
       >
-        <WhatsAppMark size={22} />
+        {/*
+          A still badge, not a ping: a deep-green disc carries the mark in
+          WhatsApp green, framed by a hairline cream ring. 30px plus the 1.5px
+          ring stays well inside the 40px tab, and nothing here animates.
+        */}
+        <span
+          aria-hidden
+          className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-[#05301C] text-[#25D366] shadow-[0_1px_3px_rgba(5,48,28,0.35)] ring-[1.5px] ring-[#F7F2E8]/90"
+        >
+          <WhatsAppMark size={19} />
+        </span>
         <span
           aria-hidden
           className="rotate-180 text-[12.5px] font-semibold uppercase leading-none tracking-[0.14em] [writing-mode:vertical-rl]"
