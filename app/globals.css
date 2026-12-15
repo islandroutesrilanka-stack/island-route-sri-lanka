@@ -209,32 +209,22 @@ body {
 }
 
 /* Mobile contact stack (components/WhatsAppFloat.tsx). Each disc pops in
-   once, staggered, then keeps sending out a soft glow ring in its own colour
-   (set inline), offset per disc so they take turns rather than flash at once.
-   Only transform and opacity animate, and the ring is clipped to no layout
-   box, so it never widens the page. */
+   once, staggered, then blinks (dims and brightens) on a loop, offset per
+   disc so the three take turns. Delays are set inline, one per animation.
+   Only opacity and transform animate, so the page never widens. */
 @keyframes contact-pop {
   0% { opacity: 0; transform: translateY(14px) scale(0.6); }
   70% { opacity: 1; transform: translateY(-2px) scale(1.06); }
   100% { opacity: 1; transform: none; }
 }
+@keyframes contact-blink {
+  0%, 60%, 100% { opacity: 1; transform: scale(1); }
+  75% { opacity: 0.35; transform: scale(0.94); }
+}
 .contact-pop {
-  animation: contact-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@keyframes contact-ping {
-  0% { opacity: 0.7; transform: scale(1); }
-  70%, 100% { opacity: 0; transform: scale(1.55); }
-}
-.contact-ping {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  pointer-events: none;
-  opacity: 0;
-  animation: contact-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite backwards;
-}
-[data-nav-open] .contact-ping {
-  display: none;
+  animation:
+    contact-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both,
+    contact-blink 2.4s ease-in-out infinite;
 }
 
 /*

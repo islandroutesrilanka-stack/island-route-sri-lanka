@@ -30,12 +30,12 @@ export default function WhatsAppFloat() {
 
 /**
  * Phones: a stack of three round contact buttons, bottom right — Instagram,
- * call, WhatsApp — each a solid disc with a white rim and a soft halo in its
- * own colour. WhatsApp sits at the bottom, under the thumb.
+ * call, WhatsApp — each a plain solid disc (no rim, no outer ring) with a soft
+ * drop shadow so it reads over any page. WhatsApp sits at the bottom.
  *
  * Motion: the discs pop in one after another once the page has settled, then
- * each keeps sending out a soft glow ring in its own colour, staggered so the
- * three never flash together. Each disc lifts on hover and dips on press.
+ * each blinks (dims and brightens) in turn, staggered so the three never
+ * blink together. Each disc lifts on hover and dips on press.
  * Reduced-motion users get still buttons (the global rule in globals.css).
  *
  * - 52px discs clear the 44px tap-target minimum. The stack is 12px from the
@@ -46,8 +46,9 @@ export default function WhatsAppFloat() {
  *   hides while the mobile menu is open (`[data-nav-open]`), which has its
  *   own WhatsApp button.
  *
- * Each pop-in lives on a wrapper and each anchor owns its fade, because an
- * animation holding `opacity` on an element outranks the nav-open rule.
+ * The pop-in and the blink live on a wrapper and each anchor owns its fade,
+ * because an animation holding `opacity` on an element outranks the
+ * nav-open rule.
  */
 const contactButtons = [
   {
@@ -56,8 +57,6 @@ const contactButtons = [
     label: `Island Route on Instagram, @${site.instagramHandle}`,
     external: true,
     disc: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fd5949_45%,#d6249f_60%,#285AEB_90%)] text-white",
-    ping: "rgba(214,36,159,0.5)",
-    halo: "shadow-[0_0_0_5px_rgba(214,36,159,0.22),0_8px_18px_rgba(214,36,159,0.30)]",
     icon: <Instagram size={24} strokeWidth={2.1} aria-hidden />,
   },
   {
@@ -66,8 +65,6 @@ const contactButtons = [
     label: `Call us, ${site.phoneDisplay}`,
     external: false,
     disc: "bg-[#0F4C5C] text-white",
-    ping: "rgba(15,76,92,0.5)",
-    halo: "shadow-[0_0_0_5px_rgba(15,76,92,0.24),0_8px_18px_rgba(15,76,92,0.32)]",
     icon: <Phone size={22} strokeWidth={2.1} aria-hidden />,
   },
   {
@@ -76,8 +73,6 @@ const contactButtons = [
     label: `Chat with us on WhatsApp, ${site.whatsappDisplay}`,
     external: true,
     disc: "bg-[#25D366] text-[#05301C]",
-    ping: "rgba(37,211,102,0.55)",
-    halo: "shadow-[0_0_0_5px_rgba(37,211,102,0.26),0_8px_18px_rgba(37,211,102,0.35)]",
     icon: <WhatsAppMark size={28} />,
   },
 ] as const;
@@ -95,21 +90,16 @@ function MobileContactStack() {
       {contactButtons.map((b, i) => (
         <div
           key={b.key}
-          className="contact-pop relative"
-          style={{ animationDelay: `${1.1 + i * 0.12}s` }}
+          className="contact-pop"
+          style={{ animationDelay: `${1.1 + i * 0.12}s, ${2 + i * 0.8}s` }}
         >
-          <span
-            aria-hidden
-            className="contact-ping"
-            style={{ background: b.ping, animationDelay: `${2 + i * 0.8}s` }}
-          />
           <a
             href={b.href}
             {...(b.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             aria-label={b.label}
             data-wa-source={b.key === "whatsapp" ? "mobile-stack:whatsapp" : undefined}
             data-wa-float
-            className={`relative flex h-[52px] w-[52px] items-center justify-center rounded-full border-[2.5px] border-white ${b.disc} ${b.halo} transition-[transform,opacity,visibility,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.06] active:scale-[0.92]`}
+            className={`relative flex h-[52px] w-[52px] items-center justify-center rounded-full ${b.disc} shadow-[0_6px_16px_rgba(0,0,0,0.22)] transition-[transform,opacity,visibility] duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.06] active:scale-[0.92]`}
           >
             {b.icon}
           </a>
