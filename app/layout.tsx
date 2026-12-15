@@ -151,9 +151,21 @@ export async function generateMetadata(): Promise<Metadata> {
       description: s.seoDescription,
       images: [ogImage],
     },
+    /*
+      The island, sun and wave mark from public/images/Logos, on white. Google
+      takes its search-result site icon from these links: it wants a square
+      icon in a multiple of 48px, so every PNG here is one. favicon.ico (16, 32
+      and 48 inside) is for browsers and crawlers that only ask for /favicon.ico.
+    */
     icons: {
-      icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-      apple: "/apple-icon.png",
+      icon: [
+        { url: "/favicon.ico", sizes: "48x48 32x32 16x16" },
+        { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+        { url: "/icon-96.png", sizes: "96x96", type: "image/png" },
+        { url: "/icon-144.png", sizes: "144x144", type: "image/png" },
+        { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      ],
+      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
     },
     robots: {
       index: true,
@@ -200,6 +212,8 @@ export default async function RootLayout({
     name: s.siteName,
     description: s.seoDescription,
     url: siteUrl,
+    logo: `${siteUrl}/logo.png`,
+    image: `${siteUrl}/icon-512.png`,
     telephone: s.phoneE164,
     email: s.email,
     address: {

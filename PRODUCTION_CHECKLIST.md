@@ -116,7 +116,7 @@ Automated checks can't see a layout. Open the live site and look at it:
 
 ## 🟢 Nice to have
 
-- [ ] Replace the generated favicon (`public/icon.svg`, `public/apple-icon.png`) with your real logo
+- [x] Replace the generated favicon with the real logo (`public/favicon.ico`, `icon-*.png`, `apple-icon.png`, `logo.png`, made from `public/images/Logos`)
 - [ ] Set up a `/blog` publishing rhythm — the four posts are strong SEO seeds but need company
 - [ ] Add real driver photos and bios to the About page
 - [ ] Uptime monitoring (UptimeRobot, free)

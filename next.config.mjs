@@ -97,7 +97,7 @@ const nextConfig = {
         ],
       },
       {
-        source: "/:file(icon.svg|apple-icon.png|site.webmanifest)",
+        source: "/:file(favicon.ico|icon.png|icon-(?:48|96|144|192|512|maskable-512).png|apple-icon.png|logo.png|site.webmanifest)",
         headers: [
           { key: "Cache-Control", value: "public, max-age=604800" },
         ],

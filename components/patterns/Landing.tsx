@@ -173,6 +173,7 @@ export function provider(siteUrl: string) {
     "@type": "TravelAgency",
     name: site.name,
     url: siteUrl,
+    logo: `${siteUrl}/logo.png`,
     telephone: `+${site.whatsappNumber}`,
     email: site.email,
   };
