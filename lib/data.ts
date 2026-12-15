@@ -12,6 +12,7 @@
  */
 import { cache } from "react";
 import { getAnonSupabase } from "./supabase/server";
+import { asPlatform, safeUrl } from "./reviews";
 import { tours as seedTours, type Tour } from "./tours";
 import {
   allDestinations as seedAllDestinations,
@@ -281,17 +282,39 @@ type ReviewRow = {
   trip: string | null;
   rating: number;
   text: string;
+  sort: number | null;
+  /* 0002_review_platforms.sql. Optional: before that migration runs the
+     columns are absent, and every row reads as a direct, unfeatured review. */
+  source_platform?: string | null;
+  source_url?: string | null;
+  review_date?: string | null;
+  featured?: boolean | null;
 };
 
-export const getReviews = cache(() =>
-  fromTable<ReviewRow, Review>("reviews", seedReviews, (r) => ({
-    name: r.name,
-    country: r.country ?? "",
-    trip: r.trip ?? "",
-    rating: r.rating,
-    text: r.text,
-  })),
-);
+/** LIVE (published) reviews from Supabase. Google reviews are not here: they
+ *  are fetched live by lib/google-reviews.ts and never stored. */
+export const getReviews = cache(async () => {
+  const rows = await fromTable<ReviewRow, Review>(
+    "reviews",
+    seedReviews,
+    (r) => ({
+      name: r.name,
+      country: r.country ?? "",
+      trip: r.trip ?? "",
+      rating: r.rating,
+      text: r.text,
+      platform: asPlatform(r.source_platform),
+      sourceUrl: safeUrl(r.source_url) || undefined,
+      date: r.review_date ?? undefined,
+      featured: Boolean(r.featured),
+    }),
+  );
+  /* Featured first; otherwise the admin's sort order, which fromTable keeps.
+     Array.prototype.sort is stable, so ties stay in that order. */
+  return [...rows].sort(
+    (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)),
+  );
+});
 
 /* ---------------------------------- Posts ----------------------------------- */
 
@@ -463,6 +486,17 @@ export type SiteSettings = {
   featuredGuideNote: string;
   featuredGuideImage: string;
 
+  /* ---- Review profiles (Admin → Settings → Review profiles) ----
+     Our pages on each platform, linked from /about#reviews as "Read or leave a
+     review". Blank hides that platform's link. Facebook and Instagram default
+     to the profiles in lib/site.ts; the rest have no default because a wrong
+     link is worse than none. */
+  reviewUrlGoogle: string;
+  reviewUrlTripadvisor: string;
+  reviewUrlGetyourguide: string;
+  reviewUrlFacebook: string;
+  reviewUrlInstagram: string;
+
   /* ---- Editable image slots (Admin → Images) ----
 
      Keyed by slot, not by settings row: the `img-` prefix that separates these
@@ -578,6 +612,12 @@ const defaultSettings: SiteSettings = {
   featuredGuideNote: "",
   featuredGuideImage: "",
 
+  reviewUrlGoogle: "",
+  reviewUrlTripadvisor: "",
+  reviewUrlGetyourguide: "",
+  reviewUrlFacebook: seedSite.facebook,
+  reviewUrlInstagram: seedSite.instagram,
+
   images: {},
 };
 
@@ -617,6 +657,12 @@ const settingsKeyMap: Record<string, StringSettingKey> = {
   featured_guide_role: "featuredGuideRole",
   featured_guide_note: "featuredGuideNote",
   featured_guide_image: "featuredGuideImage",
+
+  review_url_google: "reviewUrlGoogle",
+  review_url_tripadvisor: "reviewUrlTripadvisor",
+  review_url_getyourguide: "reviewUrlGetyourguide",
+  review_url_facebook: "reviewUrlFacebook",
+  review_url_instagram: "reviewUrlInstagram",
 };
 
 /**

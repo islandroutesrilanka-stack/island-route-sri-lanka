@@ -81,6 +81,18 @@ group's id (negative, e.g. `-1001234567890`) as `TELEGRAM_CHAT_ID`.
 2. Add the same environment variables in **Project → Settings → Environment Variables**.
 3. Set `NEXT_PUBLIC_SITE_URL` to your live domain.
 
+## 6. Reviews
+
+- Run `supabase/migrations/0002_review_platforms.sql` once in the SQL Editor.
+  It adds platform, link, date and featured columns to `reviews`.
+- **Quick Import** (Admin → Reviews) pastes a review from Tripadvisor,
+  GetYourGuide, Facebook, Instagram or Google and publishes it in one step.
+- **Google reviews** appear live on `/about#reviews` once
+  `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` are set (see `.env.example`).
+  They are never stored; "Sync Google Reviews" refreshes them now.
+- **Review profiles** (Admin → Settings) are the "Read or leave a review"
+  links under the reviews.
+
 ## How the pieces work
 
 - **Content fallback** — public pages read Supabase first; any table that's

@@ -1,3 +1,5 @@
+import { PLATFORM_LABEL, REVIEW_PLATFORMS } from "./reviews";
+
 export type FieldType =
   | "text"
   | "textarea"
@@ -14,6 +16,10 @@ export type FieldDef = {
   label: string;
   type: FieldType;
   options?: string[];
+  /** Display text for select options, keyed by stored value. */
+  optionLabels?: Record<string, string>;
+  /** Initial value in the "new" form. */
+  defaultValue?: string | boolean;
   required?: boolean;
   help?: string;
 };
@@ -29,6 +35,8 @@ export type EntityConfig = {
   subKey?: string;
   orderBy: string;
   hasPublished: boolean;
+  /** Wording of the published toggle in the list. Default: Live / Hidden. */
+  statusLabels?: { on: string; off: string };
   fields: FieldDef[];
 };
 
@@ -145,17 +153,47 @@ export const entities: Record<string, EntityConfig> = {
     table: "reviews",
     title: "Reviews",
     singular: "review",
-    description: "Guest reviews shown on the site.",
+    description:
+      "Guest reviews on /about#reviews and the review rails. Only Live reviews show; Google reviews arrive on their own and are never stored here. Paste reviews word for word, and only with the guest's permission or from a public post.",
     labelKey: "name",
     subKey: "trip",
     orderBy: "sort",
     hasPublished: true,
+    statusLabels: { on: "Live", off: "Draft" },
     fields: [
+      {
+        key: "source_platform",
+        label: "Platform",
+        type: "select",
+        required: true,
+        defaultValue: "direct",
+        options: [...REVIEW_PLATFORMS],
+        optionLabels: PLATFORM_LABEL,
+      },
       { key: "name", label: "Guest name", type: "text", required: true },
       { key: "country", label: "Country", type: "text" },
-      { key: "trip", label: "Trip", type: "text" },
-      { key: "rating", label: "Rating (1–5)", type: "number" },
+      {
+        key: "trip",
+        label: "Journey taken",
+        type: "text",
+        help: "e.g. Winter Sun · 7 days, or Colombo airport → Mirissa",
+      },
+      { key: "rating", label: "Rating (1–5)", type: "number", required: true, defaultValue: "5" },
+      { key: "review_date", label: "Review date", type: "date" },
       { key: "text", label: "Review text", type: "textarea", required: true },
+      {
+        key: "source_url",
+        label: "Original review link",
+        type: "text",
+        help: "https:// link to the review where it was posted. The card links to it.",
+      },
+      { key: "featured", label: "Featured (shown first)", type: "checkbox" },
+      {
+        key: "published",
+        label: "Live on the site (untick to keep as a draft)",
+        type: "checkbox",
+        defaultValue: true,
+      },
       { key: "sort", label: "Sort order", type: "number" },
     ],
   },

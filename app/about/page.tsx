@@ -5,12 +5,16 @@ import {
   PageHeader,
   CTABand,
   SectionHeading,
-  ReviewCard,
 } from "@/components/ui";
 import Img from "@/components/media/Img";
 import EmptyState from "@/components/patterns/EmptyState";
 import { Reveal } from "@/components/motion";
-import { getFleet, getReviews } from "@/lib/data";
+import { getFleet, getReviews, getSettings } from "@/lib/data";
+import { fetchGoogleReviews } from "@/lib/google-reviews";
+import ReviewShowcase, {
+  type ReviewProfile,
+} from "@/components/patterns/ReviewShowcase";
+import { safeUrl } from "@/lib/reviews";
 import { isAdminUpload } from "@/lib/media/admin-uploads";
 import type { FleetPhoto } from "@/lib/media/site-photos";
 import { rateForVehicle, vehicleWaMessage } from "@/lib/pricing";
@@ -50,8 +54,37 @@ const sections = [
 ] as const;
 
 export default async function AboutPage() {
-  const [fleet, reviews] = await Promise.all([getFleet(), getReviews()]);
+  const [fleet, ownReviews, google, settings] = await Promise.all([
+    getFleet(),
+    getReviews(),
+    fetchGoogleReviews(),
+    getSettings(),
+  ]);
+  /*
+    Live Supabase reviews plus Google's, fetched live and never stored.
+    Featured first, then newest first; undated reviews keep the admin's order
+    after the dated ones. Sort is stable, so equal keys keep their order.
+  */
+  const reviews = [...ownReviews, ...google.reviews].sort((a, b) => {
+    const f = Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+    if (f) return f;
+    if (a.date && b.date) return b.date.localeCompare(a.date);
+    return Number(Boolean(b.date)) - Number(Boolean(a.date));
+  });
   const hasReviews = reviews.length > 0;
+  /* Our profile on each platform. A blank Google setting falls back to the
+     Maps link the Places API returned; `none` hides Facebook or Instagram. */
+  const reviewProfiles: ReviewProfile[] = (
+    [
+      ["google", settings.reviewUrlGoogle || google.placeUrl || ""],
+      ["tripadvisor", settings.reviewUrlTripadvisor],
+      ["getyourguide", settings.reviewUrlGetyourguide],
+      ["facebook", settings.reviewUrlFacebook],
+      ["instagram", settings.reviewUrlInstagram],
+    ] as const
+  )
+    .map(([platform, url]) => ({ platform, url: safeUrl(url) }))
+    .filter((p) => p.url);
 
   return (
     <>
@@ -361,11 +394,7 @@ Route:`,
           />
 
           {hasReviews ? (
-            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {reviews.map((r, i) => (
-                <ReviewCard key={r.name} r={r} index={i % 3} />
-              ))}
-            </div>
+            <ReviewShowcase reviews={reviews} profiles={reviewProfiles} />
           ) : (
             /*
               Deliberate empty state rather than a hidden section.

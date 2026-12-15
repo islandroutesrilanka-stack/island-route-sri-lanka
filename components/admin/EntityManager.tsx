@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
   Plus,
@@ -47,7 +47,15 @@ function fromFormValue(field: FieldDef, v: string | boolean): any {
   return s === "" ? null : s;
 }
 
-export default function EntityManager({ config }: { config: EntityConfig }) {
+export default function EntityManager({
+  config,
+  extras,
+}: {
+  config: EntityConfig;
+  /** Entity-specific tools rendered under the header (e.g. the reviews'
+   *  Quick Import and Google sync). Given `reload` to refresh the list. */
+  extras?: (reload: () => void) => ReactNode;
+}) {
   const sb = getBrowserSupabase();
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
@@ -84,7 +92,10 @@ export default function EntityManager({ config }: { config: EntityConfig }) {
     setError(null);
     const values: Record<string, string | boolean> = {};
     for (const f of config.fields)
-      values[f.key] = toFormValue(f, row === "new" ? null : row[f.key]);
+      values[f.key] =
+        row === "new" && f.defaultValue !== undefined
+          ? f.defaultValue
+          : toFormValue(f, row === "new" ? null : row[f.key]);
     setForm(values);
     setEditing(row);
   };
@@ -158,6 +169,8 @@ export default function EntityManager({ config }: { config: EntityConfig }) {
           </button>
         </div>
 
+        {extras?.(load)}
+
         <div className="mt-8 border border-ink/10 bg-white/70 divide-y divide-ink/5">
           {loading ? (
             <p className="p-6 text-sm text-ink/50 flex items-center gap-2">
@@ -210,7 +223,9 @@ export default function EntityManager({ config }: { config: EntityConfig }) {
                     }`}
                   >
                     {row.published ? <Eye size={12} /> : <EyeOff size={12} />}
-                    {row.published ? "Live" : "Hidden"}
+                    {row.published
+                      ? (config.statusLabels?.on ?? "Live")
+                      : (config.statusLabels?.off ?? "Hidden")}
                   </button>
                 )}
                 <button
@@ -335,7 +350,7 @@ export default function EntityManager({ config }: { config: EntityConfig }) {
                           <option value="">—</option>
                           {f.options?.map((o) => (
                             <option key={o} value={o}>
-                              {o}
+                              {f.optionLabels?.[o] ?? o}
                             </option>
                           ))}
                         </select>

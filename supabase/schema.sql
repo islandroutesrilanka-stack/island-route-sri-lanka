@@ -112,7 +112,15 @@ create table if not exists public.reviews (
   text text not null,
   published boolean not null default true,
   sort int not null default 0,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  -- 0002: where the review was written. Google reviews fetched by the API
+  -- are never stored (Maps Platform terms); see lib/google-reviews.ts.
+  source_platform text not null default 'direct'
+    check (source_platform in
+      ('direct', 'google', 'tripadvisor', 'getyourguide', 'facebook', 'instagram')),
+  source_url text,
+  review_date date,
+  featured boolean not null default false
 );
 
 create table if not exists public.posts (

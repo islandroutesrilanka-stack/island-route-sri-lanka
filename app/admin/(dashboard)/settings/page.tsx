@@ -109,6 +109,29 @@ const groups: { title: string; note?: string; keys: { key: string; label: string
       { key: "featured_guide_image", label: "Portrait URL" },
     ],
   },
+  {
+    title: "Review profiles",
+    note: "Our pages on each review platform. /about#reviews links to them as “Read or leave a review on …” once at least one review is live. Paste the full https:// link; leave a field blank to hide that platform.",
+    keys: [
+      {
+        key: "review_url_google",
+        label: "Google reviews",
+        help: "Your Google Business Profile link, e.g. https://g.page/r/…/review (Business Profile → Ask for reviews) or the Maps listing URL. Blank uses the Maps link Google returns once the Places API is set up.",
+      },
+      { key: "review_url_tripadvisor", label: "Tripadvisor", help: "The listing page, e.g. https://www.tripadvisor.com/Attraction_Review-…" },
+      { key: "review_url_getyourguide", label: "GetYourGuide", help: "Your supplier or activity page on getyourguide.com." },
+      {
+        key: "review_url_facebook",
+        label: "Facebook",
+        help: "Blank uses the Facebook page already linked in the footer. Type `none` to hide it.",
+      },
+      {
+        key: "review_url_instagram",
+        label: "Instagram",
+        help: "Blank uses the Instagram profile already linked in the footer. Type `none` to hide it.",
+      },
+    ],
+  },
 ];
 
 const allKeys = groups.flatMap((g) => g.keys.map((k) => k.key));

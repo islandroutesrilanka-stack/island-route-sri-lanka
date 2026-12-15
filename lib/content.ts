@@ -272,6 +272,20 @@ export type Review = {
   trip: string;
   rating: number;
   text: string;
+  /** Where the guest wrote it. Optional so the seed and older rows stay valid;
+   *  absent reads as "direct". Ids live in lib/reviews.ts. */
+  platform?: import("./reviews").ReviewPlatform;
+  /** Link to the review where it was posted. http(s) only. */
+  sourceUrl?: string;
+  /** ISO date (YYYY-MM-DD) the guest posted it, when known. */
+  date?: string;
+  /** Google's own wording, e.g. "3 weeks ago". Google reviews only. */
+  relativeDate?: string;
+  /** Shown first in the showcase. */
+  featured?: boolean;
+  /** Reviewer's profile link and photo, which Google requires we show. */
+  authorUrl?: string;
+  authorPhoto?: string;
 };
 
 /**

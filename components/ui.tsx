@@ -185,13 +185,15 @@ export function ReviewCard({
           <p
             className={`text-sm font-semibold ${dark ? "text-sand" : "text-ink"}`}
           >
-            {r.name} · {r.country}
+            {[r.name, r.country].filter(Boolean).join(" · ")}
           </p>
-          <p
-            className={`text-xs mt-0.5 ${dark ? "text-sand/65" : "text-ink/65"}`}
-          >
-            {r.trip}
-          </p>
+          {r.trip && (
+            <p
+              className={`text-xs mt-0.5 ${dark ? "text-sand/65" : "text-ink/65"}`}
+            >
+              {r.trip}
+            </p>
+          )}
         </figcaption>
       </figure>
     </Reveal>
