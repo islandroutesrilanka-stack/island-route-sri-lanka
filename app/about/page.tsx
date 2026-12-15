@@ -14,7 +14,7 @@ import { fetchGoogleReviews } from "@/lib/google-reviews";
 import ReviewShowcase, {
   type ReviewProfile,
 } from "@/components/patterns/ReviewShowcase";
-import { safeUrl } from "@/lib/reviews";
+import { safeUrl, sortReviews } from "@/lib/reviews";
 import { isAdminUpload } from "@/lib/media/admin-uploads";
 import type { FleetPhoto } from "@/lib/media/site-photos";
 import { rateForVehicle, vehicleWaMessage } from "@/lib/pricing";
@@ -65,12 +65,7 @@ export default async function AboutPage() {
     Featured first, then newest first; undated reviews keep the admin's order
     after the dated ones. Sort is stable, so equal keys keep their order.
   */
-  const reviews = [...ownReviews, ...google.reviews].sort((a, b) => {
-    const f = Number(Boolean(b.featured)) - Number(Boolean(a.featured));
-    if (f) return f;
-    if (a.date && b.date) return b.date.localeCompare(a.date);
-    return Number(Boolean(b.date)) - Number(Boolean(a.date));
-  });
+  const reviews = sortReviews([...ownReviews, ...google.reviews]);
   const hasReviews = reviews.length > 0;
   /* Our profile on each platform. A blank Google setting falls back to the
      Maps link the Places API returned; `none` hides Facebook or Instagram. */

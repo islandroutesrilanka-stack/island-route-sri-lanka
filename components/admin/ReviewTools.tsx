@@ -403,8 +403,23 @@ type SyncResult = {
   syncedAt?: number;
 };
 
+/** "today at 07:02", "yesterday at 19:40", or "12 Dec at 07:01". */
+function syncedLabel(ms: number): string {
+  const d = new Date(ms);
+  const time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  const day = (x: Date) => x.toDateString();
+  const today = new Date();
+  const yesterday = new Date(today.getTime() - 86_400_000);
+  if (day(d) === day(today)) return `today at ${time}`;
+  if (day(d) === day(yesterday)) return `yesterday at ${time}`;
+  return `${d.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} at ${time}`;
+}
+
 function GoogleSync() {
   const [configured, setConfigured] = useState<boolean | null>(null);
+  /* When the public pages last got reviews from Google: the cached copy's
+     fetch time, refreshed by this button and by the daily cron. */
+  const [lastSyncedAt, setLastSyncedAt] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<SyncResult | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -412,7 +427,10 @@ function GoogleSync() {
   useEffect(() => {
     fetch("/api/admin/google-reviews")
       .then((r) => (r.ok ? r.json() : null))
-      .then((j) => setConfigured(j ? Boolean(j.configured) : null))
+      .then((j) => {
+        setConfigured(j ? Boolean(j.configured) : null);
+        if (j?.lastSyncedAt) setLastSyncedAt(Number(j.lastSyncedAt));
+      })
       .catch(() => setConfigured(null));
   }, []);
 
@@ -425,6 +443,7 @@ function GoogleSync() {
       const j = (await r.json()) as SyncResult;
       setResult(j);
       setConfigured(j.configured);
+      if (j.ok && j.syncedAt) setLastSyncedAt(j.syncedAt);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Request failed.");
     }
@@ -437,10 +456,18 @@ function GoogleSync() {
         <div className="max-w-sm">
           <h2 className="font-display text-xl text-ink">Google reviews</h2>
           <p className="mt-1 text-sm text-ink/55">
-            Shown live on /about from your Google Business Profile, with
-            Google’s attribution. Never stored here, so they don’t appear in
-            the list below.
+            Shown live on the homepage and /about from your Google Business
+            Profile, with Google’s attribution. Refreshed automatically every
+            morning. Never stored here, so they don’t appear in the list below.
           </p>
+          {configured && (
+            <p className="mt-2 text-xs text-ink/55" role="status">
+              Last synced:{" "}
+              <span className="font-medium text-ink/75">
+                {lastSyncedAt ? syncedLabel(lastSyncedAt) : "not yet"}
+              </span>
+            </p>
+          )}
         </div>
         <button
           onClick={sync}
@@ -452,7 +479,7 @@ function GoogleSync() {
           ) : (
             <RefreshCw size={14} />
           )}
-          Sync Google Reviews
+          Sync Google Reviews Now
         </button>
       </div>
 
@@ -471,7 +498,8 @@ function GoogleSync() {
             <li>
               In Vercel → Settings → Environment Variables add{" "}
               <code>GOOGLE_PLACES_API_KEY</code> and{" "}
-              <code>GOOGLE_PLACE_ID</code>, then redeploy.
+              <code>GOOGLE_PLACE_ID</code> (and <code>CRON_SECRET</code> for
+              the daily refresh), then redeploy.
             </li>
           </ol>
         </div>
@@ -496,7 +524,7 @@ function GoogleSync() {
             <Check size={14} />
             {result.reviews.length} review
             {result.reviews.length === 1 ? "" : "s"} from Google, refreshed on
-            /about.
+            the homepage and /about.
             {result.rating != null && (
               <span className="text-ink/55">
                 Google rating {result.rating.toFixed(1)} from{" "}

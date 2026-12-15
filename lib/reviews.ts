@@ -52,3 +52,19 @@ export function safeUrl(v: unknown): string {
   const s = v.trim();
   return /^https?:\/\//i.test(s) ? s : "";
 }
+
+/**
+ * The one review order every surface uses: featured first, then newest first.
+ * Undated reviews keep their incoming (admin) order after the dated ones. Sort
+ * is stable, so equal keys keep their order.
+ */
+export function sortReviews<
+  T extends { featured?: boolean; date?: string },
+>(reviews: T[]): T[] {
+  return [...reviews].sort((a, b) => {
+    const f = Number(Boolean(b.featured)) - Number(Boolean(a.featured));
+    if (f) return f;
+    if (a.date && b.date) return b.date.localeCompare(a.date);
+    return Number(Boolean(b.date)) - Number(Boolean(a.date));
+  });
+}

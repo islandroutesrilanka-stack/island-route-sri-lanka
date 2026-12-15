@@ -4,8 +4,10 @@
  * Google's Maps Platform terms forbid caching Places content beyond what the
  * API's own caching allows, and forbid copying it into your own database. So
  * nothing here writes to Supabase. Next's data cache keeps the last response
- * for a day (tagged `google-reviews`), and the admin "Sync Google Reviews"
- * button purges that tag to fetch again at once.
+ * for a day (tagged `google-reviews`). Two things purge that tag early: the
+ * admin "Sync Google Reviews Now" button, and the daily Vercel cron at
+ * /api/cron/sync-google-reviews. The cached copy carries `fetchedAt`, which is
+ * the "last synced" time the admin shows.
  *
  * Setup (Vercel → Project → Settings → Environment Variables, and .env.local):
  *   GOOGLE_PLACES_API_KEY   a Maps Platform key with "Places API (New)" enabled.
@@ -22,6 +24,7 @@
  * a "use client" file (the key would not reach the browser, but the call would
  * fail there).
  */
+import { unstable_cache } from "next/cache";
 import type { Review } from "./content";
 import { safeUrl } from "./reviews";
 
@@ -64,6 +67,8 @@ export type GoogleReviewsResult = {
   placeUrl?: string;
   rating?: number;
   ratingCount?: number;
+  /** When this copy came from Google (ms since epoch). Set on success only. */
+  fetchedAt?: number;
 };
 
 function toReview(r: PlacesReview): Review | null {
@@ -85,16 +90,8 @@ function toReview(r: PlacesReview): Review | null {
   };
 }
 
-/**
- * Fetch the place's reviews. Safe to call on every render: the response is in
- * Next's data cache for a day, and every failure resolves to an empty list.
- */
-export async function fetchGoogleReviews(
-  opts: { fresh?: boolean } = {},
-): Promise<GoogleReviewsResult> {
-  if (!googleReviewsConfigured())
-    return { configured: false, ok: false, reviews: [] };
-
+/** One uncached call to Google. Every failure resolves to `ok: false`. */
+async function callGoogle(): Promise<GoogleReviewsResult> {
   const key = process.env.GOOGLE_PLACES_API_KEY!.trim();
   const placeId = process.env.GOOGLE_PLACE_ID!.trim();
   try {
@@ -105,17 +102,9 @@ export async function fetchGoogleReviews(
           "X-Goog-Api-Key": key,
           "X-Goog-FieldMask": "reviews,googleMapsUri,rating,userRatingCount",
         },
-        /* `fresh` is the admin preview: it bypasses the cache so the button
-           shows what Google says now, then the route purges the tag so the
-           public pages pick it up on their next render. */
-        ...(opts.fresh
-          ? { cache: "no-store" as const }
-          : {
-              next: {
-                revalidate: REVALIDATE_SECONDS,
-                tags: [GOOGLE_REVIEWS_TAG],
-              },
-            }),
+        /* Caching happens one level up, in `cachedGoogle`, so that a failed
+           call is never cached and the cached copy can carry `fetchedAt`. */
+        cache: "no-store",
         signal: AbortSignal.timeout(TIMEOUT_MS),
       },
     );
@@ -144,6 +133,7 @@ export async function fetchGoogleReviews(
       placeUrl: safeUrl(data.googleMapsUri) || undefined,
       rating: data.rating,
       ratingCount: data.userRatingCount,
+      fetchedAt: Date.now(),
     };
   } catch (e) {
     return {
@@ -153,6 +143,51 @@ export async function fetchGoogleReviews(
         e instanceof Error && e.name === "TimeoutError"
           ? "Google did not answer within 4 seconds"
           : "Could not reach Google",
+      reviews: [],
+    };
+  }
+}
+
+class GoogleFetchFailed extends Error {
+  constructor(readonly result: GoogleReviewsResult) {
+    super(result.error ?? "Google fetch failed");
+  }
+}
+
+/* Throwing out of unstable_cache keeps a failure out of the cache: a Google
+   outage costs one render without reviews, not a day of them. */
+const cachedGoogle = unstable_cache(
+  async () => {
+    const result = await callGoogle();
+    if (!result.ok) throw new GoogleFetchFailed(result);
+    return result;
+  },
+  [GOOGLE_REVIEWS_TAG],
+  { revalidate: REVALIDATE_SECONDS, tags: [GOOGLE_REVIEWS_TAG] },
+);
+
+/**
+ * Fetch the place's reviews. Safe to call on every render: a good response is
+ * in Next's data cache for a day, and every failure resolves to an empty list.
+ *
+ * `fresh` skips the cache and asks Google now. The admin button and the cron
+ * use it, then purge the tag so the public pages refill the cache on their
+ * next render.
+ */
+export async function fetchGoogleReviews(
+  opts: { fresh?: boolean } = {},
+): Promise<GoogleReviewsResult> {
+  if (!googleReviewsConfigured())
+    return { configured: false, ok: false, reviews: [] };
+  if (opts.fresh) return callGoogle();
+  try {
+    return await cachedGoogle();
+  } catch (e) {
+    if (e instanceof GoogleFetchFailed) return e.result;
+    return {
+      configured: true,
+      ok: false,
+      error: "Could not reach Google",
       reviews: [],
     };
   }

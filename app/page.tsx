@@ -17,6 +17,8 @@ import {
 } from "@/components/ui";
 import VideoHero from "@/components/media/VideoHero";
 import ReviewRail from "@/components/patterns/ReviewRail";
+import { fetchGoogleReviews } from "@/lib/google-reviews";
+import { sortReviews } from "@/lib/reviews";
 import InclusionsStrip from "@/components/patterns/InclusionsStrip";
 import QuickRoutes from "@/components/patterns/QuickRoutes";
 import PackageCards from "@/components/patterns/PackageCards";
@@ -62,13 +64,17 @@ export const revalidate = 60;
  * stays exactly five sections until real proof exists to put in it.
  */
 export default async function HomePage() {
-  const [settings, featuredTours, destinations, reviews] =
+  const [settings, featuredTours, destinations, ownReviews, google] =
     await Promise.all([
       getSettings(),
       getFeaturedTours(),
       getDestinations(),
       getReviews(),
+      fetchGoogleReviews(),
     ]);
+  /* Our own reviews plus Google's live five (never stored; see
+     lib/google-reviews.ts), in the same order /about uses. */
+  const reviews = sortReviews([...ownReviews, ...google.reviews]);
 
   const hero = resolveHero(settings);
 

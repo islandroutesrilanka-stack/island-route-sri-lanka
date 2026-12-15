@@ -8,6 +8,7 @@ import { slotAsset, slotSrc } from "@/lib/media/slots";
 import { getSettings } from "@/lib/data";
 import type { Destination } from "@/lib/destinations";
 import type { Review } from "@/lib/content";
+import { PLATFORM_SOURCE_LINE } from "@/lib/reviews";
 
 /*
   SectionHeading and TourCard live in ./ui-client and are re-exported here.
@@ -183,15 +184,64 @@ export function ReviewCard({
         </blockquote>
         <figcaption className="mt-5">
           <p
-            className={`text-sm font-semibold ${dark ? "text-sand" : "text-ink"}`}
+            className={`flex items-center gap-2 text-sm font-semibold ${dark ? "text-sand" : "text-ink"}`}
           >
-            {[r.name, r.country].filter(Boolean).join(" · ")}
+            {r.authorPhoto && (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={r.authorPhoto}
+                alt=""
+                width={24}
+                height={24}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="h-6 w-6 rounded-full"
+              />
+            )}
+            <span className="min-w-0">
+              {r.authorUrl ? (
+                <a
+                  href={r.authorUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="hover:underline"
+                >
+                  {r.name}
+                </a>
+              ) : (
+                r.name
+              )}
+              {r.country && <> · {r.country}</>}
+            </span>
           </p>
           {r.trip && (
             <p
               className={`text-xs mt-0.5 ${dark ? "text-sand/65" : "text-ink/65"}`}
             >
               {r.trip}
+            </p>
+          )}
+          {/* Google's terms require the author attribution above and a link
+              back to the review on Google, so Google reviews always say where
+              they came from. Other platforms show it when a link was saved. */}
+          {r.platform && (r.platform === "google" || r.sourceUrl) && (
+            <p
+              className={`mt-1 text-xs ${dark ? "text-sand/65" : "text-ink/65"}`}
+            >
+              {r.sourceUrl ? (
+                <a
+                  href={r.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer nofollow"
+                  className="underline decoration-current/30 underline-offset-2"
+                >
+                  {PLATFORM_SOURCE_LINE[r.platform]}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ) : (
+                PLATFORM_SOURCE_LINE[r.platform]
+              )}
+              {r.relativeDate && <> · {r.relativeDate}</>}
             </p>
           )}
         </figcaption>
