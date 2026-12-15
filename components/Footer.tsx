@@ -129,8 +129,14 @@ export default function Footer() {
         */}
         <div className="grid gap-10 md:grid-cols-12 md:gap-x-8 md:gap-y-12">
           <div className="md:col-span-12 lg:col-span-4">
-            <p className="font-display text-3xl text-sand">Island Route</p>
-            <p className="eyebrow mt-1 text-copper-light">Sri Lanka</p>
+            <div className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand-mark-sand.png" alt="" width={132} height={160} className="h-14 w-auto" />
+              <div>
+                <p className="font-display text-3xl text-sand">Island Route</p>
+                <p className="eyebrow mt-1 text-copper-light">Sri Lanka</p>
+              </div>
+            </div>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-sand/60">
               Private, chauffeur-driven journeys across the pearl of the Indian
               Ocean — crafted by people who call the island home.

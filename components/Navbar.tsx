@@ -347,8 +347,19 @@ export default function Navbar() {
             <Link
               href="/"
               translate="no"
-              className="group flex items-baseline gap-2.5"
+              className="group flex items-center gap-2.5"
             >
+              {/* The island mark. Full colour on the solid bar; a sand
+                  silhouette over the hero photos, where the teal would sink. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={solid ? "/brand-mark.png" : "/brand-mark-sand.png"}
+                alt=""
+                width={132}
+                height={160}
+                className="h-9 w-auto md:h-11"
+              />
+              <span className="flex items-baseline gap-2.5">
               <span
                 className={`font-display text-xl tracking-[-0.015em] transition-colors md:text-[1.6rem] ${
                   solid ? "text-ink" : "text-sand"
@@ -357,11 +368,12 @@ export default function Navbar() {
                 Island Route
               </span>
               <span
-                className={`hidden text-[10px] uppercase tracking-[0.28em] transition-colors sm:inline ${
+                className={`hidden text-[10px] uppercase tracking-[0.28em] transition-colors 2xl:inline ${
                   solid ? "text-copper-deep" : "text-sand/70"
                 }`}
               >
                 Sri Lanka
+              </span>
               </span>
             </Link>
           </div>

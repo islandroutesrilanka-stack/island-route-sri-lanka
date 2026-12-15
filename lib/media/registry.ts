@@ -458,7 +458,13 @@ if (process.env.NODE_ENV === "production" && placeholders.length > 0) {
  * field. Deliberately depicts no place and contains no photography, so it can
  * stand in for any page without implying anything about a destination.
  */
-export const OG_FALLBACK = "/og-default.png";
+/*
+  The logo share card: the full Island Route lockup on white, 1200x630, with
+  the whole lockup inside the centre 630px square so WhatsApp's square
+  thumbnail crop cannot cut it. A new filename rather than overwriting
+  og-default.png, because WhatsApp and Facebook cache previews by image URL.
+*/
+export const OG_FALLBACK = "/og-image.png";
 
 /** Crops to the 1200×630 ratio social platforms expect. */
 export function toOgImage(src: string): string {
