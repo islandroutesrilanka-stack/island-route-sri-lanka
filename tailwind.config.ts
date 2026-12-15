@@ -109,14 +109,9 @@ const config: Config = {
         wrap: "76rem",
       },
       animation: {
-        "pulse-soft": "pulse-soft 2.4s ease-in-out infinite",
         marquee: "marquee 40s linear infinite",
       },
       keyframes: {
-        "pulse-soft": {
-          "0%, 100%": { boxShadow: "0 0 0 0 rgba(37,211,102,0.45)" },
-          "50%": { boxShadow: "0 0 0 14px rgba(37,211,102,0)" },
-        },
         marquee: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
