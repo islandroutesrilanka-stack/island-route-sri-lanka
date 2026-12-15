@@ -14,7 +14,8 @@ import { cache } from "react";
 import { getAnonSupabase } from "./supabase/server";
 import { tours as seedTours, type Tour } from "./tours";
 import {
-  destinations as seedDestinations,
+  allDestinations as seedAllDestinations,
+  isGuide,
   type Destination,
 } from "./destinations";
 import {
@@ -185,8 +186,21 @@ const mapDest = (r: DestRow): Destination => ({
   image: r.image ?? "",
 });
 
-export const getDestinations = cache(() =>
-  fromTable<DestRow, Destination>("destinations", seedDestinations, mapDest),
+/**
+ * Every published destination row: the guides plus the explorer-only places
+ * (rows whose headline is blank). Only the region explorer wants these.
+ */
+export const getAllDestinations = cache(() =>
+  fromTable<DestRow, Destination>("destinations", seedAllDestinations, mapDest),
+);
+
+/**
+ * Guides only: the rows with a headline. Everything that links to, lists or
+ * routes /destinations/<slug> reads this, so a place added in admin stays an
+ * explorer card until its Headline is filled in. See `isGuide`.
+ */
+export const getDestinations = cache(async () =>
+  (await getAllDestinations()).filter(isGuide),
 );
 export async function getDestinationBySlug(slug: string) {
   return (await getDestinations()).find((d) => d.slug === slug);
@@ -662,12 +676,15 @@ export const getSitemapRows = cache(
     try {
       const { data, error } = await sb
         .from(table)
-        .select("slug, updated_at")
+        .select(table === "destinations" ? "slug, updated_at, headline" : "slug, updated_at")
         .eq("published", true)
         .abortSignal(AbortSignal.timeout(QUERY_TIMEOUT_MS));
       if (error || !data?.length) return [];
-      return (data as { slug: string; updated_at: string | null }[]).map(
-        (r) => ({
+      type Row = { slug: string; updated_at: string | null; headline?: string | null };
+      return (data as unknown as Row[])
+        /* Explorer-only places (blank headline) have no page to list. */
+        .filter((r) => table !== "destinations" || (r.headline ?? "").trim() !== "")
+        .map((r) => ({
           slug: r.slug,
           updatedAt: r.updated_at ?? undefined,
         }),

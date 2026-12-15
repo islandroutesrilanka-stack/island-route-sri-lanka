@@ -60,7 +60,8 @@ export const entities: Record<string, EntityConfig> = {
     table: "destinations",
     title: "Destinations",
     singular: "destination",
-    description: "The places you take guests — each gets its own SEO page.",
+    description:
+      "Every place on /destinations. A place with a Headline gets its own guide page and sitemap entry; leave Headline blank to keep it as a region-explorer card only.",
     labelKey: "name",
     subKey: "region",
     orderBy: "sort",
@@ -69,7 +70,12 @@ export const entities: Record<string, EntityConfig> = {
       { key: "name", label: "Name", type: "text", required: true },
       { key: "slug", label: "URL slug", type: "text", required: true },
       { key: "region", label: "Region", type: "text" },
-      { key: "headline", label: "Headline", type: "text" },
+      {
+        key: "headline",
+        label: "Headline",
+        type: "text",
+        help: "Fill in to publish a guide page at /destinations/<slug>. Blank = explorer card only (no page, not in the sitemap).",
+      },
       { key: "description", label: "Description", type: "textarea" },
       { key: "best_for", label: "Best for (one per line)", type: "lines" },
       { key: "best_time", label: "Best time to visit", type: "text" },

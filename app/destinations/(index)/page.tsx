@@ -8,7 +8,8 @@ import {
 import EmptyState from "@/components/patterns/EmptyState";
 import RegionExplorer from "@/components/patterns/RegionExplorer";
 import ScrollToAnchor from "@/components/patterns/ScrollToAnchor";
-import { getDestinations, getSettings } from "@/lib/data";
+import { getAllDestinations, getDestinations, getSettings } from "@/lib/data";
+import { isGuide } from "@/lib/destinations";
 import { slotSrc } from "@/lib/media/slots";
 import { clampDesc } from "@/lib/seo";
 
@@ -83,7 +84,13 @@ export async function generateMetadata(): Promise<Metadata> {
   normal page rather than an empty one.
 */
 export default async function DestinationsPage() {
-  const [all, settings] = await Promise.all([getDestinations(), getSettings()]);
+  const [everyRow, settings] = await Promise.all([
+    getAllDestinations(),
+    getSettings(),
+  ]);
+  /* Guides fill the grid; every row (guides and explorer-only places) feeds
+     the region explorer, so a photo or note edited in admin shows there. */
+  const all = everyRow.filter(isGuide);
 
   /*
     Which guide leads, and why it is derived rather than "the first one".
@@ -157,11 +164,14 @@ export default async function DestinationsPage() {
           />
           <RegionExplorer
             className="section-body"
-            destinations={all.map((d) => ({
+            destinations={everyRow.map((d) => ({
               slug: d.slug,
               name: d.name,
               region: d.region,
               image: d.image,
+              description: d.description,
+              bestTime: d.bestTime,
+              guide: isGuide(d),
             }))}
           />
         </div>

@@ -17,7 +17,11 @@ import { destinationAsset } from "@/lib/media/registry";
 import { commonsPlaceAsset, type CommonsPlaceAsset } from "@/lib/media/commons";
 import { isLocationVerified } from "@/lib/media/types";
 import { regions } from "@/lib/regions";
-import { placeSlug, placesForRegion } from "@/lib/region-places";
+import {
+  placeSlug,
+  placesForRegion,
+  type RegionPlace,
+} from "@/lib/region-places";
 import { splitIfLong } from "@/lib/copy";
 
 /**
@@ -67,6 +71,11 @@ export type ExplorerDestination = {
   name: string;
   region: string;
   image: string;
+  /** Editable copy from admin; used on explorer-only place cards. */
+  description: string;
+  bestTime: string;
+  /** Has a headline, so /destinations/<slug> exists and the card links to it. */
+  guide: boolean;
 };
 
 /* Rotated so a panel of gradient placeholders reads as a designed set rather
@@ -171,9 +180,13 @@ export default function RegionExplorer({
   );
 
   const places = useMemo(() => placesForRegion(region), [region]);
-  const published = places.filter(
-    (p) => p.destinationSlug && bySlug.has(p.destinationSlug),
+  /* A place's row: its guide slug if it has one, otherwise its own slug —
+     the 22 explorer-only places are rows too, so admin can edit them. */
+  const rowFor = useCallback(
+    (p: RegionPlace) => bySlug.get(p.destinationSlug ?? placeSlug(p.name)),
+    [bySlug],
   );
+  const published = places.filter((p) => rowFor(p)?.guide);
 
   /*
     Resolve each card's photograph once, here, rather than inline in the map.
@@ -188,14 +201,24 @@ export default function RegionExplorer({
   const cards = useMemo(
     () =>
       places.map((p) => {
-        const d = p.destinationSlug ? bySlug.get(p.destinationSlug) : undefined;
-        const owned = d ? destinationAsset(d) : null;
+        const d = rowFor(p);
+        const owned = d?.image ? destinationAsset(d) : null;
         const commons = isLocationVerified(owned)
           ? null
           : commonsPlaceAsset(p.name);
+        /* A guide keeps its curated card line; a place card shows whatever
+           admin holds for it, falling back to lib/region-places.ts. */
+        const place: RegionPlace =
+          d && !d.guide
+            ? {
+                ...p,
+                note: d.description.trim() || p.note,
+                season: d.bestTime.trim() || p.season,
+              }
+            : p;
         return {
-          place: p,
-          href: d ? `/destinations/${d.slug}` : undefined,
+          place,
+          href: d?.guide ? `/destinations/${d.slug}` : undefined,
           asset: commons ?? owned,
           commons,
           /* Every place note is written the same way: what the place is,
@@ -203,10 +226,10 @@ export default function RegionExplorer({
              part; the second is the reward for the toggle below. Split at
              render — lib/region-places.ts keeps both sentences intact. A note
              that is already short comes back whole and gets no tip. */
-          note: splitIfLong(p.note),
+          note: splitIfLong(place.note),
         };
       }),
-    [places, bySlug],
+    [places, rowFor],
   );
 
   /* One switch for the whole panel, not eleven. The tips are a single kind of

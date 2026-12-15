@@ -1,4 +1,6 @@
-import { commonsPlaces } from "./media/commons";
+import { commonsPlaces, commonsPlaceAsset } from "./media/commons";
+import { regions } from "./regions";
+import { placeSlug, regionPlaces } from "./region-places";
 
 export type Destination = {
   slug: string;
@@ -134,3 +136,44 @@ export const destinations: Destination[] = [
 
 export const getDestination = (slug: string) =>
   destinations.find((d) => d.slug === slug);
+
+/**
+ * A destination is a *guide* — its own page at /destinations/<slug>, a grid
+ * card and a sitemap entry — only once it has a headline. Rows without one are
+ * explorer-only places: editable in admin (photo, copy, season), shown as cards
+ * in the region explorer, but never published as a thin page. Filling in the
+ * Headline in admin is the single switch that promotes a place to a guide.
+ */
+export const isGuide = (d: Pick<Destination, "headline">) =>
+  d.headline.trim() !== "";
+
+/**
+ * Every place in `regions[].places` that has no guide yet, as a destination
+ * record. This is the seed for those rows and the shape
+ * scripts/sync-destinations.mjs inserts into Supabase: copy from
+ * lib/region-places.ts, photograph from lib/media/commons.ts, headline blank.
+ */
+export const placeDestinations: Destination[] = regions.flatMap((r) =>
+  r.places
+    .filter((name) => !regionPlaces[name]?.destinationSlug)
+    .map((name) => {
+      const p = regionPlaces[name];
+      return {
+        slug: placeSlug(name),
+        name,
+        region: r.name,
+        headline: "",
+        description: p?.note ?? "",
+        bestFor: [],
+        bestTime: p?.season ?? "",
+        highlights: [],
+        image: commonsPlaceAsset(name)?.src ?? "",
+      };
+    }),
+);
+
+/** Guides and places together: the seed fallback for getAllDestinations(). */
+export const allDestinations: Destination[] = [
+  ...destinations,
+  ...placeDestinations,
+];
