@@ -16,19 +16,20 @@
  *    always present rather than being a fallback nobody maintains. Nothing here
  *    is available only by pointing at a shape.
  *
- * 3. Two layers, drawn as different kinds of mark. Regions are filled and
- *    warm; destinations are hollow and cool, and smaller. Every marker has a
- *    44px target, and a touch tap goes to the nearest marker centre rather
- *    than the topmost target, so close pins like Galle and Mirissa never
- *    steal each other's taps.
+ * 3. Every place in the region lists has a pin: 31 of them. The open
+ *    region's places are copper and named; the rest are small quiet dots.
+ *    Every pin has a 44px target, and a touch tap goes to the nearest pin
+ *    centre rather than the topmost target, so close pins like Galle and
+ *    Unawatuna never steal each other's taps. A tap on a name is that place.
  *
- * 4. On a phone a tap previews. Region pills, pins and place chips fill the
- *    preview card under the map, and its button goes there. With a mouse,
+ * 4. On a phone a tap previews. Region pills, pins, names and place chips fill
+ *    the preview card under the map, and its button goes there. With a mouse,
  *    hover previews and a click goes, as before.
  *
  * The coastline is real geometry, not a drawn approximation — see the note on
  * ISLAND_PATH below. It is still presented as an index to the regions rather
- * than as a navigational map: there are no borders, roads, scale or labels.
+ * than as a navigational map: there are no borders, roads or scale, and only
+ * the open region's places are named.
  */
 
 import Link from "next/link";
@@ -131,56 +132,69 @@ const JAFFNA_ISLANDS =
 const ISLAND_PATH = MAINLAND + MANNAR + DELFT + JAFFNA_ISLANDS;
 
 /**
- * Both marker tables are projected through the same Mercator as the coastline
- * and expressed as % of the container. Every point was checked against the
- * simplified mainland polygon by point-in-polygon, not by eye — with a 0.5
- * viewBox-unit tolerance for the coastal ones, because a coastline simplified
- * at ~1.3px cannot adjudicate whether a beach town is on the beach. Tangalle
- * and Mirissa both fall 0.02–0.03 units outside it, which at the widest render
- * is a twentieth of a pixel.
+ * Every place named in lib/regions, all 31, projected through the same
+ * Mercator as the coastline and expressed as % of the container. The nine
+ * that were pins before keep their checked positions; the rest come from their
+ * latitude and longitude through a fit to those nine (residuals under 0.5%).
+ * Each point was checked against the coastline by point-in-polygon, with a
+ * 0.5 viewBox-unit tolerance for the coastal ones, because a coastline
+ * simplified at ~1.3px cannot adjudicate whether a beach town is on the beach.
+ * Mannar is the town on Mannar island, so its point sits on the island.
  *
- * ---------------------------------------------------------------------------
- * Why the region anchors moved.
+ * Keyed by the place's name exactly as lib/regions spells it. A place added
+ * there with no entry here has no pin until someone projects it; it still has
+ * its chip in the card. A pin is a claim about where a thing is.
  *
- * Each one used to be a named town: cultural-triangle *was* Sigiriya,
- * hill-country *was* Nuwara Eliya, west-coast *was* Colombo, south-coast *was*
- * Galle. That was harmless while regions were the only layer. The moment
- * destinations went on the same map, four region dots and four destination
- * pins were coincident to 0.0px — the same coordinates twice, because they
- * were the same coordinates.
- *
- * So the anchors became what they always denoted: an area, not a place. Each
- * is now a real landmark elsewhere in its region, chosen for separation rather
- * than for fame, and each is at least 21px from the nearest destination pin on
- * a 128px phone map. The two closest markers anywhere on the map are now
- * Galle–Mirissa and Ella–Nuwara Eliya, which is simply where those towns are.
+ * `label` is where the name sits when the place's region is open:
+ * [dx, dy] in px from the pin, and which side of that point the text runs
+ * ("l" ends there, "r" starts there, "c" is centred on it). Labels further
+ * than a few px from their pin get a leader line. The offsets were laid out
+ * cluster by cluster (the hills, the south coast) so no two names in one
+ * region overlap or cover a pin, on a phone and on desktop. All stay inside
+ * the map box but one: the south coast pins sit 3-5px apart on a phone, so
+ * Mirissa's name hangs just below the shore, in the sea, in the band the
+ * legend's margin keeps clear for it.
  */
-const HOTSPOTS: Record<string, { x: number; y: number }> = {
-  north: { x: 16.6, y: 4.3 }, //             Jaffna
-  "cultural-triangle": { x: 33.5, y: 39 }, // Anuradhapura
-  "east-coast": { x: 91, y: 54.4 }, //        Batticaloa
-  "hill-country": { x: 37.7, y: 77.4 }, //    Adam's Peak
-  "west-coast": { x: 8.1, y: 67.2 }, //       Negombo
-  "wild-south": { x: 54.9, y: 86.1 }, //      Udawalawe
-  "south-coast": { x: 51, y: 97.4 }, //       Tangalle
-};
-
-/**
- * The nine destinations that have a position. Keyed by slug, so a tenth added
- * through the CMS simply has no pin until someone projects it — it still
- * reaches the detail panel, the region's place list and its own page. A pin is
- * a claim about where a thing is; guessing one would be a lie on a map.
- */
-const DESTINATION_PINS: Record<string, { x: number; y: number }> = {
-  sigiriya: { x: 49.4, y: 48.1 },
-  kandy: { x: 43.7, y: 65.1 },
-  ella: { x: 62.2, y: 75.9 },
-  "nuwara-eliya": { x: 50.7, y: 73.8 },
-  yala: { x: 82.5, y: 88.5 },
-  galle: { x: 25.3, y: 96.7 },
-  mirissa: { x: 35.9, y: 99.3 },
-  "arugam-bay": { x: 97.3, y: 76.6 },
-  colombo: { x: 9.3, y: 74.4 },
+type Align = "l" | "r" | "c";
+const PLACE_PINS: Record<string, { x: number; y: number; label: [number, number, Align] }> = {
+  // Cultural Triangle
+  Anuradhapura: { x: 33.9, y: 39.3, label: [0, -13, "c"] },
+  Habarana: { x: 48.9, y: 46.3, label: [6, -10, "r"] },
+  Sigiriya: { x: 49.4, y: 48.1, label: [-7, -4, "l"] },
+  Dambulla: { x: 44.6, y: 50.7, label: [-7, 5, "l"] },
+  Polonnaruwa: { x: 60.1, y: 48.7, label: [7, 2, "r"] },
+  // Hill Country
+  Kandy: { x: 43.7, y: 65.1, label: [-7, 0, "l"] },
+  "Nuwara Eliya": { x: 50.7, y: 73.8, label: [-8, -6, "l"] },
+  "Horton Plains": { x: 51.3, y: 77.6, label: [-12, 12, "l"] },
+  Ella: { x: 62.2, y: 75.9, label: [7, -5, "r"] },
+  Haputale: { x: 58.2, y: 78.4, label: [8, 14, "r"] },
+  // South Coast
+  Galle: { x: 25.3, y: 96.7, label: [-6, -1, "l"] },
+  Unawatuna: { x: 26.7, y: 97.6, label: [-2, -22, "c"] },
+  Weligama: { x: 34.7, y: 98.5, label: [14, -20, "r"] },
+  Mirissa: { x: 35.9, y: 99.3, label: [2, 12, "c"] },
+  Tangalle: { x: 51, y: 97.3, label: [7, 2, "r"] },
+  // The Wild South
+  Udawalawe: { x: 55.1, y: 85.9, label: [-7, -3, "l"] },
+  Yala: { x: 82.5, y: 88.5, label: [7, 0, "r"] },
+  Tissamaharama: { x: 72.9, y: 90.8, label: [-6, -4, "l"] },
+  Bundala: { x: 71.2, y: 92.9, label: [-7, 5, "l"] },
+  // East Coast
+  Trincomalee: { x: 69.7, y: 32.3, label: [-7, 0, "l"] },
+  Pasikuda: { x: 85.1, y: 49, label: [-7, 0, "l"] },
+  Batticaloa: { x: 91.3, y: 54.4, label: [-7, 2, "l"] },
+  "Arugam Bay": { x: 97.3, y: 76.6, label: [-7, 0, "l"] },
+  // West Coast & Colombo
+  Kalpitiya: { x: 4.8, y: 41.4, label: [7, 0, "r"] },
+  Negombo: { x: 8.2, y: 67.3, label: [7, 0, "r"] },
+  Colombo: { x: 9.3, y: 74.4, label: [7, 0, "r"] },
+  Bentota: { x: 15.4, y: 87.1, label: [7, 0, "r"] },
+  // The North
+  Jaffna: { x: 16.7, y: 4.9, label: [7, -2, "r"] },
+  Delft: { x: 1.7, y: 8.7, label: [7, 0, "r"] },
+  Mannar: { x: 10.6, y: 21.8, label: [7, 0, "r"] },
+  Wilpattu: { x: 16.2, y: 35.6, label: [7, 0, "r"] },
 };
 
 /**
@@ -195,19 +209,6 @@ type Selection =
 const selKey = (s: Selection) =>
   s.kind === "region" ? `r:${s.slug}` : `p:${s.name.toLowerCase()}`;
 
-/**
- * Scenic routes, in viewBox units: the pin percentages with y × 1.76. They
- * are the roads we drive most, drawn as soft curves between the hubs:
- * Colombo, Kandy and Sigiriya; Kandy into the hills, Nuwara Eliya to Ella and
- * on to Arugam Bay; Ella down to Yala, then west along the south coast through
- * Mirissa and Galle and back up to Colombo. Every control point was checked to
- * keep its curve on the land.
- */
-const ROUTES =
-  "M9.3 130.9Q24 118 43.7 114.6Q50 100 49.4 84.7" +
-  "M43.7 114.6Q49 122 50.7 129.9Q56 133 62.2 133.6Q80 131 97.3 134.8" +
-  "M62.2 133.6Q70 150 82.5 155.8Q62 166 35.9 174.8Q30 173.5 25.3 170.2Q17 152 9.3 130.9";
-
 /** The first sentence of a place note: the one-line highlight on the card. */
 const firstSentence = (s: string) => (s.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? s).trim();
 
@@ -215,9 +216,11 @@ type Marker = {
   key: string;
   x: number;
   y: number;
+  label: [number, number, Align];
+  name: string;
+  region: string;
   sel: Selection;
   href: string;
-  scroll: boolean;
 };
 
 export default function IslandMap({
@@ -237,8 +240,9 @@ export default function IslandMap({
    */
   hash?: string;
   /**
-   * The destination layer. Anything here with an entry in DESTINATION_PINS is
-   * drawn; a place whose name matches one links to its guide.
+   * The destinations with a guide of their own. Every listed place has a pin;
+   * a place whose name matches one of these links to its guide, the rest to
+   * their card in the region explorer.
    */
   destinations?: MapDestination[];
 } = {}) {
@@ -261,10 +265,15 @@ export default function IslandMap({
   */
   /* Read from the pointer that made the tap, not from a media query: a laptop
      with a touchscreen reports (hover: hover) yet is tapped with a finger. A
-     tap's pointerdown arrives before its mouseenter, focus and click. */
+     tap's pointerdown arrives before its mouseenter, focus and click. Its
+     position is kept too: Chrome moves the click a tap makes onto the centre
+     of the nearest link ("touch adjustment"), so only the pointerdown says
+     where the finger really was. */
   const pointer = useRef<string>("mouse");
+  const downAt = useRef<[number, number]>([0, 0]);
   const onPointerDownCapture = (e: React.PointerEvent) => {
     pointer.current = e.pointerType;
+    downAt.current = [e.clientX, e.clientY];
   };
   const isTap = (e: React.MouseEvent) => e.detail !== 0 && pointer.current !== "mouse";
 
@@ -318,69 +327,78 @@ export default function IslandMap({
       region.character
     : region.character;
 
-  const markers: Marker[] = [
-    ...destinations.flatMap((d) => {
-      const pos = DESTINATION_PINS[d.slug];
-      /* Placed by the region whose place list names it (lib/regions), not by
-         its CMS region label: the live labels are editorial ("Hill Capital",
-         "Deep South") and are shown on cards and in page titles, so they need
-         not match a map region's name. The label is the fallback. */
-      const lower = d.name.toLowerCase();
-      const r =
-        regions.find((x) => x.places.some((p) => p.toLowerCase() === lower)) ??
-        regions.find((x) => x.name === d.region);
-      if (!pos || !r) return [];
-      return [
-        {
-          key: `d-${d.slug}`,
-          ...pos,
-          sel: { kind: "place", region: r.slug, name: d.name } as Selection,
-          href: destinationHref(d.slug),
-          scroll: true,
-        },
-      ];
-    }),
-    ...regions.flatMap((r) => {
-      const pos = HOTSPOTS[r.slug];
-      if (!pos) return [];
-      return [
-        {
-          key: `r-${r.slug}`,
-          ...pos,
-          sel: { kind: "region", slug: r.slug } as Selection,
-          href: regionHref(r.slug),
-          scroll: !holdScroll,
-        },
-      ];
-    }),
-  ];
+  /* One marker per place in the region lists, in a fixed order. The open
+     region's pins are lifted by z-index, not by re-sorting: moving a link in
+     the DOM between mousedown and mouseup cancels the click, and hovering a
+     pin can open its region in that very moment. */
+  const markers: Marker[] = regions
+    .flatMap((r) =>
+      r.places.flatMap((name) => {
+        const pin = PLACE_PINS[name];
+        if (!pin) return [];
+        return [
+          {
+            key: `p-${placeSlug(name)}`,
+            ...pin,
+            name,
+            region: r.slug,
+            sel: { kind: "place", region: r.slug, name } as Selection,
+            href: placeHref(r.slug, name),
+          },
+        ];
+      }),
+    );
 
   /*
-    A tap goes to the nearest marker, not the topmost one. Every marker has a
-    44px target, and on a phone the targets for Galle and Mirissa, or Ella and
-    Nuwara Eliya, overlap. Rather than let paint order decide, a touch tap is
-    resolved to whichever marker centre is closest to the finger, so a tap
-    always lands on the place it was aimed at.
+    A pointer goes to the nearest marker, not the topmost one. Every marker has
+    a 44px target (32px with a mouse), and neighbouring targets overlap: Galle
+    and Unawatuna sit a few pixels apart, and so do the hill towns. Rather than
+    let paint order decide, hover, tap and click all resolve to whichever
+    marker centre is closest to the pointer, so they land where they're aimed.
   */
-  const onMarkerClick = (e: React.MouseEvent, m: Marker) => {
-    if (!isTap(e)) return; // mouse or keyboard: just follow the link
-    e.preventDefault();
-    let target = m;
+  const nearest = (m: Marker, x: number, y: number) => {
     const box = mapRef.current?.getBoundingClientRect();
-    if (box) {
-      let best = Infinity;
-      for (const c of markers) {
-        const dx = box.left + (c.x / 100) * box.width - e.clientX;
-        const dy = box.top + (c.y / 100) * box.height - e.clientY;
-        const dist = dx * dx + dy * dy;
-        if (dist < best) {
-          best = dist;
-          target = c;
-        }
+    if (!box) return m;
+    let target = m;
+    let best = Infinity;
+    for (const c of markers) {
+      const dx = box.left + (c.x / 100) * box.width - x;
+      const dy = box.top + (c.y / 100) * box.height - y;
+      const dist = dx * dx + dy * dy;
+      if (dist < best) {
+        best = dist;
+        target = c;
       }
     }
-    if (isSelected(target.sel)) router.push(target.href, { scroll: target.scroll });
-    else select(target.sel);
+    return target;
+  };
+  const onMarkerClick = (e: React.MouseEvent, m: Marker) => {
+    // keyboard (no pointer position) and modifier clicks keep the link as is
+    if (e.detail === 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const [x, y] = isTap(e) ? downAt.current : [e.clientX, e.clientY];
+    const target = nearest(m, x, y);
+    if (isTap(e)) {
+      e.preventDefault();
+      go(target);
+    } else if (target !== m) {
+      e.preventDefault();
+      router.push(target.href);
+    }
+  };
+  const onMarkerHover = (e: React.PointerEvent, m: Marker) => {
+    if (e.pointerType !== "mouse") return;
+    const target = nearest(m, e.clientX, e.clientY);
+    if (!isSelected(target.sel)) preview(target.sel);
+  };
+  /* A tap on a name label means that place: no snapping. */
+  const onLabelClick = (e: React.MouseEvent, m: Marker) => {
+    if (!isTap(e)) return;
+    e.preventDefault();
+    go(m);
+  };
+  const go = (m: Marker) => {
+    if (isSelected(m.sel)) router.push(m.href);
+    else select(m.sel);
   };
 
   /* Keep the selected region's pill in view, scrolling only the pill row. */
@@ -491,111 +509,102 @@ export default function IslandMap({
               strokeLinejoin="round"
               vectorEffect="non-scaling-stroke"
             />
-            {/* Scenic routes: fine copper dashes drifting slowly along the
-                roads. The offset period (-24) is a multiple of the dash period
-                (3), so the loop has no seam. */}
-            <path
-              d={ROUTES}
-              fill="none"
-              className="map-route stroke-copper-light/60"
-              strokeWidth={0.55}
-              strokeDasharray="1.6 1.4"
-              strokeLinecap="round"
-            />
           </svg>
 
           {markers.map((m) => {
-            const isRegion = m.sel.kind === "region";
             const on = isSelected(m.sel);
-            const inRegion =
-              m.sel.kind === "region" ? m.sel.slug === region.slug : m.sel.region === region.slug;
-            const name = isRegion
-              ? regions.find((r) => r.slug === (m.sel as { slug: string }).slug)!.name
-              : (m.sel as { name: string }).name;
-
-            let dot: string;
-            if (isRegion) {
-              dot = on
-                ? "h-3.5 w-3.5 bg-copper-light ring-2 ring-deep"
-                : inRegion
-                  ? "h-3 w-3 bg-copper-light/80 ring-2 ring-deep"
-                  : "h-2 w-2 bg-sand/70 ring-2 ring-deep group-hover/m:h-3 group-hover/m:w-3 group-hover/m:bg-copper-light";
-            } else {
-              dot = on
-                ? "h-3 w-3 border-2 border-sand bg-copper-light"
-                : inRegion
-                  ? "h-2.5 w-2.5 border-[1.5px] border-copper-light bg-copper-light/25 group-hover/m:bg-copper-light/60"
-                  : "h-[7px] w-[7px] border border-mist/75 group-hover/m:h-2.5 group-hover/m:w-2.5 group-hover/m:border-mist group-hover/m:bg-mist/40";
-            }
-
+            const inRegion = m.region === region.slug;
+            const dot = on
+              ? "h-3 w-3 border-2 border-sand bg-copper-light"
+              : inRegion
+                ? "h-2.5 w-2.5 border-[1.5px] border-copper-light bg-copper-light/30 group-hover/m:bg-copper-light/70"
+                : "h-1.5 w-1.5 bg-mist/55 group-hover/m:h-2.5 group-hover/m:w-2.5 group-hover/m:bg-mist";
             return (
               <Link
                 key={m.key}
                 href={m.href}
-                scroll={m.scroll}
                 onClick={(e) => onMarkerClick(e, m)}
-                onMouseEnter={() => preview(m.sel)}
+                onPointerMove={(e) => onMarkerHover(e, m)}
                 onFocus={() => preview(m.sel)}
                 aria-current={on ? "true" : undefined}
-                title={isRegion ? `${name}: show its journeys` : `${name}: open the guide`}
-                className={`group/m absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full outline-offset-0 ${
-                  isRegion ? "" : "lg:h-8 lg:w-8"
-                } ${on ? "z-20" : isRegion ? "z-10" : ""}`}
+                title={`${m.name}: ${byName.has(m.name.toLowerCase()) ? "open the guide" : "read about it"}`}
+                className={`group/m absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full outline-offset-0 lg:h-8 lg:w-8 ${
+                  on ? "z-30" : inRegion ? "z-20" : "z-10"
+                }`}
                 style={{ left: `${m.x}%`, top: `${m.y}%` }}
               >
-                <span className="sr-only">{name}</span>
+                <span className="sr-only">{m.name}</span>
                 {on && pulse}
                 <span
                   aria-hidden
                   className={`relative block rounded-full transition-all duration-300 ${dot}`}
                 />
-                {/* The name above the pin on hover or focus, desktop only:
-                    on a phone the preview card names whatever was tapped. */}
-                {!isRegion && (
-                  <span
-                    aria-hidden
-                    className={`pointer-events-none absolute bottom-full left-1/2 mb-0.5 hidden -translate-x-1/2 whitespace-nowrap bg-deep/90 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.12em] text-sand transition-opacity duration-200 lg:block ${
-                      on ? "opacity-100" : "opacity-0 group-hover/m:opacity-100"
-                    }`}
-                  >
-                    {name}
-                  </span>
-                )}
               </Link>
             );
           })}
+
+          {/* Names for the open region's places, above every pin. Each label
+              is its own link to the same place, so a tap on a name means that
+              place rather than whichever pin is nearest. A leader line joins a
+              name set away from a crowded pin. Hidden from assistive tech: the
+              pin link and the chip already name the place. */}
+          {markers
+            .filter((m) => m.region === region.slug)
+            .map((m) => {
+              const on = isSelected(m.sel);
+              const [dx, dy, align] = m.label;
+              const len = Math.hypot(dx, dy);
+              const shift = align === "l" ? "-100%" : align === "c" ? "-50%" : "0%";
+              return (
+                <div
+                  key={`l-${m.key}`}
+                  className="map-label-in pointer-events-none absolute z-40"
+                  style={{ left: `${m.x}%`, top: `${m.y}%` }}
+                >
+                  {len > 10 && (
+                    <span
+                      aria-hidden
+                      className="absolute left-0 top-0 h-px origin-left bg-copper-light/55"
+                      style={{
+                        width: len - 4,
+                        transform: `rotate(${Math.atan2(dy, dx)}rad) translateX(3px)`,
+                      }}
+                    />
+                  )}
+                  <Link
+                    href={m.href}
+                    tabIndex={-1}
+                    aria-hidden
+                    data-map-label={m.name}
+                    onClick={(e) => onLabelClick(e, m)}
+                    onMouseEnter={() => preview(m.sel)}
+                    className={`pointer-events-auto absolute left-0 top-0 whitespace-nowrap px-1 py-px text-[8px] uppercase leading-[1.3] tracking-[0.08em] transition-colors duration-300 lg:text-[9px] ${
+                      on
+                        ? "bg-copper-light text-deep"
+                        : "bg-deep/80 text-sand hover:text-copper-light"
+                    }`}
+                    style={{ transform: `translate(${dx}px, ${dy}px) translate(${shift}, -50%)` }}
+                  >
+                    {m.name}
+                  </Link>
+                </div>
+              );
+            })}
         </div>
 
-        {destinations.length > 0 && (
-          <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[10px] uppercase tracking-[0.14em] text-sand/60 sm:text-[11px]">
-            <li className="flex items-center gap-2">
-              <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-sand/70" />
-              Regions
-            </li>
-            <li className="flex items-center gap-2">
-              <span
-                aria-hidden
-                className="h-[7px] w-[7px] shrink-0 rounded-full border border-mist/75"
-              />
-              Destinations
-            </li>
-            <li className="flex items-center gap-2">
-              <svg aria-hidden width="18" height="4" className="shrink-0">
-                <line
-                  x1="1"
-                  y1="2"
-                  x2="17"
-                  y2="2"
-                  className="stroke-copper-light/70"
-                  strokeWidth="1.5"
-                  strokeDasharray="3 2.5"
-                  strokeLinecap="round"
-                />
-              </svg>
-              Scenic routes
-            </li>
-          </ul>
-        )}
+        <ul className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[10px] uppercase tracking-[0.14em] text-sand/60 sm:text-[11px]">
+          <li className="flex items-center gap-2">
+            <span
+              aria-hidden
+              className="h-2.5 w-2.5 shrink-0 rounded-full border-[1.5px] border-copper-light bg-copper-light/30"
+            />
+            {region.name}
+          </li>
+          <li className="flex items-center gap-2">
+            <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-mist/55" />
+            Other places
+          </li>
+        </ul>
       </div>
 
       {/* ------------------------------ Preview card ------------------------------
