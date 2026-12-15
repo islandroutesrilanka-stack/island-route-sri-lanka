@@ -209,7 +209,10 @@ body {
 }
 
 /* Mobile contact stack (components/WhatsAppFloat.tsx). Each disc pops in
-   once, staggered; WhatsApp then sends out a single ripple. Nothing loops. */
+   once, staggered, then keeps sending out a soft glow ring in its own colour
+   (set inline), offset per disc so they take turns rather than flash at once.
+   Only transform and opacity animate, and the ring is clipped to no layout
+   box, so it never widens the page. */
 @keyframes contact-pop {
   0% { opacity: 0; transform: translateY(14px) scale(0.6); }
   70% { opacity: 1; transform: translateY(-2px) scale(1.06); }
@@ -218,18 +221,20 @@ body {
 .contact-pop {
   animation: contact-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-@keyframes contact-ripple {
-  0% { opacity: 0.55; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.75); }
+@keyframes contact-ping {
+  0% { opacity: 0.7; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(1.55); }
 }
-.contact-ripple {
+.contact-ping {
   position: absolute;
   inset: 0;
   border-radius: 9999px;
-  background: rgba(37, 211, 102, 0.45);
   pointer-events: none;
   opacity: 0;
-  animation: contact-ripple 1.1s ease-out 1.9s 1 both;
+  animation: contact-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite backwards;
+}
+[data-nav-open] .contact-ping {
+  display: none;
 }
 
 /*
