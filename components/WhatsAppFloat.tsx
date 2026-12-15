@@ -1,3 +1,4 @@
+import { Instagram, Phone } from "lucide-react";
 import { WhatsAppMark } from "@/components/icons";
 import { waLink, defaultWaMessage, site } from "@/lib/site";
 
@@ -16,72 +17,97 @@ import { waLink, defaultWaMessage, site } from "@/lib/site";
  *
  * From `md` up it opens into a pill that shows the number, so a desktop
  * visitor who would rather type it into their phone than click can read it.
- * Below `md` the disc gives way to an edge tab (MobileWhatsAppTab below).
+ * Below `md` it gives way to a stack of contact buttons (MobileContactStack).
  */
 export default function WhatsAppFloat() {
   return (
     <>
-      <MobileWhatsAppTab />
+      <MobileContactStack />
       <DesktopWhatsAppButton />
     </>
   );
 }
 
 /**
- * Phones: a slim vertical tab on the right edge, a little below centre.
+ * Phones: a stack of three round contact buttons, bottom right — Instagram,
+ * call, WhatsApp — each a solid disc with a white rim and a soft halo in its
+ * own colour. WhatsApp sits at the bottom, under the thumb.
  *
- * It replaced a sticky two-button bar along the bottom of the screen, which
- * cost every page 64px of height and sat over the content's own bottom CTAs.
- * Clear of the header at the top and of the cookie banner and page CTAs at
- * the bottom, it takes 40px of width at the edge of the gutter instead.
+ * Motion is one-off, never a loop: the discs pop in one after another once
+ * the page has settled, WhatsApp sends out a single ripple when it lands, and
+ * each disc lifts on hover and dips on press. Reduced-motion users get the
+ * still buttons (the global rule in globals.css cuts the animations).
  *
- * - The tab is flush with the screen edge, so it adds nothing to the page's
- *   scroll width. In landscape on a notched phone it moves inside the
- *   safe area.
- * - The tap target is 40 x 136px, so it clears the 44px minimum on one axis
- *   with room to spare.
- * - It stays under the header (z-50), the cookie banner (z-50) and the
- *   gallery lightbox (z-60). It hides while the mobile menu is open
- *   (`[data-nav-open]` in globals.css), because the menu has its own
- *   WhatsApp button.
+ * - 52px discs clear the 44px tap-target minimum. The stack is 12px from the
+ *   edge and inside the safe area, so it adds nothing to the scroll width.
+ * - The cookie banner already stops 92px short of the right edge on phones,
+ *   so the two never overlap.
+ * - It stays under the header (z-50) and the gallery lightbox (z-60), and
+ *   hides while the mobile menu is open (`[data-nav-open]`), which has its
+ *   own WhatsApp button.
  *
- * The entrance slides the wrapper in from the edge and the anchor owns the
- * fade, for the same reason as the desktop button: an animation holding
- * `opacity` on an element outranks the nav-open rule.
+ * Each pop-in lives on a wrapper and each anchor owns its fade, because an
+ * animation holding `opacity` on an element outranks the nav-open rule.
  */
-function MobileWhatsAppTab() {
+const contactButtons = [
+  {
+    key: "instagram",
+    href: site.instagram,
+    label: `Island Route on Instagram, @${site.instagramHandle}`,
+    external: true,
+    disc: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fd5949_45%,#d6249f_60%,#285AEB_90%)] text-white",
+    halo: "shadow-[0_0_0_5px_rgba(214,36,159,0.22),0_8px_18px_rgba(214,36,159,0.30)]",
+    icon: <Instagram size={24} strokeWidth={2.1} aria-hidden />,
+  },
+  {
+    key: "call",
+    href: `tel:${site.phoneE164}`,
+    label: `Call us, ${site.phoneDisplay}`,
+    external: false,
+    disc: "bg-[#0F4C5C] text-white",
+    halo: "shadow-[0_0_0_5px_rgba(15,76,92,0.24),0_8px_18px_rgba(15,76,92,0.32)]",
+    icon: <Phone size={22} strokeWidth={2.1} aria-hidden />,
+  },
+  {
+    key: "whatsapp",
+    href: waLink(`${defaultWaMessage} Could you send me a quote?\n\nArrival date:\nGuests:\nPlaces to visit:`),
+    label: `Chat with us on WhatsApp, ${site.whatsappDisplay}`,
+    external: true,
+    disc: "bg-[#25D366] text-[#05301C]",
+    halo: "shadow-[0_0_0_5px_rgba(37,211,102,0.26),0_8px_18px_rgba(37,211,102,0.35)]",
+    icon: <WhatsAppMark size={28} />,
+  },
+] as const;
+
+function MobileContactStack() {
   return (
     <div
-      style={{ right: "env(safe-area-inset-right, 0px)" }}
-      className="edge-tab-in fixed top-[56%] z-40 -translate-y-1/2 md:hidden"
+      style={{
+        right: "max(0.75rem, env(safe-area-inset-right))",
+        bottom: "max(1rem, env(safe-area-inset-bottom))",
+      }}
+      className="fixed z-40 flex flex-col items-center gap-3.5 md:hidden"
+      data-wa-source="mobile-stack"
     >
-      <a
-        href={waLink(`${defaultWaMessage} Could you send me a quote?\n\nArrival date:\nGuests:\nPlaces to visit:`)}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Chat with us on WhatsApp, ${site.whatsappDisplay}`}
-        data-wa-source="mobile-tab"
-        data-wa-float
-        className="flex w-10 flex-col items-center gap-2 rounded-l-xl bg-[#25D366] pb-3.5 pt-3 text-[#05301C] shadow-[-4px_6px_18px_rgba(5,48,28,0.28)] ring-1 ring-[#05301C]/15 transition-[opacity,visibility,background-color] duration-200 ease-out active:bg-[#1fbd5a]"
-      >
-        {/*
-          A still badge, not a ping: a deep-green disc carries the mark in
-          WhatsApp green, framed by a hairline cream ring. 30px plus the 1.5px
-          ring stays well inside the 40px tab, and nothing here animates.
-        */}
-        <span
-          aria-hidden
-          className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-[#05301C] text-[#25D366] shadow-[0_1px_3px_rgba(5,48,28,0.35)] ring-[1.5px] ring-[#F7F2E8]/90"
+      {contactButtons.map((b, i) => (
+        <div
+          key={b.key}
+          className="contact-pop relative"
+          style={{ animationDelay: `${1.1 + i * 0.12}s` }}
         >
-          <WhatsAppMark size={19} />
-        </span>
-        <span
-          aria-hidden
-          className="rotate-180 text-[12.5px] font-semibold uppercase leading-none tracking-[0.14em] [writing-mode:vertical-rl]"
-        >
-          WhatsApp
-        </span>
-      </a>
+          {b.key === "whatsapp" && <span aria-hidden className="contact-ripple" />}
+          <a
+            href={b.href}
+            {...(b.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            aria-label={b.label}
+            data-wa-source={b.key === "whatsapp" ? "mobile-stack:whatsapp" : undefined}
+            data-wa-float
+            className={`relative flex h-[52px] w-[52px] items-center justify-center rounded-full border-[2.5px] border-white ${b.disc} ${b.halo} transition-[transform,opacity,visibility,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.06] active:scale-[0.92]`}
+          >
+            {b.icon}
+          </a>
+        </div>
+      ))}
     </div>
   );
 }
