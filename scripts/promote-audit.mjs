@@ -107,6 +107,31 @@ try {
 } catch (e) { bad(`fetch failed: ${e.message}`); }
 console.log();
 
+/* ── AI search: llms.txt, llms-full.txt, robots.txt ───────────────────── */
+for (const p of ["/llms.txt", "/llms-full.txt"]) {
+  console.log(`■ ${p}`);
+  try {
+    const res = await fetch(BASE + p);
+    const body = await res.text();
+    if (res.status !== 200) { bad(`HTTP ${res.status}`); continue; }
+    /^text\/plain/.test(res.headers.get("content-type") || "") ? ok("served as text/plain") : warn(`content-type ${res.headers.get("content-type")}`);
+    const missing = rates.filter((r) => !body.includes(usd(r.day)) || !body.includes(usd(r.week)));
+    missing.length ? bad(`rate or 7-day total missing: ${missing.map((r) => r.label).join(", ")}`) : ok("every rate and 7-day total present");
+    const stale = [...RETIRED, ...PAGE_RETIRED].map((rx) => body.match(rx)?.[0]).filter(Boolean);
+    stale.length ? bad(`retired wording: ${[...new Set(stale)].join(", ")}`) : ok("no retired prices / vehicles");
+  } catch (e) { bad(`fetch failed: ${e.message}`); }
+}
+console.log("■ robots.txt");
+try {
+  const robots = await (await fetch(`${BASE}/robots.txt`)).text();
+  const AI_BOTS = ["OAI-SearchBot", "GPTBot", "ChatGPT-User", "PerplexityBot", "Google-Extended", "ClaudeBot", "Bingbot"];
+  const unnamed = AI_BOTS.filter((b) => !new RegExp(`^User-Agent:\\s*${b}\\s*$`, "im").test(robots));
+  unnamed.length ? bad(`AI crawlers not named: ${unnamed.join(", ")}`) : ok("names every AI crawler");
+  /^Disallow:\s*\/admin\b/im.test(robots) && /^Disallow:\s*\/review/im.test(robots) ? ok("/admin and /review disallowed") : bad("/admin or /review not disallowed");
+  /^Disallow:\s*\/\s*$/im.test(robots) ? bad("a group disallows the whole site") : ok("no group blocks the whole site");
+} catch (e) { bad(`fetch failed: ${e.message}`); }
+console.log();
+
 /* ── marketing kit ────────────────────────────────────────────────────── */
 console.log("■ MARKETING_KIT.md");
 const kit = fs.readFileSync("MARKETING_KIT.md", "utf8");

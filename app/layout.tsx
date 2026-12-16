@@ -7,7 +7,8 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import WhatsAppTracker from "@/components/WhatsAppTracker";
 import MetaPixel from "@/components/MetaPixel";
 import CookieConsent from "@/components/CookieConsent";
-import { siteUrl, socialProfiles } from "@/lib/site";
+import { siteUrl } from "@/lib/site";
+import { businessJsonLd } from "@/lib/business-schema";
 import { ogDefault } from "@/lib/images";
 import { getSettings } from "@/lib/data";
 
@@ -204,26 +205,10 @@ export default async function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   const s = await getSettings();
 
-  // Structured data for Google — driven by the admin Site & SEO settings.
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "TravelAgency",
-    name: s.siteName,
-    description: s.seoDescription,
-    url: siteUrl,
-    logo: `${siteUrl}/logo.png`,
-    image: `${siteUrl}/icon-512.png`,
-    telephone: s.phoneE164,
-    email: s.email,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: s.address,
-      addressCountry: "LK",
-    },
-    areaServed: "Sri Lanka",
-    priceRange: "$$",
-    sameAs: socialProfiles.map((p) => p.href),
-  };
+  // Structured data for search engines and AI assistants: the business,
+  // its vehicle catalogue (rates from lib/pricing.ts) and the website node.
+  // Contact details stay driven by the admin Site & SEO settings.
+  const jsonLd = businessJsonLd(s);
 
   return (
     <html

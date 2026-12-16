@@ -14,6 +14,7 @@
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { site, waLink } from "@/lib/site";
+import { ORG_ID } from "@/lib/business-schema";
 
 /** One JSON-LD graph per page — schema.org reads @graph as sibling nodes. */
 export function JsonLd({ graph }: { graph: Record<string, unknown>[] }) {
@@ -171,6 +172,7 @@ export function breadcrumb(siteUrl: string, name: string, path: string) {
 export function provider(siteUrl: string) {
   return {
     "@type": "TravelAgency",
+    "@id": ORG_ID,
     name: site.name,
     url: siteUrl,
     logo: `${siteUrl}/logo.png`,

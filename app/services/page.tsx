@@ -32,6 +32,8 @@ import { clampDesc } from "@/lib/seo";
 import WhyBookDirect from "@/components/patterns/WhyBookDirect";
 import InclusionsStrip from "@/components/patterns/InclusionsStrip";
 import ItineraryHighlights from "@/components/patterns/ItineraryHighlights";
+import FaqPreview from "@/components/patterns/FaqPreview";
+import { SERVICES_FAQS } from "@/lib/faqs";
 import PackageCards from "@/components/patterns/PackageCards";
 
 export const revalidate = 60;
@@ -360,6 +362,10 @@ export default async function ServicesPage() {
       )}
 
       <ItineraryHighlights source="itinerary:services" />
+
+      {/* Visible Q&A plus FAQPage schema: the cost and inclusion questions
+          travellers put to search and AI assistants. */}
+      <FaqPreview faqs={SERVICES_FAQS} />
 
       <CTABand />
     </>

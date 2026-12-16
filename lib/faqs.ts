@@ -26,6 +26,8 @@
  * guessing at them would be worse than leaving them out.
  */
 
+import { dayRates, money, rateBasis, transportInclusions } from "@/lib/pricing";
+
 export type Faq = { q: string; a: string };
 
 export type FaqGroup = {
@@ -134,6 +136,39 @@ export const ALL_FAQS: Faq[] = FAQ_GROUPS.flatMap((g) => g.faqs);
  * /book and /faq can never show two versions of the same answer.
  */
 export const HOMEPAGE_FAQS: Faq[] = [pricing, howFarAhead, plansChange];
+
+/* --------------------------- /services ------------------------------------ */
+
+/*
+  The three questions travellers ask an AI assistant or a search box before
+  they ever reach a booking page, worded the way they ask them. Answers are
+  composed from lib/pricing.ts rather than typed out, so a rate change can't
+  leave a stale figure in the FAQPage schema.
+*/
+
+const rateList = dayRates
+  .map((r) => `${money(r.usdPerDay)} a day for the ${r.label} (${r.model}, ${r.pax})`)
+  .join("; ");
+
+const driverCost: Faq = {
+  q: "How much does a private driver cost in Sri Lanka?",
+  a: `With Island Route, a private vehicle and English-speaking chauffeur-guide costs ${rateList}. Every rate is ${rateBasis}, so a 7-day trip in the ${dayRates[0].short} is ${money(dayRates[0].usdPerDay * 7)} for the vehicle however many of you are in it. Fuel or charging, tolls, parking and the driver's own meals and accommodation are already included. The mini coach and the 4×4 safari jeep are quoted per route.`,
+};
+
+const chauffeurIncluded: Faq = {
+  q: "What is included in a private chauffeur hire in Sri Lanka?",
+  a: `${transportInclusions
+    .slice(0, 4)
+    .join("; ")}. Nothing is added at the end of the trip. What the day rate does not cover is your own accommodation, your meals and entrance tickets to the places you visit. We book hotels only if you ask us to.`,
+};
+
+const customTrip: Faq = {
+  q: "Can we customise a multi-day Sri Lanka tour, a safari or a surf trip?",
+  a: "Yes, and most trips are built that way. Send us the places you want to see and roughly how long you have, and we plan the route around them at the same day rate, whether it is a single airport transfer, a day trip from the South Coast or two weeks around the island. For surf trips the high-roof tour van takes up to 8 guests with surfboards inside. For safaris we drive you to Yala, Udawalawe or Minneriya and can arrange the 4×4 jeep for the game drive, quoted per route. Message us on WhatsApp and we usually reply within hours with a route and a price.",
+};
+
+/** The FAQ block on /services: the cost and inclusion questions, then customising. */
+export const SERVICES_FAQS: Faq[] = [driverCost, chauffeurIncluded, perVehicle, customTrip, airport];
 
 /**
  * ── Questions we are NOT answering yet, and why ────────────────────────────
