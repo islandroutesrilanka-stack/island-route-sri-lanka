@@ -18,6 +18,10 @@ export default function WhatsAppTracker() {
       const target = e.target as Element | null;
       const a = target?.closest?.('a[href*="wa.me/"], a[href*="api.whatsapp.com/"]') as HTMLAnchorElement | null;
       if (!a) return;
+      /* The planner replying to a guest from /admin is not a guest contacting
+         us: counting it would book a GA4 conversion and a Meta Contact event
+         for every reply sent from the booking page or the reply helper. */
+      if (window.location.pathname.startsWith("/admin")) return;
       const source =
         a.dataset.waSource ||
         a.closest<HTMLElement>("[data-wa-source]")?.dataset.waSource ||

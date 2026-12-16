@@ -10,6 +10,7 @@ import { getBrowserSupabase } from "@/lib/supabase/client";
 import {
   BOOKING_STATUSES, statusStyles, fmtDate, type BookingRow,
 } from "@/lib/booking-ui";
+import { triage } from "@/lib/whatsapp-triage";
 
 type Option = { id: string; name: string };
 
@@ -124,6 +125,24 @@ export default function BookingDetail() {
   };
 
   const waNumber = b.phone?.replace(/[^\d]/g, "");
+  /* A first reply drafted from what the form already told us, so the planner
+     opens WhatsApp with the gaps asked about and nothing re-asked. No price,
+     no confirmation (lib/whatsapp-triage.ts); the planner edits and sends. */
+  const draft = waNumber
+    ? triage(
+        [
+          b.travel_date &&
+            `arriving ${new Date(b.travel_date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`,
+          b.travellers && (/^\d+$/.test(b.travellers.trim()) ? `${b.travellers} guests` : b.travellers),
+          b.tour_title,
+          b.service,
+          b.message,
+        ]
+          .filter(Boolean)
+          .join(". "),
+        { name: b.name, via: "form" },
+      ).draft.text
+    : "";
 
   return (
     <div className="max-w-4xl">
@@ -151,6 +170,17 @@ export default function BookingDetail() {
               className="inline-flex items-center gap-2 bg-wa px-4 py-2.5 text-[12px] uppercase tracking-[0.12em] text-white hover:bg-wa-dark transition-colors"
             >
               <MessageCircle size={14} /> WhatsApp
+            </a>
+          )}
+          {waNumber && (
+            <a
+              href={`https://wa.me/${waNumber}?text=${encodeURIComponent(draft)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Opens WhatsApp with a first reply typed in, asking only for what the enquiry is missing. Check it before you send."
+              className="inline-flex items-center gap-2 border border-wa px-4 py-2.5 text-[12px] uppercase tracking-[0.12em] text-wa-dark hover:bg-wa hover:text-white transition-colors"
+            >
+              <MessageCircle size={14} /> Draft reply
             </a>
           )}
           <a

@@ -389,6 +389,32 @@ Format for all: 9:16, 15–30 s, captions burned in, trending audio at low volum
 
 Save these as **WhatsApp Business → Quick replies** (shortcut in brackets). Replace `{CURLY}` fields before sending. `{PRICE}` comes from your own transfer rate sheet. The site doesn't publish per-route transfer fares, so these templates don't either.
 
+### 4.0 WhatsApp Business app setup (free, no code)
+
+Set these once in **WhatsApp Business → Settings → Business tools**. None of them quote a price or confirm anything.
+
+**Greeting message** (Settings → Business tools → Greeting message, "send to new chats"):
+```
+Hi! 👋 Thanks for messaging Island Route Sri Lanka, private car & driver across the island.
+
+To send you an exact price, tell us:
+1️⃣ Arrival date (and flight, if it's an airport run)
+2️⃣ Number of guests (+ surfboards or big luggage)
+3️⃣ Where you'd like to go, and for how many days
+
+A planner replies personally, usually within a few hours.
+```
+
+**Away message** (Settings → Business tools → Away message, "outside of business hours", using the hours you set in the business profile):
+```
+Thanks for your message! 🌙 It's night-time in Sri Lanka, so we'll reply personally first thing in the morning. Send your dates, guests and route and we'll have a quote ready for you.
+```
+
+**Labels** (Chats → long-press → Label), one per stage so nothing gets lost:
+- 🟢 New enquiry · 🟡 Quote sent · 🔵 Booked · ⚪ Follow up · 🔴 Lost
+
+**Draft replies.** For a long first message, paste it into **/admin/whatsapp** ("WhatsApp replies"): it picks out the date, guests and places and drafts a reply asking only for what's missing, with no price and no confirmation. Website enquiries have a **Draft reply** button on their booking page.
+
 ### 4.1 First reply, any enquiry  `/hi`
 ```
 Hi {NAME}! 👋 Thanks for messaging Island Route Sri Lanka.
