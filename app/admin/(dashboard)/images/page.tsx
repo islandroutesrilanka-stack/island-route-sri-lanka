@@ -104,6 +104,7 @@ const TABS: { id: Tab; label: string }[] = [
 const LEGACY: Record<string, Tab> = {
   homepage: "home",
   banners: "site",
+  enquiry: "book",
   fleet: "about",
 };
 
@@ -120,8 +121,10 @@ const INTRO: Record<Tab, string> = {
     "The banner, and one photo per destination for its card and the top of its own page.",
   experiences:
     "The banner and the photo for each experience category (its card on /experiences and the top of its own page).",
+  book:
+    "The hero photo behind “Tell us your dream. We’ll route it.” at the top of the Plan your journey (enquiry) page.",
   site:
-    "Photos that are not one page’s: the closing band at the foot of every page, and the banners of Journal, Gallery and Enquiry.",
+    "Photos that are not one page’s: the closing band at the foot of every page, and the banners of Journal and Gallery.",
   gallery:
     "Replace any photo on the Gallery page. Captions, categories and new photos are added in Content → Gallery.",
 };
@@ -235,6 +238,7 @@ export default function AdminImagesPage() {
             </>
           )}
           {tab === "experiences" && <PageSlots page="experiences" />}
+          {tab === "book" && <PageSlots page="book" />}
           {tab === "site" && <PageSlots page="site" />}
           {tab === "gallery" && <RecordImages config={GALLERY} />}
         </div>

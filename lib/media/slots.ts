@@ -76,6 +76,7 @@ export type SitePageId =
   | "tours"
   | "destinations"
   | "experiences"
+  | "book"
   | "site";
 
 export const SITE_PAGES: { id: SitePageId; label: string; path: string }[] = [
@@ -85,6 +86,7 @@ export const SITE_PAGES: { id: SitePageId; label: string; path: string }[] = [
   { id: "tours", label: "Journeys", path: "/tours" },
   { id: "destinations", label: "Destinations", path: "/destinations" },
   { id: "experiences", label: "Experiences", path: "/experiences" },
+  { id: "book", label: "Plan your journey", path: "/book" },
   { id: "site", label: "Site-wide", path: "/" },
 ];
 
@@ -175,11 +177,11 @@ const headerSlots: ImageSlot[] = [
   },
   {
     key: "header-book",
-    label: "Enquiry header",
-    group: "Page headers",
-    help: "Behind the title on /book.",
+    label: "Plan your journey hero",
+    group: "Plan your journey · hero",
+    help: "Behind “Tell us your dream. We’ll route it.” at the top of /book, the enquiry page.",
     ...WIDE,
-    pages: ["site"],
+    pages: ["book"],
     fallback: media.arugamBayEvening,
   },
 ];
