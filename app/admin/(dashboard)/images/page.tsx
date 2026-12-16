@@ -1,24 +1,29 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ExternalLink } from "lucide-react";
 import BannerSlots from "@/components/admin/images/BannerSlots";
 import SlideshowEditor from "@/components/admin/images/SlideshowEditor";
 import RecordImages, { type RecordImagesConfig } from "@/components/admin/images/RecordImages";
-import { PACKAGE_SLOT_GROUP } from "@/lib/media/slots";
-
-const PACKAGE_GROUPS = [PACKAGE_SLOT_GROUP];
+import { SITE_PAGES, slotsForPage, type SitePageId } from "@/lib/media/slots";
 
 /**
- * Admin → Image manager.
+ * Admin → Photos: the site's media manager.
  *
- * Every photograph on the site in one place, one tab per kind:
+ * Every photograph on the site in one place, one tab per public page, so the
+ * question "how do I change that picture on About?" has one obvious answer.
+ * Underneath, a photo is one of three kinds and each is stored where it was:
  *
- * - **Homepage**: the hero slideshow and whether it or the film opens the page
- *   (`site_settings`: hero_slides, hero_video_url, hero_video_mobile_url).
- * - **Page banners**: the layout slots that belong to no record
- *   (`site_settings`, `img-*` keys; lib/media/slots.ts).
- * - **Tours / Destinations / Fleet / Gallery**: each record's photo
- *   (`tours.image`, `destinations.image`, `vehicles.image`, `gallery.src`).
+ * - **Hero slideshow** (Home): `site_settings` hero_slides and the film URLs.
+ * - **Layout slots**: pictures that belong to no record (page banners, the
+ *   About story pair, the itinerary on Services, route tiles, region and
+ *   experience tiles, the closing band). `site_settings` rows with the `img-`
+ *   prefix, defined with their shape and default in lib/media/slots.ts.
+ * - **Record photos**: `tours.image`, `destinations.image`, `vehicles.image`,
+ *   `gallery.src`, shown on the page where those records appear.
+ *
+ * No table or bucket was added for this: a blank slot is the built-in photo,
+ * so "Use default" is just clearing it.
  *
  * Uploads go to the public `media` bucket, resized and stripped of EXIF in the
  * browser first (lib/media/optimize-upload.ts). Every save purges the live
@@ -88,39 +93,81 @@ const GALLERY: RecordImagesConfig = {
     "Replace any photo on the Gallery page. Captions, categories and new photos are added in Content → Gallery.",
 };
 
-const TABS = [
-  { id: "homepage", label: "Homepage" },
-  { id: "banners", label: "Page banners" },
-  { id: "tours", label: "Tours" },
-  { id: "destinations", label: "Destinations" },
-  { id: "fleet", label: "Fleet" },
+type Tab = SitePageId | "gallery";
+
+const TABS: { id: Tab; label: string }[] = [
+  ...SITE_PAGES.map((p) => ({ id: p.id as Tab, label: p.label })),
   { id: "gallery", label: "Gallery" },
-] as const;
-type Tab = (typeof TABS)[number]["id"];
+];
+
+/* Tabs this page had before it was organised by page, so old links land. */
+const LEGACY: Record<string, Tab> = {
+  homepage: "home",
+  banners: "site",
+  fleet: "about",
+};
+
+const INTRO: Record<Tab, string> = {
+  home:
+    "The opening slideshow, the seasonal tour cards and the “Where are you heading?” route tiles. The journey and destination cards further down use each record’s own photo: change those on the Journeys and Destinations tabs.",
+  about:
+    "The banner, the two photos beside “Our story”, and the fleet photos (also used on the rate cards on Services and the transfer and day-trip pages).",
+  services:
+    "The banner, the seasonal tour cards (shared with Home) and the photos in the 7-day itinerary section. Vehicle photos on the rate cards are on the About tab, under Fleet.",
+  tours:
+    "The banner, the region tiles in the region directory, and the cover photo of each journey (its card and the top of its own page).",
+  destinations:
+    "The banner, and one photo per destination for its card and the top of its own page.",
+  experiences:
+    "The banner and the photo for each experience category (its card on /experiences and the top of its own page).",
+  site:
+    "Photos that are not one page’s: the closing band at the foot of every page, and the banners of Journal, Gallery and Enquiry.",
+  gallery:
+    "Replace any photo on the Gallery page. Captions, categories and new photos are added in Content → Gallery.",
+};
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section>
+      <h2 className="font-display text-2xl text-ink">{title}</h2>
+      <div className="mt-3">{children}</div>
+    </section>
+  );
+}
+
+function PageSlots({ page }: { page: SitePageId }) {
+  const keys = slotsForPage(page).map((s) => s.key);
+  return <BannerSlots keys={keys} intro={<></>} />;
+}
 
 export default function AdminImagesPage() {
-  const [tab, setTab] = useState<Tab>("homepage");
+  const [tab, setTab] = useState<Tab>("home");
 
   // The tab lives in the hash, so a reload or a shared link lands on it.
   useEffect(() => {
     const h = window.location.hash.slice(1);
-    if (TABS.some((t) => t.id === h)) setTab(h as Tab);
+    const t = LEGACY[h] ?? h;
+    if (TABS.some((x) => x.id === t)) setTab(t as Tab);
   }, []);
   const go = (t: Tab) => {
     setTab(t);
     history.replaceState(null, "", `#${t}`);
   };
 
+  const page = SITE_PAGES.find((p) => p.id === tab);
+
   return (
     <div className="max-w-3xl">
-      <h1 className="font-display text-3xl text-ink">Image manager</h1>
+      <h1 className="font-display text-3xl text-ink">Photos</h1>
       <p className="mt-1 text-sm text-ink/55">
-        Upload, replace and preview every photo on the site. Photos are resized
-        and their location data removed before upload. Saving updates the live
-        site straight away.
+        View, upload and replace the photos on every page. Pick a page, then
+        upload a photo, choose one from the library or paste a link. Photos are
+        resized and their location data removed before upload, and saving
+        updates the live site straight away. “Use default” puts the built-in
+        photo back.
       </p>
 
-      <div role="tablist" aria-label="Image sections" className="mt-6 flex flex-wrap gap-x-1 gap-y-2 border-b border-ink/10">
+      <div role="tablist" aria-label="Pages" className="mt-6 flex flex-wrap gap-x-1 gap-y-2 border-b border-ink/10">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -139,33 +186,58 @@ export default function AdminImagesPage() {
       </div>
 
       <div role="tabpanel" className="mt-7">
-        {tab === "homepage" && <SlideshowEditor />}
-        {tab === "banners" && <BannerSlots exclude={PACKAGE_GROUPS} />}
-        {tab === "tours" && (
-          <div className="space-y-12">
-            <section>
-              <BannerSlots
-                only={PACKAGE_GROUPS}
-                intro={
-                  <p className="text-sm text-ink/60">
-                    The three seasonal tours shown as cards on the homepage, Services and the
-                    7-day page. Upload a photo to replace a card&apos;s picture, then save. Clear
-                    it to go back to the built-in photo.
-                  </p>
-                }
-              />
-            </section>
-            <section>
-              <h2 className="font-display text-2xl text-ink">Journey covers</h2>
-              <div className="mt-2">
+        <div className="mb-8 flex flex-wrap items-start justify-between gap-3">
+          <p className="max-w-xl text-sm text-ink/60">{INTRO[tab]}</p>
+          {page && page.id !== "site" && (
+            <a
+              href={page.path}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1.5 border border-ink/15 bg-white px-3 py-2 text-[12px] uppercase tracking-[0.12em] text-ink/60 transition-colors hover:border-copper hover:text-copper-deep"
+            >
+              Open {page.path === "/" ? "homepage" : page.path} <ExternalLink size={12} />
+            </a>
+          )}
+        </div>
+
+        <div className="space-y-14">
+          {tab === "home" && (
+            <>
+              <Section title="Hero slideshow">
+                <SlideshowEditor />
+              </Section>
+              <PageSlots page="home" />
+            </>
+          )}
+          {tab === "about" && (
+            <>
+              <PageSlots page="about" />
+              <Section title="Fleet">
+                <RecordImages config={FLEET} />
+              </Section>
+            </>
+          )}
+          {tab === "services" && <PageSlots page="services" />}
+          {tab === "tours" && (
+            <>
+              <PageSlots page="tours" />
+              <Section title="Journey covers">
                 <RecordImages config={TOURS} />
-              </div>
-            </section>
-          </div>
-        )}
-        {tab === "destinations" && <RecordImages config={DESTINATIONS} />}
-        {tab === "fleet" && <RecordImages config={FLEET} />}
-        {tab === "gallery" && <RecordImages config={GALLERY} />}
+              </Section>
+            </>
+          )}
+          {tab === "destinations" && (
+            <>
+              <PageSlots page="destinations" />
+              <Section title="Destination photos">
+                <RecordImages config={DESTINATIONS} />
+              </Section>
+            </>
+          )}
+          {tab === "experiences" && <PageSlots page="experiences" />}
+          {tab === "site" && <PageSlots page="site" />}
+          {tab === "gallery" && <RecordImages config={GALLERY} />}
+        </div>
       </div>
     </div>
   );

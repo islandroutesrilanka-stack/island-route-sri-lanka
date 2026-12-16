@@ -14,24 +14,18 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import Img from "@/components/media/Img";
-import { sitePhotos } from "@/lib/media/registry";
-import type { MediaAsset } from "@/lib/media/types";
+import { slotAsset } from "@/lib/media/slots";
+import { getSettings } from "@/lib/data";
 import { winterSunItinerary } from "@/lib/itineraries";
 import { lowestDayRate, money } from "@/lib/pricing";
 import { waLink } from "@/lib/site";
 
 const DAYS = winterSunItinerary.length;
 
-/** The days that get a picture. The rest are short hops or travel days. */
-const STOP_PHOTO: Partial<Record<number, MediaAsset>> = {
-  1: sitePhotos.sigiriyaSummit,
-  3: sitePhotos.kandyTemple,
-  4: sitePhotos.ellaNineArch,
-  5: sitePhotos.yalaLeopard,
-  6: sitePhotos.southCoastMirissa,
-};
-
-export default function ItineraryHighlights({
+/* The photos are admin slots (Admin → Photos → Services): one tall frame and a
+   small one on each headline day. Days without a slot are short hops or
+   travel days and get no picture. */
+export default async function ItineraryHighlights({
   source,
   className = "bg-dune",
 }: {
@@ -39,6 +33,7 @@ export default function ItineraryHighlights({
   source: string;
   className?: string;
 }) {
+  const { images } = await getSettings();
   return (
     <section className={`section ${className}`} aria-labelledby={`${source}-title`}>
       <div className="mx-auto grid max-w-wrap gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
@@ -79,13 +74,13 @@ export default function ItineraryHighlights({
             </a>
           </div>
           <div className="img-frame relative mt-10 hidden aspect-[4/5] overflow-hidden lg:block">
-            <Img asset={sitePhotos.hillCountryTrain} requireVerifiedLocation sizes="34vw" />
+            <Img asset={slotAsset(images, "itinerary-feature")} requireVerifiedLocation sizes="34vw" />
           </div>
         </Reveal>
 
         <ol className="relative border-l border-ink/15 pl-0">
           {winterSunItinerary.map((d, i) => {
-            const photo = STOP_PHOTO[d.day];
+            const photo = slotAsset(images, `itinerary-day-${d.day}`);
             return (
               <li key={d.day} className="relative">
                 <Reveal index={i} className="flex items-center gap-5 py-5 pl-8 md:gap-7 md:py-6 md:pl-10">

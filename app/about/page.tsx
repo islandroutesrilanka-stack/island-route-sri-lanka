@@ -20,9 +20,9 @@ import type { FleetPhoto } from "@/lib/media/site-photos";
 import { rateForVehicle, vehicleWaMessage } from "@/lib/pricing";
 import { seating, categoryLabel } from "@/lib/content";
 import { RateBadge, InclusionList, TierPicture } from "@/components/patterns/TransportRates";
-import { assetBySrc, fromCmsUrl } from "@/lib/media/registry";
+import { fromCmsUrl } from "@/lib/media/registry";
 import { fleetPhoto } from "@/lib/media/site-photos";
-import { photography } from "@/lib/media/photography";
+import { slotAsset } from "@/lib/media/slots";
 import { waLink, defaultWaMessage, site } from "@/lib/site";
 
 /* Vehicles whose panel names the vehicle rather than its model line: the mini
@@ -146,14 +146,14 @@ export default async function AboutPage() {
                 verified as one — a claim about a real person. */}
             <Reveal index={1} className="img-frame aspect-[3/4]">
               <Img
-                asset={assetBySrc("/images/packages/hill-country-train-mist-curve.webp")}
+                asset={slotAsset(settings.images, "about-story-1")}
                 sizes="(max-width:768px) 50vw, 25vw"
                 fallbackTone="moss"
               />
             </Reveal>
             <Reveal index={2} className="img-frame aspect-[3/4] mt-10">
               <Img
-                asset={photography.teaBasketsUpThePath}
+                asset={slotAsset(settings.images, "about-story-2")}
                 sizes="(max-width:768px) 50vw, 25vw"
                 fallbackTone="moss"
               />

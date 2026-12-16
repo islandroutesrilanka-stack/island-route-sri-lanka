@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { AlertTriangle, ImageUp, Loader2, RotateCcw, X } from "lucide-react";
+import { AlertTriangle, ImageUp, Images, Loader2, RotateCcw, X } from "lucide-react";
+import PhotoPicker from "@/components/admin/images/PhotoPicker";
 import { getBrowserSupabase } from "@/lib/supabase/client";
 import { formatBytes, prepareImage } from "@/lib/media/optimize-upload";
 
@@ -60,6 +61,9 @@ export default function ImageField({
   compact = false,
   allowUrl = true,
   onUploaded,
+  aspect,
+  minWidth,
+  picker = false,
 }: {
   value: string;
   onChange: (next: string) => void;
@@ -71,6 +75,13 @@ export default function ImageField({
   allowUrl?: boolean;
   /** Called after a successful upload, with the stored file's metadata. */
   onUploaded?: (img: UploadedImage) => void;
+  /** The slot's shape (width ÷ height): the preview is drawn in it, and a
+      photo of a very different shape gets a cropping warning. */
+  aspect?: number;
+  /** Below this width a photo is flagged as likely to look soft. */
+  minWidth?: number;
+  /** Offer "Choose photo": the site's library and earlier uploads here. */
+  picker?: boolean;
 }) {
   const sb = getBrowserSupabase();
   const inputId = useId();
@@ -78,6 +89,25 @@ export default function ImageField({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const [warn, setWarn] = useState<string | null>(null);
+  const [dims, setDims] = useState<{ w: number; h: number } | null>(null);
+  const [picking, setPicking] = useState(false);
+
+  /* Plain-language checks against the slot, run on whatever the preview
+     loads: a fresh upload, a pasted URL or a library pick. Advice, not a
+     block: the admin may know the crop works. */
+  const check = (w: number, h: number) => {
+    const msgs: string[] = [];
+    if (minWidth && w < minWidth)
+      msgs.push(`At ${w}px wide it may look soft here; ${minWidth}px or more is best.`);
+    if (aspect && Math.abs(Math.log(w / h / aspect)) > Math.log(1.3))
+      msgs.push(
+        `This photo is ${w > h ? "landscape" : w < h ? "upright" : "square"} but the slot is ${
+          aspect > 1.05 ? "landscape" : aspect < 0.95 ? "upright" : "square"
+        }${Math.abs(Math.log(w / h / aspect)) > Math.log(1.8) ? ", so a lot of it will be cropped away" : ", so its edges will be cropped"}.`,
+      );
+    setWarn(msgs.length ? msgs.join(" ") : null);
+  };
 
   const shown = value.trim() || fallbackSrc || "";
   const isOverride = Boolean(value.trim());
@@ -85,6 +115,7 @@ export default function ImageField({
   const upload = async (file: File) => {
     setError(null);
     setNote(null);
+    setWarn(null);
     if (!sb) {
       setError("Not signed in to Supabase. Reload the admin and try again.");
       return;
@@ -135,8 +166,11 @@ export default function ImageField({
       <div className="flex items-start gap-4">
         <div
           className={`relative shrink-0 overflow-hidden border border-ink/10 bg-dune ${
-            compact ? "h-20 w-28" : "h-28 w-44"
+            aspect ? "h-28" : compact ? "h-20 w-28" : "h-28 w-44"
           }`}
+          /* Drawn in the slot's own shape, so the crop the site will make is
+             the crop the admin sees. */
+          style={aspect ? { width: Math.round(Math.min(220, Math.max(72, 112 * aspect))) } : undefined}
         >
           {shown ? (
             /* eslint-disable-next-line @next/next/no-img-element */
@@ -147,7 +181,16 @@ export default function ImageField({
               /* A broken URL is the single most likely thing to be wrong in
                  this field, and a silently blank box tells the admin nothing.
                  Failing loudly here is the whole point of a preview. */
-              onError={() => setError("That URL did not load as an image.")}
+              onError={() => {
+                setDims(null);
+                setError("That URL did not load as an image.");
+              }}
+              onLoad={(e) => {
+                const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+                setDims({ w, h });
+                if (isOverride) check(w, h);
+                else setWarn(null);
+              }}
             />
           ) : (
             <span className="flex h-full w-full items-center justify-center text-[11px] uppercase tracking-[0.14em] text-ink/35">
@@ -187,11 +230,26 @@ export default function ImageField({
                 if (f) void upload(f);
               }}
             />
+            {picker && (
+              <button
+                type="button"
+                aria-expanded={picking}
+                onClick={() => setPicking((p) => !p)}
+                className={`inline-flex items-center gap-2 border px-3 py-2 text-[12px] uppercase tracking-[0.12em] transition-colors ${
+                  picking
+                    ? "border-copper bg-copper/5 text-copper-deep"
+                    : "border-ink/15 bg-white text-ink/70 hover:border-copper hover:text-copper-deep"
+                }`}
+              >
+                <Images size={14} /> Choose photo
+              </button>
+            )}
             {isOverride && (
               <button
                 type="button"
                 onClick={() => {
                   setError(null);
+                  setWarn(null);
                   onChange("");
                 }}
                 className="inline-flex items-center gap-2 border border-ink/15 bg-white px-3 py-2 text-[12px] uppercase tracking-[0.12em] text-ink/55 transition-colors hover:border-red-300 hover:text-red-700"
@@ -218,10 +276,35 @@ export default function ImageField({
             className="w-full border border-ink/15 bg-white px-3 py-2 text-[12px] text-ink/70 focus:border-copper focus:outline-none"
           />
           )}
+          {dims && (
+            <p className="text-[11px] text-ink/45">
+              {isOverride ? "Your photo" : "Built-in photo"}: {dims.w} × {dims.h} px
+            </p>
+          )}
           {note && <p className="text-[11px] text-moss">{note}</p>}
+          {warn && (
+            <p className="flex items-start gap-1.5 text-[11px] text-amber-800">
+              <AlertTriangle size={12} className="mt-px shrink-0" />
+              {warn}
+            </p>
+          )}
           {hint && <p className="text-[11px] text-ink/40">{hint}</p>}
         </div>
       </div>
+
+      {picker && picking && (
+        <PhotoPicker
+          folder={folder}
+          current={value.trim() || fallbackSrc || ""}
+          onPick={(src) => {
+            setError(null);
+            setNote("Photo chosen. Remember to save.");
+            onChange(src);
+            setPicking(false);
+          }}
+          onClose={() => setPicking(false)}
+        />
+      )}
 
       {error && (
         <p className="flex items-start gap-2 border border-red-300 bg-red-50 px-3 py-2 text-[12px] text-red-800">

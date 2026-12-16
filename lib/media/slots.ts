@@ -1,10 +1,10 @@
 import type { MediaAsset } from "./types";
-import { media, fromCmsUrl, sitePhotos } from "./registry";
+import { media, fromCmsUrl, sitePhotos, assetBySrc } from "./registry";
 import { commonsPlaces } from "./commons";
 import { experienceMedia } from "./experiences";
 import { experienceCategories } from "@/lib/experiences";
 import { regions } from "@/lib/regions";
-import { tourPackages } from "@/lib/itineraries";
+import { tourPackages, winterSunItinerary } from "@/lib/itineraries";
 import { photography } from "./photography";
 
 /**
@@ -54,8 +54,47 @@ export type ImageSlot = {
   help: string;
   /** Shape the design gives this slot, so the admin can crop before uploading. */
   ratio: string;
+  /** The same shape as a number (width ÷ height): sizes the admin preview and
+      drives the "this photo is a different shape" warning after an upload. */
+  aspect: number;
+  /** Smallest long-edge width that still looks sharp in this slot, in px. */
+  minWidth: number;
+  /** The public pages this picture appears on, for the admin's page view. */
+  pages: SitePageId[];
   fallback: MediaAsset;
 };
+
+/**
+ * The public pages the admin's photo manager is organised by. "site" holds the
+ * slots that are not one page's: the closing band on every page and the
+ * headers of the smaller pages (journal, gallery, enquiry).
+ */
+export type SitePageId =
+  | "home"
+  | "about"
+  | "services"
+  | "tours"
+  | "destinations"
+  | "experiences"
+  | "site";
+
+export const SITE_PAGES: { id: SitePageId; label: string; path: string }[] = [
+  { id: "home", label: "Home", path: "/" },
+  { id: "about", label: "About", path: "/about" },
+  { id: "services", label: "Services", path: "/services" },
+  { id: "tours", label: "Journeys", path: "/tours" },
+  { id: "destinations", label: "Destinations", path: "/destinations" },
+  { id: "experiences", label: "Experiences", path: "/experiences" },
+  { id: "site", label: "Site-wide", path: "/" },
+];
+
+/* The shapes the design uses, once, so every slot of a kind agrees. */
+const WIDE = { ratio: "Wide 16:9 · 2000 × 1125 px or larger", aspect: 16 / 9, minWidth: 1600 };
+const LANDSCAPE = { ratio: "Landscape 4:3 · 1400 × 1050 px or larger", aspect: 4 / 3, minWidth: 1200 };
+const UPRIGHT_45 = { ratio: "Upright 4:5 · 1200 × 1500 px or larger", aspect: 4 / 5, minWidth: 1000 };
+const UPRIGHT_34 = { ratio: "Upright 3:4 · 1200 × 1600 px or larger", aspect: 3 / 4, minWidth: 900 };
+const UPRIGHT_23 = { ratio: "Upright 2:3 · 1200 × 1800 px or larger", aspect: 2 / 3, minWidth: 900 };
+const THUMB = { ratio: "Landscape 4:3 · 800 × 600 px or larger (shown small)", aspect: 4 / 3, minWidth: 600 };
 
 /** The prefix that separates image slots from ordinary settings rows. */
 export const IMAGE_KEY_PREFIX = "img-";
@@ -66,7 +105,8 @@ const headerSlots: ImageSlot[] = [
     label: "Journeys header",
     group: "Page headers",
     help: "Behind the title on /tours.",
-    ratio: "Wide — about 16:9, 2000px or more across",
+    ...WIDE,
+    pages: ["tours"],
     /* Was Trincomalee: a hazy blue bay that could be anywhere warm. The Nine
        Arch Bridge is a train crossing a viaduct in tea country, which is both
        unmistakably Sri Lankan and literally a journey. */
@@ -77,7 +117,8 @@ const headerSlots: ImageSlot[] = [
     label: "Destinations header",
     group: "Page headers",
     help: "Behind the title on /destinations.",
-    ratio: "Wide — about 16:9, 2000px or more across",
+    ...WIDE,
+    pages: ["destinations"],
     /* Was a dusk lagoon sandbar — dark, low-contrast and unrecognisable at
        header scale. Sigiriya is the island's signature landmark and the file
        is the largest in the registry at 2560px. */
@@ -88,7 +129,8 @@ const headerSlots: ImageSlot[] = [
     label: "Experiences header",
     group: "Page headers",
     help: "Behind the title on /experiences.",
-    ratio: "Wide — about 16:9, 2000px or more across",
+    ...WIDE,
+    pages: ["experiences"],
     fallback: media.mirissaCoconutHill,
   },
   {
@@ -96,7 +138,8 @@ const headerSlots: ImageSlot[] = [
     label: "Services header",
     group: "Page headers",
     help: "Behind the title on /services.",
-    ratio: "Wide — about 16:9, 2000px or more across",
+    ...WIDE,
+    pages: ["services"],
     fallback: commonsPlaces.Weligama,
   },
   {
@@ -104,7 +147,8 @@ const headerSlots: ImageSlot[] = [
     label: "About header",
     group: "Page headers",
     help: "Behind the title on /about.",
-    ratio: "Wide — about 16:9, 2000px or more across",
+    ...WIDE,
+    pages: ["about"],
     fallback: commonsPlaces.Polonnaruwa,
   },
   {
@@ -112,7 +156,8 @@ const headerSlots: ImageSlot[] = [
     label: "Journal header",
     group: "Page headers",
     help: "Behind the title on /blog.",
-    ratio: "Wide — about 16:9, 2000px or more across",
+    ...WIDE,
+    pages: ["site"],
     fallback: media.galleFortStreet,
   },
   {
@@ -120,7 +165,8 @@ const headerSlots: ImageSlot[] = [
     label: "Gallery header",
     group: "Page headers",
     help: "Behind the title on /gallery.",
-    ratio: "Wide — about 16:9, 2000px or more across",
+    ...WIDE,
+    pages: ["site"],
     /* One of the only two frames in the operator's collection that is
        genuinely 16:9, so it lands here uncropped. The page it heads is the
        gallery, so opening it with their own photography rather than a stock
@@ -132,7 +178,8 @@ const headerSlots: ImageSlot[] = [
     label: "Enquiry header",
     group: "Page headers",
     help: "Behind the title on /book.",
-    ratio: "Wide — about 16:9, 2000px or more across",
+    ...WIDE,
+    pages: ["site"],
     fallback: media.arugamBayEvening,
   },
 ];
@@ -146,7 +193,8 @@ const bandSlots: ImageSlot[] = [
     /* Portrait, and that is deliberate — the band puts the picture in its own
        column beside the type rather than behind it, so a tall crop fits and a
        wide one gets cut to a strip. */
-    ratio: "Upright — about 2:3, 1200px or more tall",
+    ...UPRIGHT_23,
+    pages: ["site"],
     /* The band is the last thing on every page and the one asking for the
        enquiry, so it gets the single best upright frame in the collection:
        the operator's own train on the Demodara curve, at a verified place. */
@@ -172,7 +220,8 @@ const regionSlots: ImageSlot[] = regions.map((r) => ({
   label: r.name,
   group: "Regions",
   help: `Tile for ${r.name} in the region directory on /tours.`,
-  ratio: "Landscape — about 4:3, 1200px or more across",
+  ...LANDSCAPE,
+  pages: ["tours"],
   fallback: regionFallbacks[r.slug] ?? media.sigiriyaRock,
 }));
 
@@ -181,7 +230,8 @@ const experienceSlots: ImageSlot[] = experienceCategories.map((c) => ({
   label: c.name,
   group: "Experiences",
   help: `Card and hero for ${c.name} on /experiences.`,
-  ratio: "Upright — about 4:5, 1200px or more across",
+  ...UPRIGHT_45,
+  pages: ["experiences"],
   fallback: experienceMedia[c.slug] ?? media.sigiriyaRock,
 }));
 
@@ -201,7 +251,8 @@ const packageSlots: ImageSlot[] = tourPackages.map((p) => ({
   label: p.title,
   group: PACKAGE_SLOT_GROUP,
   help: `Photo on the "${p.title}" card on the homepage, /services and /winter-sun-tour-7-days.`,
-  ratio: "Landscape — about 4:3, 1400px or more across",
+  ...LANDSCAPE,
+  pages: ["home", "services"],
   fallback: packageFallbacks[p.slug] ?? media.sigiriyaRock,
 }));
 
@@ -221,9 +272,68 @@ const quickRouteSlots: ImageSlot[] = quickRoutes.map(([slug, label, fallback], i
   label,
   group: "Homepage route tiles",
   help: `Tile under "Where are you heading?" on the homepage.${i === 0 ? " This one is the large tile." : ""}`,
-  ratio: "Upright — about 4:5, 1200px or more across",
+  ...UPRIGHT_45,
+  pages: ["home"],
   fallback,
 }));
+
+/* /about, "Our story": the two upright frames beside the founding story.
+   Their defaults are the owner originals the page shipped with. */
+const aboutSlots: ImageSlot[] = [
+  {
+    key: "about-story-1",
+    label: "Our story, left photo",
+    group: "About · Our story",
+    help: "The left of the two upright photos beside “Our story” on /about.",
+    ...UPRIGHT_34,
+    pages: ["about"],
+    fallback: sitePhotos.packageHillTrain,
+  },
+  {
+    key: "about-story-2",
+    label: "Our story, right photo",
+    group: "About · Our story",
+    help: "The right photo beside “Our story” on /about, set a little lower than the left one.",
+    ...UPRIGHT_34,
+    pages: ["about"],
+    fallback: photography.teaBasketsUpThePath,
+  },
+];
+
+/* /services, "Seven days, one driver, the whole island"
+   (components/patterns/ItineraryHighlights.tsx): one tall photo beside the
+   pitch and a small one on each headline day of the 7-day loop. */
+export const ITINERARY_SLOT_GROUP = "Services · 7-day itinerary";
+const itineraryDayFallbacks: Record<number, MediaAsset> = {
+  1: sitePhotos.sigiriyaSummit,
+  3: sitePhotos.kandyTemple,
+  4: sitePhotos.ellaNineArch,
+  5: sitePhotos.yalaLeopard,
+  6: sitePhotos.southCoastMirissa,
+};
+
+const itinerarySlots: ImageSlot[] = [
+  {
+    key: "itinerary-feature",
+    label: "Itinerary, tall photo",
+    group: ITINERARY_SLOT_GROUP,
+    help: "The tall photo under the 7-day itinerary pitch on /services (desktop only).",
+    ...UPRIGHT_45,
+    pages: ["services"],
+    fallback: sitePhotos.hillCountryTrain,
+  },
+  ...winterSunItinerary
+    .filter((d) => itineraryDayFallbacks[d.day])
+    .map<ImageSlot>((d) => ({
+      key: `itinerary-day-${d.day}`,
+      label: `Day ${d.day}: ${d.place}`,
+      group: ITINERARY_SLOT_GROUP,
+      help: `The small photo beside Day ${d.day} in the itinerary on /services. Must show this stop.`,
+      ...THUMB,
+      pages: ["services"],
+      fallback: itineraryDayFallbacks[d.day],
+    })),
+];
 
 export const imageSlots: ImageSlot[] = [
   ...headerSlots,
@@ -232,6 +342,8 @@ export const imageSlots: ImageSlot[] = [
   ...experienceSlots,
   ...packageSlots,
   ...quickRouteSlots,
+  ...aboutSlots,
+  ...itinerarySlots,
 ];
 
 /** Slot definitions in admin order, bucketed by their group heading. */
@@ -262,6 +374,10 @@ export function slotAsset(
   const slot = byKey.get(key);
   const override = images?.[key]?.trim();
   if (!override) return slot?.fallback ?? null;
+  /* A photo picked from the library is a registry asset already: keep its
+     own alt text, focal point, size and blur-up rather than flattening it. */
+  const known = libraryBySrc.get(override) ?? assetBySrc(override);
+  if (known) return known;
   return fromCmsUrl(override, slot?.fallback.alt ?? slot?.label ?? "", {
     depicts: slot?.fallback.depicts,
     verifiedLocation: true,
@@ -275,3 +391,35 @@ export function slotSrc(
 ): string {
   return slotAsset(images, key)?.src ?? "";
 }
+
+/** Slots shown on one public page, in admin order. */
+export function slotsForPage(page: SitePageId): ImageSlot[] {
+  return imageSlots.filter((s) => s.pages.includes(page));
+}
+
+/**
+ * The site's own photo library: every photograph the code already ships with
+ * a recorded provenance, for the admin's "Choose from library" picker. Picking
+ * one stores its path, and `slotAsset` resolves that back to the full asset.
+ *
+ * Wikimedia Commons files are left out on purpose: they carry a licence credit
+ * that is printed beside them where they are used, and a picker would let one
+ * travel to a slot with no credit line.
+ */
+export const photoLibrary: MediaAsset[] = (() => {
+  const seen = new Set<string>();
+  const out: MediaAsset[] = [];
+  for (const a of [
+    ...Object.values(photography),
+    ...Object.values(sitePhotos),
+    ...Object.values(media),
+  ] as MediaAsset[]) {
+    if (!a?.src || seen.has(a.src)) continue;
+    if (a.provenance.kind === "placeholder") continue;
+    seen.add(a.src);
+    out.push(a);
+  }
+  return out;
+})();
+
+const libraryBySrc = new Map(photoLibrary.map((a) => [a.src, a]));
