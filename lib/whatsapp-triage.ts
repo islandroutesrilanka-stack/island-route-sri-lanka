@@ -21,6 +21,7 @@
  *      and anything ambiguous is left out rather than echoed back wrong.
  */
 import { rateById, type RateId } from "./pricing";
+import { REPLY_TEXT as T, fillReply } from "./whatsapp-reply-text";
 
 /* ─────────────────────────── Parsing ─────────────────────────── */
 
@@ -236,7 +237,7 @@ export function suggestedTier(guests: number | undefined, surfboards: boolean): 
 
 const tierText = (id: RateId | "coach") =>
   id === "coach"
-    ? "a mini coach (quoted per route)"
+    ? T.vehicleCoach
     : `the ${rateById(id).label} (${rateById(id).pax})`;
 
 export type Draft = {
@@ -264,10 +265,10 @@ export function draftReply(p: ParsedEnquiry, opts: DraftOptions = {}): Draft {
   if (p.arrival) {
     const v = p.arrival + (p.flight ? `, flight ${p.flight}` : "");
     known.push({ label: transfer && !fromAirport ? "Date" : "Arrival", value: v });
-    lines.push(`📅 ${transfer && !fromAirport ? "" : "Arriving "}${v}`);
+    lines.push(fillReply(transfer && !fromAirport ? T.transferDate : T.arriving, { date: v }));
   } else if (p.month) {
     known.push({ label: "Month", value: p.month });
-    lines.push(`📅 Travelling in ${p.month}`);
+    lines.push(fillReply(T.travelMonth, { month: p.month }));
   }
   if (heads) {
     const parts =
@@ -278,76 +279,71 @@ export function draftReply(p: ParsedEnquiry, opts: DraftOptions = {}): Draft {
         : `${heads} guest${heads > 1 ? "s" : ""}`;
     const v = parts + (p.surfboards ? " + surfboards" : "");
     known.push({ label: "Guests", value: v });
-    lines.push(`👥 ${v}`);
+    lines.push(fillReply(T.guests, { guests: v }));
   } else if (p.surfboards) {
     known.push({ label: "Luggage", value: "surfboards" });
   }
   if (p.places.length) {
     const v = p.places.join(" → ");
     known.push({ label: "Route", value: v });
-    lines.push(`📍 ${v}`);
+    lines.push(fillReply(T.route, { route: v }));
   }
   if (p.days) {
     const v = `${p.days} day${p.days > 1 ? "s" : ""}`;
     known.push({ label: "Length", value: v });
-    lines.push(`🗓️ About ${v} with the car and driver`);
+    lines.push(fillReply(T.days, { days: v }));
   }
   if (p.vehicle) {
     const v = tierText(p.vehicle);
     known.push({ label: "Vehicle", value: v });
-    lines.push(`🚗 ${v.charAt(0).toUpperCase()}${v.slice(1)}`);
+    lines.push(fillReply(T.vehicle, { vehicle: v.charAt(0).toUpperCase() + v.slice(1) }));
   }
   if (p.pace) {
     known.push({ label: "Pace", value: p.pace });
-    lines.push(p.pace === "relaxed" ? "🌿 A relaxed pace" : "⚡ A full schedule, seeing as much as possible");
+    lines.push(p.pace === "relaxed" ? T.paceRelaxed : T.pacePacked);
   }
 
-  /* The questions, most important first; the first three missing are asked. */
+  /* The questions, most important first; the first few missing are asked
+     (as many as there are number markers in REPLY_TEXT.questionNumbers). */
   const asks: string[] = [];
   if (!p.arrival)
     asks.push(
       transfer
-        ? "Your date and pickup time (and flight number if it's an airport run)"
+        ? T.askTransferDate
         : p.month
-          ? `Your arrival date in ${p.month} (and flight number, if you have it)`
-          : "Your arrival date in Sri Lanka (and flight number, if you have it)",
+          ? fillReply(T.askArrivalInMonth, { month: p.month })
+          : T.askArrival,
     );
   else if (transfer && !p.flight)
-    asks.push(fromAirport ? "Your flight number and landing time, so the driver can track it" : "Your pickup time");
-  if (!heads) asks.push("How many guests, including any children (and any surfboards or big luggage)");
+    asks.push(fromAirport ? T.askFlight : T.askPickupTime);
+  if (!heads) asks.push(T.askGuests);
   if (transfer) {
-    if (p.places.length < 2) asks.push("Exact pickup and drop-off (hotel name or town)");
+    if (p.places.length < 2) asks.push(T.askPickupDropoff);
   } else {
-    if (!p.days) asks.push("How many days or nights you'd like the car and driver for");
-    if (p.places.length === 0) asks.push("The places you'd like to see, or the kind of trip (beaches, safari, tea country, culture)");
+    if (!p.days) asks.push(T.askDays);
+    if (p.places.length === 0) asks.push(T.askPlaces);
   }
   if (!p.vehicle && !transfer) {
     const fit = suggestedTier(heads, p.surfboards);
     asks.push(
-      fit
-        ? `Vehicle and pace: for your group I'd suggest ${tierText(fit)}. Is that OK, and do you prefer a relaxed pace or seeing as much as possible?`
-        : "Any vehicle preference (car, SUV, electric, or van for bigger groups) and whether you like a relaxed pace or a full schedule",
+      fit ? fillReply(T.askVehicleSuggested, { vehicle: tierText(fit) }) : T.askVehicleOpen,
     );
   }
-  const chosen = asks.slice(0, 3);
+  const chosen = asks.slice(0, T.questionNumbers.length);
 
-  const emoji = ["1️⃣", "2️⃣", "3️⃣"];
+  // Every word below comes from lib/whatsapp-reply-text.ts.
   const text = [
-    `Hi${name ? ` ${name}` : ""}! 👋 ${opts.via === "form" ? "Thanks for your enquiry on the Island Route Sri Lanka website." : "Thanks for messaging Island Route Sri Lanka."}`,
-    ...(lines.length ? ["", "Here's what I have so far:", ...lines] : []),
+    fillReply(opts.via === "form" ? T.greetingWebsite : T.greetingWhatsApp, { name }),
+    ...(lines.length ? ["", T.summaryIntro, ...lines] : []),
     ...(chosen.length
       ? [
           "",
-          chosen.length === 1
-            ? "To send you an exact price, could you just confirm:"
-            : "To send you an exact price, could you share:",
-          ...chosen.map((q, i) => `${emoji[i]} ${q}`),
+          chosen.length === 1 ? T.questionsIntroOne : T.questionsIntroMany,
+          ...chosen.map((q, i) => `${T.questionNumbers[i]} ${q}`),
         ]
-      : ["", "That's everything I need. I'll check availability and send your fixed price shortly."]),
+      : ["", T.allSet]),
     "",
-    transfer
-      ? "The price is fixed for the whole vehicle (not per person) and includes fuel, highway tolls and parking. Nothing is booked until you confirm the quote. 🙏"
-      : "Our rates are per vehicle (not per person), per day, and include fuel, tolls, parking and the driver's meals and lodging. Nothing is booked until you confirm the quote. 🙏",
+    transfer ? T.closingTransfer : T.closingTour,
   ].join("\n");
 
   return { text, known, asks: chosen };
