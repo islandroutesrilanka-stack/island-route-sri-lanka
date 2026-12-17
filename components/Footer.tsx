@@ -1,3 +1,4 @@
+import { CurrencyNote } from "@/components/Price";
 import Link from "next/link";
 import { Instagram, Facebook, MessageCircle } from "lucide-react";
 import { site, waLink, defaultWaMessage, socialProfiles } from "@/lib/site";
@@ -212,6 +213,8 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+
+        <CurrencyNote className="mt-10 text-center text-xs text-sand/65 md:text-left" />
 
         <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-sand/10 pt-7 text-xs text-sand/65 md:flex-row">
           <p>

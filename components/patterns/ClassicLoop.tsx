@@ -10,12 +10,13 @@
  * find-in-page. Every price is derived from `dayRates`; the extras are the
  * approximate gate prices in `classicLoopExtras`, never a rate of ours.
  */
+import Price from "@/components/Price";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronDown, Minus } from "lucide-react";
 import { SectionHeading } from "@/components/ui";
 import { WhatsAppMark } from "@/components/icons";
 import { waLink } from "@/lib/site";
-import { dayRates, lowestDayRate, money, transportInclusions } from "@/lib/pricing";
+import { dayRates, lowestDayRate, transportInclusions } from "@/lib/pricing";
 import {
   winterSunItinerary,
   tourPackages,
@@ -125,7 +126,7 @@ export function LoopIncludedExcluded({ dark = false }: { dark?: boolean }) {
             <tr className={`border-t-2 ${dark ? "border-sand/25" : "border-ink/25"}`}>
               <th scope="row" className={`py-2.5 pr-3 font-semibold ${head}`}>Typical total</th>
               <td className={`whitespace-nowrap py-2.5 text-right font-semibold tabular-nums ${head}`}>
-                ~{money(classicLoopExtrasTotal)}
+                ~<Price usd={classicLoopExtrasTotal} />
               </td>
             </tr>
           </tbody>
@@ -170,10 +171,10 @@ export function ClassicLoopFeature({ source }: { source: string }) {
             <div className="border border-ink/12 bg-white/60 p-6 md:p-7 lg:sticky lg:top-28">
               <p className="eyebrow text-copper-deep">7 days, private, per vehicle</p>
               <p className="h-display mt-3 text-5xl text-ink">
-                {money(lowestDayRate * DAYS)}
+                <Price usd={lowestDayRate * DAYS} />
               </p>
               <p className="mt-2 text-[14px] text-ink/65">
-                From {money(lowestDayRate)} a day, all-inclusive transport. Not per person.
+                From <Price usd={lowestDayRate} /> a day, all-inclusive transport. Not per person.
               </p>
               <ul className="mt-5 divide-y divide-ink/10 border-y border-ink/10 text-[14px]">
                 {dayRates.map((r) => (
@@ -182,13 +183,13 @@ export function ClassicLoopFeature({ source }: { source: string }) {
                       {r.label} <span className="text-ink/50">· {r.pax}</span>
                     </span>
                     <span className="whitespace-nowrap font-semibold tabular-nums text-ink">
-                      {money(r.usdPerDay * DAYS)}
+                      <Price usd={r.usdPerDay * DAYS} />
                     </span>
                   </li>
                 ))}
               </ul>
               <p className="mt-3 text-[13px] text-ink/60">
-                Plus entry tickets and safari on the road, about {money(classicLoopExtrasTotal)} per adult.
+                Plus entry tickets and safari on the road, about <Price usd={classicLoopExtrasTotal} /> per adult.
               </p>
               <a
                 href={waLink(loopWaMessage)}

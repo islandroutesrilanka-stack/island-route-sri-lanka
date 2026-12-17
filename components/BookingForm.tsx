@@ -1,5 +1,6 @@
 "use client";
 
+import Price from "@/components/Price";
 import { useMemo, useState, useTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -241,12 +242,12 @@ function JourneyTile({
             return d ? (
               <>
                 transport from{" "}
-                <span className="text-ink">{money(lowestDayRate * d)}</span>
+                <span className="text-ink"><Price usd={lowestDayRate * d} /></span>
               </>
             ) : (
               <>
                 transport from{" "}
-                <span className="text-ink">{money(lowestDayRate)}</span> a day
+                <span className="text-ink"><Price usd={lowestDayRate} /></span> a day
               </>
             );
           })()}
@@ -318,13 +319,13 @@ function SelectedJourneyCard({
               return d ? (
                 <>
                   transport from{" "}
-                  <span className="text-ink">{money(lowestDayRate * d)}</span>,
+                  <span className="text-ink"><Price usd={lowestDayRate * d} /></span>,
                   all-inclusive
                 </>
               ) : (
                 <>
                   transport from{" "}
-                  <span className="text-ink">{money(lowestDayRate)}</span> a day
+                  <span className="text-ink"><Price usd={lowestDayRate} /></span> a day
                 </>
               );
             })()}
@@ -1024,7 +1025,7 @@ export default function BookingForm({
                         /book layout, and the price broke mid-number without
                         it — see the same rule in TransportRates. */}
                     <span className="h-display mt-2 whitespace-nowrap text-3xl text-ink">
-                      {money(r.usdPerDay)}
+                      <Price usd={r.usdPerDay} />
                       <span className="ml-1.5 font-sans text-[13px] uppercase tracking-[0.14em] text-ink/65">
                         / day
                       </span>
@@ -1099,10 +1100,10 @@ export default function BookingForm({
                     change once per press rather than a bare new number. */}
                 <div aria-live="polite">
                   <p className="h-display mt-2 whitespace-nowrap text-4xl text-ink">
-                    {money(quote.total)}
+                    <Price usd={quote.total} />
                   </p>
                   <p className="mt-2 text-[13px] leading-relaxed text-ink/75">
-                    {quote.rate.label} · {money(quote.rate.usdPerDay)} a day ×{" "}
+                    {quote.rate.label} · <Price usd={quote.rate.usdPerDay} /> a day ×{" "}
                     {quote.days} {quote.days === 1 ? "day" : "days"}
                   </p>
                 </div>

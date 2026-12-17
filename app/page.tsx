@@ -1,9 +1,10 @@
+import Price from "@/components/Price";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { HeroLine, Reveal } from "@/components/motion";
 import { WhatsAppMark } from "@/components/icons";
 import { waLink, defaultWaMessage } from "@/lib/site";
-import { lowestDayRate, money } from "@/lib/pricing";
+import { lowestDayRate } from "@/lib/pricing";
 import { ClassicLoopFeature } from "@/components/patterns/ClassicLoop";
 import FleetCompare from "@/components/patterns/FleetCompare";
 import QuoteEstimator from "@/components/patterns/QuoteEstimator";
@@ -117,7 +118,7 @@ export default async function HomePage() {
             <p className="mt-6 max-w-[46ch] leading-relaxed text-sand/80 md:text-lg">
               Your own car and English-speaking chauffeur-guide, from airport
               arrivals to your last beach day. One all-inclusive price per
-              vehicle, from {money(lowestDayRate)} a day.
+              vehicle, from <Price usd={lowestDayRate} /> a day.
             </p>
           </HeroLine>
 

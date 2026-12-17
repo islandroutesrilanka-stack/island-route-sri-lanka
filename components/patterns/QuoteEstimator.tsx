@@ -8,6 +8,7 @@
  * never posts to the site's API or Supabase, so using it cannot create an
  * enquiry row; the visitor sends the message themselves.
  */
+import Price from "@/components/Price";
 import { useMemo, useState } from "react";
 import { Mail, Minus, Plus } from "lucide-react";
 import { WhatsAppMark } from "@/components/icons";
@@ -166,7 +167,7 @@ export default function QuoteEstimator({ source = "estimator" }: { source?: stri
                     />
                     <span className="min-w-0 flex-1">
                       <span className="block text-[14px] leading-snug text-sand">{r.label}</span>
-                      <span className="block text-[12px] text-sand/60">{r.pax} · {money(r.usdPerDay)}/day</span>
+                      <span className="block text-[12px] text-sand/60">{r.pax} · <Price usd={r.usdPerDay} />/day</span>
                     </span>
                   </label>
                 );
@@ -181,12 +182,12 @@ export default function QuoteEstimator({ source = "estimator" }: { source?: stri
                   <p className="text-[12px] uppercase tracking-[0.14em] text-sand/60">
                     Estimated transport, {days} {days === 1 ? "day" : "days"}
                   </p>
-                  <p className="h-display mt-1 text-5xl text-sand tabular-nums">{money(total)}</p>
+                  <p className="h-display mt-1 text-5xl text-sand tabular-nums"><Price usd={total} /></p>
                 </div>
                 <p className="text-right text-[13px] leading-snug text-sand/65">
-                  {money(rate.usdPerDay)} × {days} days, per vehicle
+                  <Price usd={rate.usdPerDay} /> × {days} days, per vehicle
                   <br />
-                  about {money(Math.round(total / guests))} per guest
+                  about <Price usd={Math.round(total / guests)} /> per guest
                 </p>
               </div>
             ) : (

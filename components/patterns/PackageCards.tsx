@@ -12,6 +12,7 @@
  * The day-by-day sits in a native <details>: readable without JavaScript,
  * searchable by the browser, and out of the way until someone asks for it.
  */
+import Price from "@/components/Price";
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { SectionHeading } from "@/components/ui";
@@ -20,7 +21,7 @@ import Img from "@/components/media/Img";
 import { slotAsset } from "@/lib/media/slots";
 import { getSettings } from "@/lib/data";
 import { packagePrices, packageWaMessage, tourPackages } from "@/lib/itineraries";
-import { lowestDayRate, money } from "@/lib/pricing";
+import { lowestDayRate } from "@/lib/pricing";
 import { waLink } from "@/lib/site";
 
 /* Each card's photo is the image slot `package-<slug>` (lib/media/slots.ts):
@@ -81,7 +82,7 @@ export default async function PackageCards({
 
                     <p className="mt-6 text-ink">
                       <span className="text-[13px] text-ink/70">From </span>
-                      <span className="h-display text-3xl">{money(lowestDayRate * p.days)}</span>
+                      <span className="h-display text-3xl"><Price usd={lowestDayRate * p.days} /></span>
                       <span className="ml-1 text-[13px] text-ink/70">per vehicle</span>
                     </p>
                     <dl className="mt-3 divide-y divide-ink/10 border-y border-ink/10 text-[14px]">
@@ -90,7 +91,7 @@ export default async function PackageCards({
                           <dt className="text-ink/75">
                             {rate.label} <span className="whitespace-nowrap text-ink/55">({rate.pax})</span>
                           </dt>
-                          <dd className="whitespace-nowrap font-semibold">{money(total)}</dd>
+                          <dd className="whitespace-nowrap font-semibold"><Price usd={total} /></dd>
                         </div>
                       ))}
                     </dl>

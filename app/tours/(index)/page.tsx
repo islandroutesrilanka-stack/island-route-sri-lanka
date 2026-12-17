@@ -1,3 +1,4 @@
+import Price from "@/components/Price";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
@@ -17,7 +18,7 @@ import { assetBySrc, fromCmsUrl } from "@/lib/media/registry";
 import { slotAsset, slotSrc } from "@/lib/media/slots";
 import { experienceCategories } from "@/lib/experiences";
 import { regions } from "@/lib/regions";
-import { lowestDayRate, money, tripDays } from "@/lib/pricing";
+import { lowestDayRate, tripDays } from "@/lib/pricing";
 import { PackageStance } from "@/components/patterns/TransportRates";
 
 import { splitIfLong } from "@/lib/copy";
@@ -37,11 +38,13 @@ import type { Tour } from "@/lib/tours";
  * not, so only the first half is quoted. One helper because this line appears
  * in three places on this page and they must not diverge.
  */
-const transportNote = (duration: string): string => {
+const transportNote = (duration: string) => {
   const d = tripDays(duration);
-  return d
-    ? ` · transport from ${money(lowestDayRate * d)}`
-    : ` · transport from ${money(lowestDayRate)} a day`;
+  return d ? (
+    <> · transport from <Price usd={lowestDayRate * d} /></>
+  ) : (
+    <> · transport from <Price usd={lowestDayRate} /> a day</>
+  );
 };
 
 /**

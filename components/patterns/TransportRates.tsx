@@ -10,6 +10,7 @@
  * background. It swaps the palette and nothing else — the content, the order
  * and the markup are identical, which is the point.
  */
+import Price from "@/components/Price";
 import Link from "next/link";
 import { ArrowRight, Check, Info, Leaf, MessageCircle, Zap } from "lucide-react";
 import { waLink } from "@/lib/site";
@@ -19,7 +20,6 @@ import { fromCmsUrl } from "@/lib/media/registry";
 import { isAdminUpload } from "@/lib/media/admin-uploads";
 import {
   dayRates,
-  money,
   packageStance,
   rateBasis,
   serviceScope,
@@ -178,7 +178,7 @@ export function RateCards({
             <p
               className={`h-display mt-3 whitespace-nowrap text-4xl ${c.heading} md:text-5xl`}
             >
-              {money(r.usdPerDay)}
+              <Price usd={r.usdPerDay} />
               <span className={`ml-2 align-middle text-base ${c.muted}`}>
                 / day
               </span>
@@ -274,7 +274,7 @@ export function RateBadge({
       ) : (
         <>
           <span className="font-display text-2xl text-ink">
-            {money(usdPerDay)}
+            <Price usd={usdPerDay} />
           </span>{" "}
           per day
         </>
@@ -325,9 +325,9 @@ export function TripCost({
           >
             <span className={`text-[15px] ${c.body}`}>{r.label}</span>
             <span className={`whitespace-nowrap font-display text-2xl ${c.heading}`}>
-              {money(r.usdPerDay * days)}
+              <Price usd={r.usdPerDay * days} />
               <span className={`ml-1.5 font-body text-[12px] ${c.muted}`}>
-                {money(r.usdPerDay)}/day
+                <Price usd={r.usdPerDay} />/day
               </span>
             </span>
           </li>

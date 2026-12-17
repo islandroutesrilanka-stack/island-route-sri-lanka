@@ -12,6 +12,7 @@
  * marks, no skeleton. There are currently zero verified reviews, so this ships
  * journey-only and upgrades itself the moment a real one is added.
  */
+import Price from "@/components/Price";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/motion";
@@ -22,7 +23,7 @@ import type { MediaAsset } from "@/lib/media/types";
 import type { Tour } from "@/lib/tours";
 import type { Destination } from "@/lib/destinations";
 import type { Review } from "@/lib/content";
-import { lowestDayRate, money, tripDays } from "@/lib/pricing";
+import { lowestDayRate, tripDays } from "@/lib/pricing";
 
 export type FeaturedJourney = {
   tour: Tour;
@@ -178,9 +179,11 @@ export default function JourneyStory({ feature }: { feature: FeaturedJourney }) 
             {tour.duration}
             {(() => {
               const d = tripDays(tour.duration);
-              return d
-                ? ` · transport from ${money(lowestDayRate * d)}, all-inclusive`
-                : ` · transport from ${money(lowestDayRate)} a day`;
+              return d ? (
+                <> · transport from <Price usd={lowestDayRate * d} />, all-inclusive</>
+              ) : (
+                <> · transport from <Price usd={lowestDayRate} /> a day</>
+              );
             })()}
           </p>
           <p className="mt-6 text-[16px] leading-relaxed text-ink/75">

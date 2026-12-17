@@ -15,12 +15,13 @@
  * and no effects, so they render on whichever side imports them — server for
  * the static shell, client for the filtered view — from one definition.
  */
+import Price from "@/components/Price";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "./motion";
 import GradientPanel from "./media/GradientPanel";
-import { lowestDayRate, money, tripDays } from "@/lib/pricing";
+import { lowestDayRate, tripDays } from "@/lib/pricing";
 
 /* ------------------------------ Section heading ------------------------------ */
 
@@ -157,7 +158,7 @@ function TransportLine({
     <>
       Transport from{" "}
       <span className={`font-semibold ${accent}`}>
-        {money(d ? lowestDayRate * d : lowestDayRate)}
+        <Price usd={d ? lowestDayRate * d : lowestDayRate} />
       </span>{" "}
       {d ? "for the car" : "a day"} — all-inclusive
     </>

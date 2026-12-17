@@ -10,6 +10,7 @@
  * Desktop: the ask on the left beside one tall photograph, the seven days on
  * the right. Phones: the same, stacked, with the photograph cropped wide.
  */
+import Price from "@/components/Price";
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/motion";
@@ -17,7 +18,7 @@ import Img from "@/components/media/Img";
 import { slotAsset } from "@/lib/media/slots";
 import { getSettings } from "@/lib/data";
 import { winterSunItinerary } from "@/lib/itineraries";
-import { lowestDayRate, money } from "@/lib/pricing";
+import { lowestDayRate } from "@/lib/pricing";
 import { waLink } from "@/lib/site";
 
 const DAYS = winterSunItinerary.length;
@@ -48,7 +49,7 @@ export default async function ItineraryHighlights({
           </p>
           <p className="mt-6 text-ink">
             <span className="h-display whitespace-nowrap text-3xl">
-              {money(lowestDayRate * DAYS)}
+              <Price usd={lowestDayRate * DAYS} />
             </span>
             <span className="ml-2 text-[14px] text-ink/70">
               per vehicle for {DAYS} days, fuel, tolls and the driver included

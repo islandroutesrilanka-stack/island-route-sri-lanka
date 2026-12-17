@@ -14,12 +14,13 @@
  * and a snap rail on phones, where five stacked photographs would be a long
  * scroll before anything else on the page.
  */
+import Price from "@/components/Price";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import Img from "@/components/media/Img";
 import { slotAsset } from "@/lib/media/slots";
 import { getSettings } from "@/lib/data";
-import { lowestDayRate, money } from "@/lib/pricing";
+import { lowestDayRate } from "@/lib/pricing";
 import { waLink } from "@/lib/site";
 
 type Route = {
@@ -85,7 +86,7 @@ export default async function QuickRoutes({ className = "" }: { className?: stri
           <p className="mt-5 text-[15px] leading-relaxed text-ink/70">
             Tap a route and the message is written for you: add your dates and
             how many of you there are. Every quote is per vehicle, from{" "}
-            {money(lowestDayRate)} a day, with nothing added at the end.
+            <Price usd={lowestDayRate} /> a day, with nothing added at the end.
           </p>
         </Reveal>
 

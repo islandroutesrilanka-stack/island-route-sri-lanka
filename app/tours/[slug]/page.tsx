@@ -1,3 +1,4 @@
+import Price from "@/components/Price";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,7 +12,7 @@ import GradientPanel from "@/components/media/GradientPanel";
 import ReviewRail from "@/components/patterns/ReviewRail";
 import { getTours, getTourBySlug, getReviews } from "@/lib/data";
 import { waLink, site } from "@/lib/site";
-import { lowestDayRate, money, tripDays } from "@/lib/pricing";
+import { lowestDayRate, tripDays } from "@/lib/pricing";
 import { PackageStance, TripCost } from "@/components/patterns/TransportRates";
 
 export const revalidate = 60;
@@ -158,9 +159,11 @@ export default async function TourPage({ params }: { params: { slug: string } })
               </span>
               <span className="inline-flex items-center gap-2">
                 <Tag size={15} className="text-copper-light" />{" "}
-                {days
-                  ? `Transport from ${money(lowestDayRate * days)}, all-inclusive`
-                  : `Transport from ${money(lowestDayRate)} a day`}
+                {days ? (
+                  <>Transport from <Price usd={lowestDayRate * days} />, all-inclusive</>
+                ) : (
+                  <>Transport from <Price usd={lowestDayRate} /> a day</>
+                )}
               </span>
             </div>
           </Reveal>

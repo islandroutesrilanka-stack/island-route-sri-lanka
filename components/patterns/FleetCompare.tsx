@@ -8,6 +8,7 @@
  * traveller compares — seats, the model they can picture, the day rate and
  * the trip total.
  */
+import Price from "@/components/Price";
 import { Users, Zap } from "lucide-react";
 import { SectionHeading } from "@/components/ui";
 import { WhatsAppMark } from "@/components/icons";
@@ -66,9 +67,9 @@ export default function FleetCompare({
               <div className="mt-auto pt-6">
                 <p className="flex items-baseline justify-between gap-2 border-t border-ink/12 pt-4">
                   <span className="text-[12px] uppercase tracking-[0.14em] text-ink/55">{days} days</span>
-                  <span className="h-display whitespace-nowrap text-4xl text-ink">{money(r.usdPerDay * days)}</span>
+                  <span className="h-display whitespace-nowrap text-4xl text-ink"><Price usd={r.usdPerDay * days} /></span>
                 </p>
-                <p className="mt-1 text-right text-[13px] text-ink/60">{money(r.usdPerDay)} per day</p>
+                <p className="mt-1 text-right text-[13px] text-ink/60"><Price usd={r.usdPerDay} /> per day</p>
                 <a
                   href={waLink(selectMessage(r, days, trip))}
                   target="_blank"

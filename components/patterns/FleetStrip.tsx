@@ -10,11 +10,12 @@
  * generic stock cars, and a stock sedan at hero scale says nothing true about
  * the business. Names and capacities are honest; a borrowed photograph is not.
  */
+import Price from "@/components/Price";
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { waLink } from "@/lib/site";
 import { seating, type Vehicle } from "@/lib/content";
-import { lowestDayRate, money, rateForVehicle, vehicleWaMessage } from "@/lib/pricing";
+import { lowestDayRate, rateForVehicle, vehicleWaMessage } from "@/lib/pricing";
 
 export default function FleetStrip({ fleet }: { fleet: Vehicle[] }) {
   const shown = fleet.slice(0, 3);
@@ -29,7 +30,7 @@ export default function FleetStrip({ fleet }: { fleet: Vehicle[] }) {
           <h3 className="eyebrow text-copper-light">The fleet</h3>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-sand/60">
             Air-conditioned, maintained and driven by a chauffeur-guide who
-            knows the road. From {money(lowestDayRate)} a day, all-inclusive —
+            knows the road. From <Price usd={lowestDayRate} /> a day, all-inclusive —
             fuel, tolls, parking and your driver&apos;s own costs are already in
             it.
           </p>
@@ -59,7 +60,7 @@ export default function FleetStrip({ fleet }: { fleet: Vehicle[] }) {
                 oversight. */}
             <p className="mt-auto pt-2 text-[13px] text-copper-light">
               {rateForVehicle(v.slug)
-                ? `${money(rateForVehicle(v.slug)!.usdPerDay)} / day`
+                ? <><Price usd={rateForVehicle(v.slug)!.usdPerDay} /> / day</>
                 : "Quoted per route"}
             </p>
             <a

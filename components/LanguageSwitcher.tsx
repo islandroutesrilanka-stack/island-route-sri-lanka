@@ -11,6 +11,7 @@ import {
 } from "react";
 import { Check, Globe } from "lucide-react";
 import Flag from "@/components/Flag";
+import { LANGUAGE_EVENT } from "@/components/Price";
 import { DEFAULT_LANGUAGE, findLanguage, languages } from "@/lib/languages";
 import {
   HOST_ID,
@@ -67,6 +68,8 @@ function publish(code: string) {
   if (code === currentLanguage) return;
   currentLanguage = code;
   listeners.forEach((fn) => fn());
+  // Display prices follow the language: see components/Price.tsx.
+  window.dispatchEvent(new CustomEvent(LANGUAGE_EVENT, { detail: code }));
 }
 
 const subscribe = (fn: () => void) => {

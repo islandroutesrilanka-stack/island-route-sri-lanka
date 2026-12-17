@@ -11,8 +11,9 @@
  * about any named competitor — commission rates vary by platform and listing,
  * and "typically 20–30%" is the defensible version of that statement.
  */
+import Price from "@/components/Price";
 import { BadgePercent, Route, MessageCircle } from "lucide-react";
-import { lowestDayRate, money } from "@/lib/pricing";
+import { lowestDayRate } from "@/lib/pricing";
 import { waLink } from "@/lib/site";
 
 const POINTS = [
@@ -24,7 +25,11 @@ const POINTS = [
   {
     Icon: Route,
     title: "All-inclusive daily pricing",
-    body: `From ${money(lowestDayRate)} a day per vehicle, with fuel, highway tolls, parking and your driver's meals and accommodation covered. Nothing to settle on the road.`,
+    body: (
+      <>
+        From <Price usd={lowestDayRate} /> a day per vehicle, with fuel, highway tolls, parking and your driver&rsquo;s meals and accommodation covered. Nothing to settle on the road.
+      </>
+    ),
   },
   {
     Icon: MessageCircle,
