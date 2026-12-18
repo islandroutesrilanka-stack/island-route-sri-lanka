@@ -305,8 +305,10 @@ export default function Navbar() {
         solid
           ? /* Opaque, not /95 with a blur: at 95% the page scrolling under
                the bar ghosted through it, which on a phone read as faint
-               icons and text caught in the header. */
-            "border-b border-[#d9b56a]/15 bg-[#0b2e26] shadow-[0_10px_30px_-18px_rgba(0,0,0,0.7)]"
+               icons and text caught in the header. No rule along the bottom:
+               a soft green-tinted ambient shadow fades the bar into the page.
+               The border stays (transparent) so the bar height never shifts. */
+            "border-b border-transparent bg-[#0b2e26] shadow-[0_2px_6px_rgba(3,39,34,0.18),0_14px_32px_-6px_rgba(3,39,34,0.32)]"
           : "border-b border-transparent bg-transparent"
       }`}
     >
