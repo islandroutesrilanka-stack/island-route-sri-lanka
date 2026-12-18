@@ -131,8 +131,11 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-12 md:gap-x-8 md:gap-y-12">
           <div className="md:col-span-12 lg:col-span-4">
             <div className="flex items-center gap-3">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand-mark-transparent.png?v=3" alt="" width={160} height={200} className="h-16 w-auto [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.35))]" />
+              <span className="brand-mark">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand-mark-transparent.png?v=3" alt="" width={160} height={200} className="h-16 w-auto [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.35))]" />
+                <span aria-hidden className="brand-sheen" />
+              </span>
               <div>
                 <p className="font-display text-3xl text-sand">Island Route</p>
                 <p className="eyebrow mt-1 text-copper-light">Sri Lanka</p>

@@ -353,6 +353,7 @@ export default function Navbar() {
               {/* The island mark, cut out with no tile. Over the hero photos a soft
                   shadow lifts it; on the light solid bar a thin teal rim
                   keeps the gold and the white wave from washing out. */}
+              <span className="brand-mark">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/brand-mark-transparent.png?v=3"
@@ -365,6 +366,8 @@ export default function Navbar() {
                     : "[filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.35))]"
                 }`}
               />
+              <span aria-hidden className="brand-sheen" />
+              </span>
               <span className="flex items-baseline gap-2.5">
               <span
                 className={`font-display text-xl tracking-[-0.015em] transition-colors md:text-[1.6rem] lg:text-[1.3rem] xl:text-[1.6rem] ${
