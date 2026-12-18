@@ -612,8 +612,8 @@ body {
 }
 
 /* The wordmark keeps its own colour; a band of gold light passes through it
-   as the sun bursts. --brand-shine is a warm bright gold on the dark hero and
-   footer, and a deeper gold on the light scrolled bar. */
+   as the sun bursts. Every surface the mark sits on is dark (hero, the deep
+   green scrolled bar, footer), so one bright gold shine serves all three. */
 .brand-word {
   --brand-shine: #ffd166;
   background-image: linear-gradient(
@@ -629,23 +629,6 @@ body {
   -webkit-text-fill-color: transparent;
   animation: brand-word 7.5s ease-in-out 1.2s infinite both;
 }
-.brand-word--light { --brand-shine: #b8862b; }
-
-/* Light scrolled header: the img swaps to brand-mark-light.png (deep teal
-   and antique gold), and the lights swap to deeper tones so they read on
-   cream instead of washing out. */
-.brand-mark--light .bj-wave .bj-glow { stroke: #0f4c5c; stroke-opacity: 0.35; }
-.brand-mark--light .bj-wave .bj-core { stroke: #1f8a9c; }
-.brand-mark--light .bj-road .bj-glow { stroke: #9a6509; stroke-opacity: 0.45; }
-.brand-mark--light .bj-road .bj-core { stroke: #e8a317; }
-.brand-mark--light .bj-coast .bj-glow { stroke: #b47b14; stroke-opacity: 0.4; }
-.brand-mark--light .bj-coast .bj-core { stroke: #9a6509; }
-.brand-mark--light .bj-burst { stroke: #b47b14; }
-.brand-mark--light .bj-rays { fill: #9a6509; opacity: 0.35; }
-.brand-mark--light .bj-stop0 { stop-color: #f5b83d; stop-opacity: 0.8; }
-.brand-mark--light .bj-stop1 { stop-color: #d99a22; stop-opacity: 0.35; }
-.brand-mark--light .bj-stop2 { stop-color: #b47b14; stop-opacity: 0; }
-
 @keyframes brand-in {
   from { opacity: 0; transform: scale(0.94); }
   to { opacity: 1; transform: none; }

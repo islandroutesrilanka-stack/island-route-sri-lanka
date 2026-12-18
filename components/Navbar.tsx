@@ -306,7 +306,7 @@ export default function Navbar() {
           ? /* Opaque, not /95 with a blur: at 95% the page scrolling under
                the bar ghosted through it, which on a phone read as faint
                icons and text caught in the header. */
-            "border-b border-ink/10 bg-sand"
+            "border-b border-[#d9b56a]/15 bg-[#0b2e26] shadow-[0_10px_30px_-18px_rgba(0,0,0,0.7)]"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -351,43 +351,28 @@ export default function Navbar() {
               translate="no"
               className="group flex items-center gap-2.5 whitespace-nowrap"
             >
-              {/* The island mark, cut out with no tile. Over the hero photos the
-                  bright gold / aqua mark sits on a soft shadow; on the light
-                  solid bar it swaps to the light-surface mark (deep teal waves,
-                  antique-gold island, road and sun) so it stays crisp on cream.
-                  Both are 160x200, so the journey overlay fits either. */}
-              <span className={`brand-mark ${solid ? "brand-mark--light" : ""}`}>
+              {/* The island mark, cut out with no tile. The bar is dark in both
+                  states (transparent over the hero, deep green once solid), so
+                  it is always the bright gold / aqua mark with the bright
+                  journey tones, matching the hero and the footer. */}
+              <span className="brand-mark">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/brand-mark-transparent.png?v=3"
                 alt=""
                 width={160}
                 height={200}
-                className={`h-10 w-auto md:h-12 lg:h-10 xl:h-12 [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.35))] ${
-                  solid ? "hidden" : ""
-                }`}
-              />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/brand-mark-light.png?v=1"
-                alt=""
-                width={160}
-                height={200}
-                className={`h-10 w-auto md:h-12 lg:h-10 xl:h-12 ${solid ? "" : "hidden"}`}
+                className="h-10 w-auto md:h-12 lg:h-10 xl:h-12 [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.35))]"
               />
               <BrandJourney id="nav" />
               </span>
               <span className="flex items-baseline gap-2.5">
-              <span
-                className={`brand-word font-display text-xl tracking-[-0.015em] transition-colors md:text-[1.6rem] lg:text-[1.3rem] xl:text-[1.6rem] ${
-                  solid ? "brand-word--light text-ink" : "text-sand"
-                }`}
-              >
+              <span className="brand-word font-display text-xl tracking-[-0.015em] text-[#fbf6ea] md:text-[1.6rem] lg:text-[1.3rem] xl:text-[1.6rem]">
                 Island Route
               </span>
               <span
                 className={`hidden text-[10px] uppercase tracking-[0.28em] transition-colors min-[1400px]:inline ${
-                  solid ? "text-copper-deep" : "text-sand/70"
+                  solid ? "text-[#e3c27a]" : "text-sand/70"
                 }`}
               >
                 Sri Lanka
@@ -424,13 +409,7 @@ export default function Navbar() {
                     data-nav-active={active ? "" : undefined}
                     aria-current={active ? "page" : undefined}
                     className={`relative block whitespace-nowrap py-1 text-[11px] uppercase tracking-[0.08em] xl:tracking-[0.14em] min-[1440px]:tracking-[0.16em] min-[1600px]:tracking-[0.2em] transition-colors duration-300 ${
-                      solid
-                        ? active
-                          ? "text-copper-deep"
-                          : "text-ink/70 hover:text-ink"
-                        : active
-                          ? "text-copper-light"
-                          : "text-sand/80 hover:text-sand"
+                      active ? "text-copper-light" : "text-sand/80 hover:text-sand"
                     }`}
                   >
                     {l.label}
@@ -443,9 +422,7 @@ export default function Navbar() {
               <span
                 aria-hidden
                 style={{ transform: `translateX(${rule.x}px)`, width: rule.w }}
-                className={`pointer-events-none absolute bottom-1 left-0 h-px origin-left transition-[transform,width,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  solid ? "bg-copper-deep/70" : "bg-copper-light/80"
-                }`}
+                className="pointer-events-none absolute bottom-1 left-0 h-px origin-left bg-copper-light/80 transition-[transform,width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
               />
             )}
           </nav>
@@ -456,7 +433,8 @@ export default function Navbar() {
               className="rise-only"
               style={enter(0.275 + links.length * 0.055, "-8px", "0.5s")}
             >
-              <LanguageSwitcher solid={solid} />
+              {/* `solid` here means "light bar"; ours is dark in both states. */}
+              <LanguageSwitcher solid={false} />
             </div>
 
             <div
@@ -466,11 +444,7 @@ export default function Navbar() {
               <Link
                 href="/book"
                 aria-current={isActive("/book") ? "page" : undefined}
-                className={`inline-block whitespace-nowrap px-3.5 py-3 text-[11px] uppercase tracking-[0.12em] xl:px-5 xl:tracking-[0.16em] min-[1600px]:px-6 min-[1600px]:tracking-[0.2em] transition-all duration-300 ${
-                  solid
-                    ? "bg-ink text-sand hover:bg-copper-deep"
-                    : "bg-sand text-ink hover:bg-copper-deep hover:text-sand"
-                }`}
+                className="inline-block whitespace-nowrap bg-sand px-3.5 py-3 text-[11px] uppercase tracking-[0.12em] text-ink transition-all duration-300 hover:bg-copper-deep hover:text-sand xl:px-5 xl:tracking-[0.16em] min-[1600px]:px-6 min-[1600px]:tracking-[0.2em]"
               >
                 Plan your journey
               </Link>
@@ -480,7 +454,7 @@ export default function Navbar() {
           {/* The mobile pair. Two controls, both 44px, both reachable with
               the thumb that is already holding the phone. */}
           <div className="flex items-center gap-1 lg:hidden">
-            <LanguageSwitcher solid={solid} touch />
+            <LanguageSwitcher solid={false} touch />
 
             <button
               type="button"
@@ -488,9 +462,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-nav"
               onClick={() => setOpen((v) => !v)}
-              className={`-mr-2 flex h-11 w-11 items-center justify-center transition-colors ${
-                solid ? "text-ink" : "text-sand"
-              }`}
+              className="-mr-2 flex h-11 w-11 items-center justify-center text-sand transition-colors"
             >
               {open ? <X size={24} /> : <Menu size={24} />}
             </button>

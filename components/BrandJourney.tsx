@@ -10,8 +10,8 @@
  * All motion is CSS in globals.css (.brand-journey); it is hidden under
  * prefers-reduced-motion, which leaves the plain mark.
  *
- * On the light scrolled header (.brand-mark--light) globals.css swaps every
- * light to deeper antique gold and teal so it reads against cream.
+ * Every surface it sits on is dark (the hero, the deep green scrolled header
+ * and the footer), so the bright tones below are used everywhere.
  *
  * `id` keeps the gradient id unique when the header and footer both render it.
  */
