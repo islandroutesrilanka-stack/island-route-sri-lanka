@@ -350,13 +350,13 @@ export default function Navbar() {
               translate="no"
               className="group flex items-center gap-2.5 whitespace-nowrap"
             >
-              {/* The island mark. Full colour on the solid bar; a sand
-                  silhouette over the hero photos, where the teal would sink. */}
+              {/* The island mark on its own teal tile, so it holds on both the
+                  solid bar and the hero photos. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={solid ? "/brand-mark.png" : "/brand-mark-sand.png"}
+                src="/brand-mark.png?v=2"
                 alt=""
-                width={132}
+                width={160}
                 height={160}
                 className="h-9 w-auto md:h-11 lg:h-9 xl:h-11"
               />

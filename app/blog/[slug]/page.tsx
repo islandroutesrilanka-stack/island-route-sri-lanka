@@ -63,7 +63,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
       "@type": "Organization",
       name: site.name,
       url: site.url,
-      logo: { "@type": "ImageObject", url: `${site.url}/logo.png`, width: 600, height: 600 },
+      logo: { "@type": "ImageObject", url: `${site.url}/logo.png?v=2`, width: 600, height: 600 },
     },
     mainEntityOfPage: `${site.url}/blog/${post.slug}`,
   };

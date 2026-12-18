@@ -464,7 +464,7 @@ if (process.env.NODE_ENV === "production" && placeholders.length > 0) {
   thumbnail crop cannot cut it. A new filename rather than overwriting
   og-default.png, because WhatsApp and Facebook cache previews by image URL.
 */
-export const OG_FALLBACK = "/og-image.png";
+export const OG_FALLBACK = "/og-image.png?v=2";
 
 /** Crops to the 1200×630 ratio social platforms expect. */
 export function toOgImage(src: string): string {

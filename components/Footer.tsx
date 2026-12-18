@@ -132,7 +132,7 @@ export default function Footer() {
           <div className="md:col-span-12 lg:col-span-4">
             <div className="flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand-mark-sand.png" alt="" width={132} height={160} className="h-14 w-auto" />
+              <img src="/brand-mark.png?v=2" alt="" width={160} height={160} className="h-14 w-auto" />
               <div>
                 <p className="font-display text-3xl text-sand">Island Route</p>
                 <p className="eyebrow mt-1 text-copper-light">Sri Lanka</p>

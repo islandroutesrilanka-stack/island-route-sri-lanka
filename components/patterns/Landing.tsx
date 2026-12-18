@@ -175,7 +175,7 @@ export function provider(siteUrl: string) {
     "@id": ORG_ID,
     name: site.name,
     url: siteUrl,
-    logo: `${siteUrl}/logo.png`,
+    logo: `${siteUrl}/logo.png?v=2`,
     telephone: `+${site.whatsappNumber}`,
     email: site.email,
   };

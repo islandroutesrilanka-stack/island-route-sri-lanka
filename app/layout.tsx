@@ -152,20 +152,20 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [ogImage],
     },
     /*
-      The island, sun and wave mark from public/images/Logos, on white. Google
+      The island, sun and wave mark in gold on deep teal. Bump ?v= when the art changes. Google
       takes its search-result site icon from these links: it wants a square
       icon in a multiple of 48px, so every PNG here is one. favicon.ico (16, 32
       and 48 inside) is for browsers and crawlers that only ask for /favicon.ico.
     */
     icons: {
       icon: [
-        { url: "/favicon.ico", sizes: "48x48 32x32 16x16" },
-        { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
-        { url: "/icon-96.png", sizes: "96x96", type: "image/png" },
-        { url: "/icon-144.png", sizes: "144x144", type: "image/png" },
-        { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+        { url: "/favicon.ico?v=2", sizes: "48x48 32x32 16x16" },
+        { url: "/icon-48.png?v=2", sizes: "48x48", type: "image/png" },
+        { url: "/icon-96.png?v=2", sizes: "96x96", type: "image/png" },
+        { url: "/icon-144.png?v=2", sizes: "144x144", type: "image/png" },
+        { url: "/icon-192.png?v=2", sizes: "192x192", type: "image/png" },
       ],
-      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+      apple: [{ url: "/apple-icon.png?v=2", sizes: "180x180", type: "image/png" }],
     },
     robots: {
       index: true,

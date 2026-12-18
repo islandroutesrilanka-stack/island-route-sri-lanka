@@ -193,8 +193,8 @@ export function businessJsonLd(s: BusinessSettings) {
         description: s.seoDescription,
         slogan: site.tagline,
         url: siteUrl,
-        logo: `${siteUrl}/logo.png`,
-        image: `${siteUrl}/og-image.png`,
+        logo: `${siteUrl}/logo.png?v=2`,
+        image: `${siteUrl}/og-image.png?v=2`,
         telephone: s.phoneE164,
         email: s.email,
         address: {
