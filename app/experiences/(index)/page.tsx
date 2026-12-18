@@ -11,6 +11,7 @@ import { slotAsset } from "@/lib/media/slots";
 import { getSettings } from "@/lib/data";
 import { clampDesc } from "@/lib/seo";
 import { siteUrl } from "@/lib/site";
+import { ogDefault } from "@/lib/media/registry";
 
 export const revalidate = 60;
 
@@ -48,6 +49,9 @@ export async function generateMetadata(): Promise<Metadata> {
       title: "Sri Lanka Experiences",
       description:
         "Ways to travel Sri Lanka — and the journeys that deliver them.",
+      /* Metadata merges shallowly: an openGraph block without images drops
+         the layout's brand card too, and the share goes out with no image. */
+      images: [ogDefault],
     },
   };
 }

@@ -18,6 +18,7 @@ import {
 import { slotAsset } from "@/lib/media/slots";
 import { clampDesc } from "@/lib/seo";
 import { siteUrl, waLink } from "@/lib/site";
+import { ogDefault } from "@/lib/media/registry";
 
 export const revalidate = 60;
 
@@ -59,11 +60,15 @@ export async function generateMetadata({
       title: `${category.name} in Sri Lanka`,
       description: category.blurb,
       /*
-        No image, by the same rule the tiles follow: there is no verified
-        photograph that means "Wildlife" rather than one specific animal in one
-        specific park. A card with no image is better than a card whose image is
-        a claim we can't stand behind.
+        No category photograph, by the same rule the tiles follow: there is no
+        verified photograph that means "Wildlife" rather than one specific
+        animal in one specific park. The brand card makes no such claim, and it
+        has to be named here: metadata merges shallowly, so an openGraph block
+        without images drops the layout's card as well, and the share went out
+        with no image at all (WhatsApp shows none; Facebook picks any photo
+        from the page, which is the claim this rule exists to avoid).
       */
+      images: [ogDefault],
     },
   };
 }

@@ -620,37 +620,52 @@ export default function BookingForm({
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     startTransition(async () => {
-      const res =
-        kind === "booking"
-          ? await submitBooking({
-              name: form.name,
-              email: form.email,
-              phone: form.phone,
-              service,
-              tourTitle:
-                tourTitle ??
-                defaultTourTitle ??
-                defaultMessage?.replace(/^I'm interested in: /, ""),
-              travelDate: form.date || undefined,
-              travellers: form.travellers,
-              message: outgoingMessage,
-              company: form.company,
-              /* The calculator's state, structured, for the Telegram alert
-                 only — the stored record is still the message above. The
-                 server recomputes the money from these two; nothing here is
-                 trusted as a figure. */
-              rateId,
-              days,
-              hotelHelp,
-            })
-          : await submitInquiry({
-              name: form.name,
-              email: form.email,
-              phone: form.phone,
-              subject: service || "General enquiry",
-              message: form.message,
-              company: form.company,
-            });
+      /*
+        The actions return their own failures, but the call itself can still
+        reject: the visitor's connection drops, or a deploy lands while the
+        page is open and the old action ID no longer exists. Uncaught, that
+        rejection reached the error boundary and replaced the form (and
+        everything typed into it) with the error page. It now shows as an
+        ordinary error, with the email fallback that carries their text.
+      */
+      let res;
+      try {
+        res =
+          kind === "booking"
+            ? await submitBooking({
+                name: form.name,
+                email: form.email,
+                phone: form.phone,
+                service,
+                tourTitle:
+                  tourTitle ??
+                  defaultTourTitle ??
+                  defaultMessage?.replace(/^I'm interested in: /, ""),
+                travelDate: form.date || undefined,
+                travellers: form.travellers,
+                message: outgoingMessage,
+                company: form.company,
+                /* The calculator's state, structured, for the Telegram alert
+                   only — the stored record is still the message above. The
+                   server recomputes the money from these two; nothing here is
+                   trusted as a figure. */
+                rateId,
+                days,
+                hotelHelp,
+              })
+            : await submitInquiry({
+                name: form.name,
+                email: form.email,
+                phone: form.phone,
+                subject: service || "General enquiry",
+                message: form.message,
+                company: form.company,
+              });
+      } catch {
+        setError("We couldn't reach our server");
+        setState("error");
+        return;
+      }
 
       if (res.ok) {
         setState("saved");
