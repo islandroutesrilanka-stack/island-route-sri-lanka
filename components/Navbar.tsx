@@ -305,10 +305,11 @@ export default function Navbar() {
         solid
           ? /* Opaque, not /95 with a blur: at 95% the page scrolling under
                the bar ghosted through it, which on a phone read as faint
-               icons and text caught in the header. No rule along the bottom:
-               a soft green-tinted ambient shadow fades the bar into the page.
-               The border stays (transparent) so the bar height never shifts. */
-            "border-b border-transparent bg-[#0b2e26] shadow-[0_2px_6px_rgba(3,39,34,0.18),0_14px_32px_-6px_rgba(3,39,34,0.32)]"
+               icons and text caught in the header. The bar itself stays solid
+               so every word and button sits on full-strength green; the fade
+               into the page is the feathered skirt below. The border stays
+               (transparent) so the bar height never shifts. */
+            "border-b border-transparent bg-[#0b2e26]"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -333,6 +334,21 @@ export default function Navbar() {
           className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[linear-gradient(to_bottom,rgba(3,39,34,0.88),rgba(3,39,34,0.78)_45%,rgba(3,39,34,0.34)_72%,transparent)]"
         />
       )}
+      {/*
+        Feathered skirt: the green bar dissolves into the page below instead of
+        ending on a line or a drop shadow. It hangs under the bar (top-full),
+        so it never covers the logo, nav or buttons, and it is absolutely
+        positioned with pointer-events off, so it adds no layout and blocks no
+        clicks. Eased stops (not a straight 2-stop ramp) avoid a visible band
+        where the fade starts. It fades in with the bar via opacity only, and
+        hides while the mobile menu sheet is open, so it never tints the sheet.
+      */}
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-x-0 top-full h-8 bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.82)_18%,rgba(11,46,38,0.52)_42%,rgba(11,46,38,0.24)_66%,rgba(11,46,38,0.07)_86%,rgba(11,46,38,0))] transition-opacity duration-500 md:h-10 ${
+          solid && !open ? "opacity-100" : "opacity-0"
+        }`}
+      />
       {/* `z-10` so the language panel, which drops out of this bar, paints
           over the sheet below it — a later sibling would otherwise win. */}
       <div className="relative z-10 mx-auto max-w-[1600px] px-5 md:px-8 lg:px-6 xl:px-10 min-[1440px]:px-12 min-[1600px]:px-14">
