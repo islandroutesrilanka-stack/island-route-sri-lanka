@@ -116,7 +116,7 @@ export default async function QuickRoutes({ className = "" }: { className?: stri
                       asset={slotAsset(settings.images, `route-${r.slug}`)!}
                       requireVerifiedLocation
                       sizes="(min-width: 768px) 33vw, 78vw"
-                      className="transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      className="transition-transform duration-drift ease-luxury group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     />
                     {/* A scrim under the words only, so the photograph keeps its top. */}
                     <div
@@ -141,7 +141,7 @@ export default async function QuickRoutes({ className = "" }: { className?: stri
                         <ArrowUpRight
                           size={16}
                           aria-hidden
-                          className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                          className="transition-transform duration-base group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
                         />
                       </span>
                     </div>

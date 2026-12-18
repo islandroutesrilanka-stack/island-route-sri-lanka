@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import GradientPanel from "@/components/media/GradientPanel";
 import { site } from "@/lib/site";
+import { DUR, EASE_LUXURY } from "@/lib/motion";
 import {
   HOTEL_ASSIST_LINE,
   MAX_DAYS,
@@ -795,7 +796,7 @@ export default function BookingForm({
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.18 }}
+                  transition={{ duration: DUR.fast, ease: EASE_LUXURY }}
                 >
                   {mode === "journey" && (
                     <>

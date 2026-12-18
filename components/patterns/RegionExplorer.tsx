@@ -362,7 +362,7 @@ export default function RegionExplorer({
               transform: `translate(${rule.x}px, ${rule.y}px)`,
               width: rule.w,
             }}
-            className="pointer-events-none absolute left-0 top-0 h-px bg-copper transition-[transform,width] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="pointer-events-none absolute left-0 top-0 h-px bg-copper transition-[transform,width] duration-slow ease-luxury"
           />
         )}
         {regions.map((r, i) => {
@@ -446,7 +446,7 @@ export default function RegionExplorer({
                   <ChevronDown
                     size={14}
                     aria-hidden
-                    className={`transition-transform duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`transition-transform duration-slow ease-luxury ${
                       notes ? "rotate-180" : ""
                     }`}
                   />
@@ -476,7 +476,7 @@ export default function RegionExplorer({
                     sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw"
                     className={
                       href
-                        ? "transition-transform duration-700 group-hover:scale-105"
+                        ? "transition-transform duration-drift group-hover:scale-[1.04]"
                         : ""
                     }
                   />
@@ -541,7 +541,7 @@ export default function RegionExplorer({
                 <li
                   key={p.name}
                   id={`place-${placeSlug(p.name)}`}
-                  className={`rise-in scroll-mt-24 transition-shadow duration-700 ${
+                  className={`rise-in scroll-mt-24 transition-shadow duration-slow ${
                     focusPlace === placeSlug(p.name)
                       ? "ring-2 ring-copper ring-offset-8 ring-offset-dune"
                       : ""
@@ -604,12 +604,12 @@ export default function RegionExplorer({
               readable, still linked to each file.
             */}
           {credits.length > 0 && (
-            <details className="group mt-6 border-t border-ink/10 pt-5">
+            <details className="disclose group mt-6 border-t border-ink/10 pt-5">
               <summary className="cursor-pointer list-none text-[11px] uppercase tracking-[0.16em] text-ink/65 transition-colors marker:content-none hover:text-ink">
                 Photography credits
                 <span
                   aria-hidden
-                  className="ml-2 inline-block transition-transform group-open:rotate-90"
+                  className="ml-2 inline-block transition-transform duration-slow group-open:rotate-90"
                 >
                   ›
                 </span>

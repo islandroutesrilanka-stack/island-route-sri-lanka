@@ -188,7 +188,7 @@ function TourFrame({
       alt={tour.title}
       fill
       sizes={sizes}
-      className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
+      className="object-cover transition-transform duration-drift ease-luxury group-hover:scale-[1.04]"
     />
   ) : (
     <GradientPanel

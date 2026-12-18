@@ -75,7 +75,7 @@ function Feature({
             }
             fallbackTone={index % 2 === 0 ? "moss" : "deep"}
             fallbackPattern="contour"
-            className="transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
+            className="transition-transform duration-drift ease-luxury group-hover:scale-[1.04]"
           />
           {/*
             NOTE — this component is not currently mounted by any page. The
@@ -183,7 +183,7 @@ export default async function ExperienceRail() {
                 <ArrowRight
                   size={15}
                   aria-hidden
-                  className="shrink-0 translate-y-1 text-ink/60 transition-all group-hover:translate-x-1 group-hover:text-copper-deep"
+                  className="shrink-0 translate-y-1 text-ink/60 transition-[transform,color] group-hover:translate-x-1 group-hover:text-copper-deep"
                 />
                 <span className="sr-only">— {c.blurb}</span>
               </Link>

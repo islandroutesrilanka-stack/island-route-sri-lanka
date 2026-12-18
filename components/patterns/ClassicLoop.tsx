@@ -38,7 +38,7 @@ export function LoopTimeline({ dark = false, openFirst = true }: { dark?: boolea
     <ol className={`border-t ${line}`}>
       {winterSunItinerary.map((d, i) => (
         <li key={d.day} className={`border-b ${line}`}>
-          <details className="group" open={openFirst && i === 0}>
+          <details className="disclose group" open={openFirst && i === 0}>
             <summary
               className={`flex min-h-[64px] cursor-pointer list-none items-center gap-4 py-4 pr-1 [&::-webkit-details-marker]:hidden ${
                 dark ? "hover:bg-sand/[0.04]" : "hover:bg-ink/[0.03]"
@@ -62,7 +62,7 @@ export function LoopTimeline({ dark = false, openFirst = true }: { dark?: boolea
               <ChevronDown
                 size={18}
                 aria-hidden
-                className={`shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none ${
+                className={`shrink-0 transition-transform duration-slow group-open:rotate-180 motion-reduce:transition-none ${
                   dark ? "text-sand/60" : "text-ink/50"
                 }`}
               />

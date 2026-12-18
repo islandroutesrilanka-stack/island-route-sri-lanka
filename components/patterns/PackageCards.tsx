@@ -103,10 +103,10 @@ export default async function PackageCards({
                       <p className="mt-3 text-[13px] leading-relaxed text-ink/75">{p.seasonNote}</p>
                     )}
 
-                    <details className="group mt-5">
+                    <details className="disclose group mt-5">
                       <summary className="tap-target flex cursor-pointer list-none items-center justify-between text-[13px] font-semibold uppercase tracking-[0.14em] text-copper-deep">
                         Day by day
-                        <span aria-hidden className="transition-transform group-open:rotate-45">+</span>
+                        <span aria-hidden className="transition-transform duration-slow group-open:rotate-45">+</span>
                       </summary>
                       <ol className="mt-3 space-y-3 border-l border-ink/15 pl-4">
                         {p.itinerary.map((d) => (

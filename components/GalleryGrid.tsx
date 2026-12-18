@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { GalleryItem } from "@/lib/content";
+import { DUR, EASE_LUXURY } from "@/lib/motion";
 
 /**
  * Display order for the filter bar. Not the list of buttons — the buttons are
@@ -184,10 +185,10 @@ export default function GalleryGrid({ gallery }: { gallery: GalleryItem[] }) {
                 <motion.button
                   key={g.src}
                   layout
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.45, delay: Math.min(i, 9) * 0.04 }}
+                  transition={{ duration: DUR.slow, ease: EASE_LUXURY, delay: Math.min(i, 9) * 0.04 }}
                   type="button"
                   aria-label={`View larger: ${g.caption}`}
                   onClick={(e) => {
@@ -211,7 +212,7 @@ export default function GalleryGrid({ gallery }: { gallery: GalleryItem[] }) {
                       priority={i < 3}
                       placeholder={g.blurDataURL ? "blur" : "empty"}
                       blurDataURL={g.blurDataURL}
-                      className="object-cover transition-transform duration-[1.2s] group-hover:scale-105"
+                      className="object-cover transition-transform duration-drift group-hover:scale-[1.04]"
                     />
                     <div className="absolute inset-0 bg-deep/0 group-hover:bg-deep/25 transition-colors" />
                   </div>
@@ -280,7 +281,7 @@ export default function GalleryGrid({ gallery }: { gallery: GalleryItem[] }) {
                 initial={{ scale: 0.96, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ type: "spring", stiffness: 240, damping: 26 }}
+                transition={{ duration: DUR.base, ease: EASE_LUXURY }}
                 /* `w-full` is load-bearing, not decoration. The reserved box
                    below is `width: min(100%, …)`, and a shrink-to-fit figure
                    gives that percentage nothing definite to resolve against:

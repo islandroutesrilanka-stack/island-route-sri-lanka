@@ -96,7 +96,7 @@ export default function FaqPreview({
           <div className="md:col-span-8">
             <dl className={`border-y ${t.rule} divide-y ${t.divide}`}>
               {faqs.map((f) => (
-                <details key={f.q} className="group py-5">
+                <details key={f.q} className="disclose group py-5">
                   <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-left">
                     <dt
                       className={`font-display text-lg md:text-xl ${t.question}`}
@@ -106,7 +106,7 @@ export default function FaqPreview({
                     <Plus
                       size={18}
                       aria-hidden
-                      className={`mt-1 shrink-0 transition-transform duration-300 group-open:rotate-45 ${t.icon}`}
+                      className={`mt-1 shrink-0 transition-transform duration-slow group-open:rotate-45 ${t.icon}`}
                     />
                   </summary>
                   <dd

@@ -7,7 +7,6 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
-  type CSSProperties,
 } from "react";
 import { Check, Globe } from "lucide-react";
 import Flag from "@/components/Flag";
@@ -222,7 +221,7 @@ export default function LanguageSwitcher({
         aria-expanded={open}
         aria-controls={menuId}
         aria-busy={busy || undefined}
-        className={`flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] transition-colors duration-300 ${
+        className={`flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] transition-colors duration-base ${
           touch ? "h-11 px-2" : "py-1"
         } ${busy ? "opacity-60" : ""} ${
           solid
@@ -249,21 +248,28 @@ export default function LanguageSwitcher({
         <span translate="no">{active.short}</span>
       </button>
 
-      {open && (
-        /* The entrance borrows the header's own keyframe, so reduced motion is
-           already handled — globals.css collapses every animation on the site. */
-        <ul
+      {/*
+        Always mounted, so it can leave as gently as it arrives. It used to be
+        rendered only while open, which meant the close was an unmount: a snap
+        on a header whose every other move is a glide. Closed, it is
+        `invisible`, which takes it out of the tab order and the accessibility
+        tree just as unmounting did. Visibility is in the transition list so
+        it flips at the end of the fade out and at the start of the fade in.
+        Reduced motion is handled by the global block in globals.css.
+      */}
+      <ul
           id={menuId}
           translate="no"
-          style={
-            { "--rise-from": "-6px", "--rise-dur": "0.25s" } as CSSProperties
-          }
           /* A phone in landscape is 360px tall and this list is eight names
              deep, so it is allowed to scroll rather than run off the bottom,
              and to keep that scroll to itself. The cap leaves the last name
              half-showing rather than cleanly cut, which is the only thing
              telling a thumb there is more below. */
-          className={`rise-in absolute top-full z-50 mt-3 max-h-[calc(100vh-5.5rem)] w-44 overflow-y-auto overscroll-contain border border-ink/10 bg-sand py-1.5 shadow-[0_20px_45px_-28px_rgba(16,29,24,0.6)] ${
+          className={`absolute top-full z-50 mt-3 max-h-[calc(100vh-5.5rem)] w-44 origin-top overflow-y-auto overscroll-contain border border-ink/10 bg-sand py-1.5 shadow-[0_20px_45px_-28px_rgba(16,29,24,0.6)] transition-[opacity,transform,visibility] duration-base ${
+            open
+              ? "visible translate-y-0 opacity-100"
+              : "pointer-events-none invisible -translate-y-1.5 opacity-0"
+          } ${
             /*
               In the bar the panel hangs off the page's own right margin, not
               off this trigger — the trigger is not the last thing in the row,
@@ -311,7 +317,6 @@ export default function LanguageSwitcher({
             );
           })}
         </ul>
-      )}
     </div>
   );
 }

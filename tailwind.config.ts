@@ -108,6 +108,27 @@ const config: Config = {
       maxWidth: {
         wrap: "76rem",
       },
+      /*
+        Motion tokens, defined once as custom properties at the top of
+        app/globals.css. DEFAULT is what every bare `transition`,
+        `transition-colors`, `transition-transform` and so on resolves to, so
+        the stock 150ms material curve never reaches the page: a link hover and
+        a card lift share the same calm ease-out as the mobile drawer.
+      */
+      transitionTimingFunction: {
+        DEFAULT: "var(--ease-luxury)",
+        luxury: "var(--ease-luxury)",
+        settle: "var(--ease-settle)",
+      },
+      transitionDuration: {
+        DEFAULT: "var(--dur-fast)",
+        fast: "var(--dur-fast)",
+        base: "var(--dur-base)",
+        page: "var(--dur-page)",
+        slow: "var(--dur-slow)",
+        reveal: "var(--dur-reveal)",
+        drift: "var(--dur-drift)",
+      },
       animation: {
         marquee: "marquee 40s linear infinite",
       },

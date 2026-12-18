@@ -128,7 +128,7 @@ function GridTile({
             sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
             fallbackTone={index % 2 === 0 ? "moss" : "deep"}
             fallbackPattern="contour"
-            className="transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
+            className="transition-transform duration-drift ease-luxury group-hover:scale-[1.04]"
           />
         </div>
 
@@ -196,7 +196,7 @@ function FeatureTile({
             sizes="(min-width: 1216px) 1216px, 100vw"
             fallbackTone="moss"
             fallbackPattern="contour"
-            className="transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
+            className="transition-transform duration-drift ease-luxury group-hover:scale-[1.04]"
           />
 
           {/*

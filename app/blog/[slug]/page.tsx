@@ -147,7 +147,7 @@ export default async function BlogPost({ params }: { params: { slug: string } })
                         alt=""
                         fill
                         sizes="(min-width: 640px) 20rem, 100vw"
-                        className="object-cover transition-transform duration-[1.2s] group-hover:scale-105"
+                        className="object-cover transition-transform duration-drift group-hover:scale-[1.04]"
                       />
                     </div>
                     <h3 className="mt-3 font-display text-xl leading-snug text-ink transition-colors group-hover:text-copper-deep">

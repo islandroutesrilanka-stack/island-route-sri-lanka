@@ -198,12 +198,12 @@ export default async function ExperiencesPage() {
                   every photographer and links each licence. Same pattern as the
                   region explorer, for the same legal reason. */}
               {credits.length > 0 && (
-                <details className="group mt-10 border-t border-ink/10 pt-5">
+                <details className="disclose group mt-10 border-t border-ink/10 pt-5">
                   <summary className="cursor-pointer list-none text-[11px] uppercase tracking-[0.16em] text-ink/65 transition-colors marker:content-none hover:text-ink">
                     Photography credits
                     <span
                       aria-hidden
-                      className="ml-2 inline-block transition-transform group-open:rotate-90"
+                      className="ml-2 inline-block transition-transform duration-slow group-open:rotate-90"
                     >
                       ›
                     </span>

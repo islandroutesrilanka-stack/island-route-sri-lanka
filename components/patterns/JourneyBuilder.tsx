@@ -58,6 +58,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, X } from "lucide-react";
 import { destinations } from "@/lib/destinations";
 import { experienceCategories } from "@/lib/experiences";
+import { DUR, EASE_LUXURY } from "@/lib/motion";
 import {
   filtersToQuery,
   DURATION_LABELS,
@@ -176,7 +177,7 @@ function OptionCard({
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`group relative flex h-full min-h-[64px] w-full flex-col justify-center border px-4 py-3.5 text-left transition-colors duration-200 ${
+      className={`group relative flex h-full min-h-[64px] w-full flex-col justify-center border px-4 py-3.5 text-left transition-colors duration-fast ${
         align === "center" ? "items-center text-center" : "items-start"
       } ${
         selected
@@ -486,8 +487,8 @@ export default function JourneyBuilder() {
             key={current.id}
             {...slide}
             transition={{
-              duration: reduce ? 0.15 : 0.28,
-              ease: [0.22, 1, 0.36, 1],
+              duration: reduce ? 0.15 : DUR.base,
+              ease: EASE_LUXURY,
             }}
           >
             <div className="flex items-start justify-between gap-5">

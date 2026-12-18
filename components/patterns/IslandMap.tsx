@@ -445,7 +445,7 @@ export default function IslandMap({
                   if (isTap(e)) e.preventDefault();
                   select({ kind: "region", slug: r.slug });
                 }}
-                className={`flex min-h-[44px] shrink-0 snap-start items-center whitespace-nowrap border px-4 text-[11px] uppercase tracking-[0.14em] transition-colors duration-300 ${
+                className={`flex min-h-[44px] shrink-0 snap-start items-center whitespace-nowrap border px-4 text-[11px] uppercase tracking-[0.14em] transition-colors duration-base ${
                   on
                     ? "border-copper-light bg-copper-light text-deep"
                     : "border-sand/20 text-sand/75 hover:border-copper-light/60 hover:text-sand"
@@ -537,7 +537,7 @@ export default function IslandMap({
                 {on && pulse}
                 <span
                   aria-hidden
-                  className={`relative block rounded-full transition-all duration-300 ${dot}`}
+                  className={`relative block rounded-full transition-all duration-base ${dot}`}
                 />
               </Link>
             );
@@ -578,7 +578,7 @@ export default function IslandMap({
                     data-map-label={m.name}
                     onClick={(e) => onLabelClick(e, m)}
                     onMouseEnter={() => preview(m.sel)}
-                    className={`pointer-events-auto absolute left-0 top-0 whitespace-nowrap px-1 py-px text-[8px] uppercase leading-[1.3] tracking-[0.08em] transition-colors duration-300 lg:text-[9px] ${
+                    className={`pointer-events-auto absolute left-0 top-0 whitespace-nowrap px-1 py-px text-[8px] uppercase leading-[1.3] tracking-[0.08em] transition-colors duration-base lg:text-[9px] ${
                       on
                         ? "bg-copper-light text-deep"
                         : "bg-deep/80 text-sand hover:text-copper-light"
@@ -655,7 +655,7 @@ export default function IslandMap({
                         select(sel);
                       }
                     }}
-                    className={`inline-flex min-h-[38px] items-center gap-1.5 border px-3 text-[11px] uppercase tracking-[0.12em] transition-colors duration-300 ${
+                    className={`inline-flex min-h-[38px] items-center gap-1.5 border px-3 text-[11px] uppercase tracking-[0.12em] transition-colors duration-base ${
                       on
                         ? "border-copper-light bg-copper-light text-deep"
                         : "border-sand/20 text-sand/80 hover:border-copper-light/60 hover:text-sand"
@@ -677,7 +677,7 @@ export default function IslandMap({
           <Link
             href={placeName ? placeHref(region.slug, placeName) : regionHref(region.slug)}
             scroll={placeName ? undefined : !holdScroll}
-            className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 bg-copper px-5 text-[12px] uppercase tracking-[0.16em] text-white transition-colors duration-300 hover:bg-copper-deep sm:w-auto"
+            className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 bg-copper px-5 text-[12px] uppercase tracking-[0.16em] text-white transition-colors duration-base hover:bg-copper-deep sm:w-auto"
           >
             {placeName ? "Explore destination" : `Explore ${region.name}`}
             <ArrowRight size={15} aria-hidden />
@@ -698,7 +698,7 @@ export default function IslandMap({
                   aria-current={on ? "true" : undefined}
                   onMouseEnter={() => preview({ kind: "region", slug: r.slug })}
                   onFocus={() => preview({ kind: "region", slug: r.slug })}
-                  className={`flex items-center justify-between border-l-2 py-3.5 pl-3 text-[13px] uppercase leading-tight tracking-[0.14em] transition-colors duration-300 ${
+                  className={`flex items-center justify-between border-l-2 py-3.5 pl-3 text-[13px] uppercase leading-tight tracking-[0.14em] transition-colors duration-base ${
                     on
                       ? "border-copper-light text-copper-light"
                       : "border-transparent text-sand/65 hover:text-sand"

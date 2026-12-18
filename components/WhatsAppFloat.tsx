@@ -104,7 +104,7 @@ function MobileContactStack() {
             aria-label={b.label}
             data-wa-source={b.key === "whatsapp" ? "mobile-stack:whatsapp" : undefined}
             data-wa-float
-            className={`relative flex h-[52px] w-[52px] items-center justify-center rounded-full ${b.disc} shadow-[0_6px_16px_rgba(0,0,0,0.22)] transition-[transform,opacity,visibility] duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.06] active:scale-[0.92]`}
+            className={`relative flex h-[52px] w-[52px] items-center justify-center rounded-full ${b.disc} shadow-[0_6px_16px_rgba(0,0,0,0.22)] transition-[transform,opacity,visibility] duration-fast ease-luxury hover:-translate-y-0.5 hover:scale-[1.04] active:scale-[0.96]`}
           >
             {b.key === "whatsapp" && (
               <span aria-hidden className="contact-sonar pointer-events-none absolute inset-0 -z-10 rounded-full bg-[#25D366]" />
@@ -143,7 +143,7 @@ function DesktopWhatsAppButton() {
           animation of its own, so opacity is free to transition.
         */
         data-wa-float
-        className="flex h-14 w-14 items-center justify-center gap-2.5 rounded-full bg-[#25D366] text-[#05301C] shadow-xl ring-1 ring-deep/20 transition-[transform,opacity,visibility] duration-200 ease-out hover:scale-[1.08] active:scale-[0.94] md:w-auto md:pl-4 md:pr-5 md:hover:scale-[1.04]"
+        className="flex h-14 w-14 items-center justify-center gap-2.5 rounded-full bg-[#25D366] text-[#05301C] shadow-xl ring-1 ring-deep/20 transition-[transform,opacity,visibility] duration-fast ease-luxury hover:scale-[1.04] active:scale-[0.96] md:w-auto md:pl-4 md:pr-5 md:hover:scale-[1.03]"
       >
         <WhatsAppMark size={28} />
         <span aria-hidden className="hidden whitespace-nowrap text-[14px] font-semibold leading-none md:inline">

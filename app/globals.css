@@ -7,6 +7,36 @@
   --deep: #032722;
   --copper: #b26a3b;
   --ocean-deep: #043a45;
+
+  /* ── Motion ────────────────────────────────────────────────────────────────
+     One rhythm for the whole site, so a dropdown, an accordion, a card lift
+     and a page change all move like the same object. Tailwind maps these to
+     `ease-luxury|settle` and `duration-fast|base|slow|reveal|drift`, and makes
+     luxury + fast the default for every bare `transition*` utility. framer
+     and the navbar's page fade read the mirror in lib/motion.ts.
+
+     luxury  expo-style ease-out: moves at once, glides to rest. Anything that
+             enters, opens, slides or lifts.
+     settle  soft ease for fades and colour, where a fast start reads as flash.
+
+     fast    hovers, colour, presses               180ms
+     base    small panels, tab content, chevrons    280ms
+     page    the cream-backed route fade            260ms
+     slow    menus, drawers, accordions, underlines 450ms
+     reveal  scroll-in sections, floating controls 700ms
+     drift   image zoom on hover, video dissolves  1200ms
+
+     Nothing overshoots and nothing lifts more than --lift. Reduced motion is
+     handled once, below, for everything at once. */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-settle: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+  --dur-page: 260ms;
+  --dur-slow: 450ms;
+  --dur-reveal: 700ms;
+  --dur-drift: 1200ms;
+  --lift: 16px;
 }
 
 html {
@@ -94,10 +124,10 @@ body {
    in components/motion.tsx; delay is set inline for staggered siblings. */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(var(--lift));
   transition:
-    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity var(--dur-reveal) var(--ease-settle),
+    transform var(--dur-reveal) var(--ease-luxury);
 }
 .reveal.is-in {
   opacity: 1;
@@ -108,7 +138,7 @@ body {
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(var(--rise-from, 16px));
+    transform: translateY(var(--rise-from, var(--lift)));
   }
   to {
     opacity: 1;
@@ -116,7 +146,7 @@ body {
   }
 }
 .rise-in {
-  animation: rise-in var(--rise-dur, 0.45s) cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise-in var(--rise-dur, var(--dur-slow)) var(--ease-luxury) both;
 }
 
 /*
@@ -126,14 +156,14 @@ body {
 */
 @keyframes rise-only {
   from {
-    transform: translateY(var(--rise-from, 16px));
+    transform: translateY(var(--rise-from, var(--lift)));
   }
   to {
     transform: none;
   }
 }
 .rise-only {
-  animation: rise-only var(--rise-dur, 0.45s) cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise-only var(--rise-dur, var(--dur-slow)) var(--ease-luxury) both;
 }
 
 /*
@@ -153,7 +183,7 @@ body {
   }
 }
 .map-pulse {
-  animation: map-pulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: map-pulse 2.2s var(--ease-luxury) infinite;
 }
 @keyframes map-label-in {
   from {
@@ -161,7 +191,7 @@ body {
   }
 }
 .map-label-in {
-  animation: map-label-in 0.3s ease-out both;
+  animation: map-label-in var(--dur-base) var(--ease-settle) both;
 }
 @keyframes map-card-in {
   from {
@@ -174,7 +204,7 @@ body {
   }
 }
 .map-card-in {
-  animation: map-card-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: map-card-in var(--dur-base) var(--ease-luxury) both;
 }
 /* Mobile nav items, entering from the leading edge as the sheet opens. */
 @keyframes slide-in {
@@ -188,16 +218,16 @@ body {
   }
 }
 .slide-in {
-  animation: slide-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: slide-in var(--dur-base) var(--ease-luxury) both;
 }
 
+/* Floating controls and the cookie card: a short rise with a slight grow from
+   just under full size. No overshoot. It used to swell to 1.06 and pull back,
+   which read as a bounce on a site that should feel heavy and calm. */
 @keyframes settle-in {
   from {
     opacity: 0;
-    transform: scale(0.6) translateY(20px);
-  }
-  60% {
-    transform: scale(1.06) translateY(0);
+    transform: translateY(12px) scale(0.94);
   }
   to {
     opacity: 1;
@@ -205,7 +235,7 @@ body {
   }
 }
 .settle-in {
-  animation: settle-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: settle-in var(--dur-reveal) var(--ease-luxury) both;
 }
 
 /* Mobile contact stack (components/WhatsAppFloat.tsx). Each disc pops in
@@ -213,14 +243,10 @@ body {
    alone sends out a soft sonar ring every 2.5s from a span behind it. Only
    opacity and transform animate. The ring peaks at 1.42x (about 11px past the
    52px disc, inside the 12px edge gap), so the page never widens. The ring
-   rests at opacity 0, so with reduced motion it simply never shows. */
-@keyframes contact-pop {
-  0% { opacity: 0; transform: translateY(14px) scale(0.6); }
-  70% { opacity: 1; transform: translateY(-2px) scale(1.06); }
-  100% { opacity: 1; transform: none; }
-}
+   rests at opacity 0, so with reduced motion it simply never shows. The pop
+   is the same overshoot-free settle as the desktop button. */
 .contact-pop {
-  animation: contact-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: settle-in var(--dur-reveal) var(--ease-luxury) both;
 }
 @keyframes contact-sonar {
   0% { opacity: 0.5; transform: scale(1); }
@@ -261,7 +287,7 @@ body {
   }
 }
 .ken-burns {
-  animation: ken-burns 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ken-burns 2.2s var(--ease-luxury) both;
 }
 
 /* Nothing may depend on JavaScript to become visible. */
@@ -323,7 +349,7 @@ body {
   background: currentColor;
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--dur-slow) var(--ease-luxury);
 }
 .link-line:hover::after {
   transform: scaleX(1);
@@ -410,7 +436,7 @@ body {
 /* The chevron rotates to point at the state the panel is in, not the state a
    click would produce — the convention users read fastest. */
 .disclose > summary .disclose-caret {
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--dur-slow) var(--ease-luxury);
 }
 .disclose[open] > summary .disclose-caret {
   transform: rotate(180deg);
@@ -437,9 +463,9 @@ body {
   .disclose::details-content {
     overflow: hidden;
     transition:
-      block-size 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      content-visibility 0.5s allow-discrete,
-      opacity 0.35s ease;
+      block-size var(--dur-slow) var(--ease-luxury),
+      content-visibility var(--dur-slow) allow-discrete,
+      opacity var(--dur-base) var(--ease-settle);
   }
 }
 
@@ -461,9 +487,9 @@ body {
   margin-top: 0;
   opacity: 0;
   transition:
-    grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    margin-top 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.35s ease;
+    grid-template-rows var(--dur-slow) var(--ease-luxury),
+    margin-top var(--dur-slow) var(--ease-luxury),
+    opacity var(--dur-base) var(--ease-settle);
 }
 .tip > * {
   overflow: hidden;

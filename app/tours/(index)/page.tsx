@@ -267,7 +267,7 @@ function SeasonPanel({
                       sizes="(max-width:768px) 100vw, 46vw"
                       fallbackTone="moss"
                       fallbackPattern="contour"
-                      className="transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
+                      className="transition-transform duration-drift ease-luxury group-hover:scale-[1.04]"
                     />
                   </div>
                 </Link>
@@ -331,7 +331,7 @@ function SeasonPanel({
                           sizes="(max-width:640px) 100vw, (max-width:1024px) 46vw, 30vw"
                           fallbackTone="dune"
                           fallbackPattern="contour"
-                          className="transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
+                          className="transition-transform duration-drift ease-luxury group-hover:scale-[1.04]"
                         />
                       </div>
                       <span className="font-display mt-4 block text-lg text-ink transition-colors group-hover:text-copper-deep">

@@ -306,7 +306,7 @@ export default function VideoHero({
                           transform: isActive ? "scale(1.04)" : "scale(1)",
                           transition: `transform ${
                             slideshow.durationMs + 1600
-                          }ms cubic-bezier(0.22, 1, 0.36, 1)`,
+                          }ms var(--ease-luxury)`,
                         }
                   }
                 >
@@ -331,7 +331,7 @@ export default function VideoHero({
       {swapping && (
         <div className="absolute inset-0" aria-hidden="true">
           <div
-            className={`h-full w-full transition-opacity duration-700 ease-out motion-reduce:transition-none ${
+            className={`h-full w-full transition-opacity duration-reveal ease-settle motion-reduce:transition-none ${
               swapPainted ? "opacity-100" : "opacity-0"
             }`}
           >
@@ -403,7 +403,7 @@ export default function VideoHero({
                 ? { objectPosition: focalOf(slides[0]) }
                 : undefined
           }
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1200ms] ease-out ${
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-drift ease-settle ${
             ready && !paused && (!swapping || swapPainted)
               ? "opacity-100"
               : "opacity-0"

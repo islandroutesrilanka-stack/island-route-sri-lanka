@@ -50,7 +50,7 @@ function PostCard({
                 ? "(min-width: 1216px) 1216px, 100vw"
                 : "(min-width: 768px) 50vw, 100vw"
             }
-            className="object-cover transition-transform duration-[1.4s] group-hover:scale-105"
+            className="object-cover transition-transform duration-drift group-hover:scale-[1.04]"
           />
         </div>
         <p className="mt-5 flex flex-wrap items-center gap-x-3 text-[11px] uppercase tracking-[0.16em] text-ink/65">

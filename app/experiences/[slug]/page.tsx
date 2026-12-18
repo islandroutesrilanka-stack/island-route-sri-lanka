@@ -448,7 +448,7 @@ export default async function ExperiencePage({
                     <ArrowRight
                       size={15}
                       aria-hidden
-                      className="shrink-0 translate-y-1 text-ink/60 transition-all group-hover:translate-x-1 group-hover:text-copper-deep"
+                      className="shrink-0 translate-y-1 text-ink/60 transition-[transform,color] group-hover:translate-x-1 group-hover:text-copper-deep"
                     />
                     <span className="sr-only">— {e.category.blurb}</span>
                   </Link>

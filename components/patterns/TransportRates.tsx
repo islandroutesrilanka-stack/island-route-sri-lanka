@@ -239,7 +239,7 @@ export function TierPicture({
           <Img
             asset={photo}
             sizes="(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw"
-            className="transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+            className="transition-transform duration-drift ease-luxury group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
         </>
       ) : (

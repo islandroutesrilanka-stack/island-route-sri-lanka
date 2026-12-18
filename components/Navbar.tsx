@@ -16,6 +16,7 @@ import { Menu, X, Instagram, Facebook } from "lucide-react";
 import LanguageSwitcher, { TranslateHost } from "@/components/LanguageSwitcher";
 import { WhatsAppMark } from "@/components/icons";
 import { socialProfiles, waLink, defaultWaMessage } from "@/lib/site";
+import { DUR_MS, EASE_LUXURY_CSS } from "@/lib/motion";
 
 /**
  * Primary navigation — five destinations and one action.
@@ -233,8 +234,8 @@ export default function Navbar() {
     if (!main?.animate) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const fade = main.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: 260,
-      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+      duration: DUR_MS.page,
+      easing: EASE_LUXURY_CSS,
     });
     return () => fade.cancel();
   }, [pathname]);
@@ -379,7 +380,7 @@ export default function Navbar() {
     transitionDelay: open ? `${0.05 * i}s` : "0s",
   });
 
-  const rise = `transition-[opacity,transform] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+  const rise = `transition-[opacity,transform] duration-slow ease-luxury ${
     open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
   }`;
 
@@ -398,7 +399,7 @@ export default function Navbar() {
     */
     <header
       style={enter(0.05, "-18px", "0.7s")}
-      className={`rise-only fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
+      className={`rise-only fixed inset-x-0 top-0 z-50 transition-colors duration-slow ease-settle ${
         solid && open
           ? /* Menu open: the bar's deep green comes from the fill layer
                below (sized to the bar only); the header behind the sheet is
@@ -443,7 +444,7 @@ export default function Navbar() {
       */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-0 h-56 bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.86)_8%,rgba(11,46,38,0.8)_26%,rgba(11,46,38,0.42)_42%,rgba(11,46,38,0.1)_62%,transparent_80%)] transition-opacity duration-500 before:absolute before:inset-x-0 before:bottom-full before:h-[calc(6rem_+_env(safe-area-inset-top,0px))] before:bg-[#0b2e26] before:content-[''] ${
+        className={`pointer-events-none absolute inset-x-0 top-0 h-56 bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.86)_8%,rgba(11,46,38,0.8)_26%,rgba(11,46,38,0.42)_42%,rgba(11,46,38,0.1)_62%,transparent_80%)] transition-opacity duration-slow ease-settle before:absolute before:inset-x-0 before:bottom-full before:h-[calc(6rem_+_env(safe-area-inset-top,0px))] before:bg-[#0b2e26] before:content-[''] ${
           solid ? "opacity-0" : "opacity-100"
         }`}
       />
@@ -483,7 +484,7 @@ export default function Navbar() {
       */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-[calc(-6rem_-_env(safe-area-inset-top,0px))] bg-[#0b2e26] transition-opacity duration-500 ${
+        className={`pointer-events-none absolute inset-x-0 top-[calc(-6rem_-_env(safe-area-inset-top,0px))] bg-[#0b2e26] transition-opacity duration-slow ease-settle ${
           open
             ? "h-[calc(160px_+_env(safe-area-inset-top,0px))] md:h-[calc(176px_+_env(safe-area-inset-top,0px))]"
             : "h-[calc(151px_+_env(safe-area-inset-top,0px))] md:h-[calc(165px_+_env(safe-area-inset-top,0px))] lg:h-[calc(164px_+_env(safe-area-inset-top,0px))]"
@@ -500,7 +501,7 @@ export default function Navbar() {
           foot, so the swap is never seen. */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 transition-opacity duration-500 ${
+        className={`pointer-events-none absolute inset-x-0 transition-opacity duration-slow ease-settle ${
           overHero && !open
             ? "h-[96px] bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.9)_10%,rgba(11,46,38,0.74)_26%,rgba(11,46,38,0.52)_44%,rgba(11,46,38,0.3)_62%,rgba(11,46,38,0.13)_78%,rgba(11,46,38,0.04)_90%,rgba(11,46,38,0))] md:h-[120px]"
             : "h-[27px] bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.86)_16%,rgba(11,46,38,0.62)_36%,rgba(11,46,38,0.36)_56%,rgba(11,46,38,0.15)_75%,rgba(11,46,38,0.04)_90%,rgba(11,46,38,0))] md:h-[34px]"
@@ -600,7 +601,7 @@ export default function Navbar() {
                     href={l.href}
                     data-nav-active={active ? "" : undefined}
                     aria-current={active ? "page" : undefined}
-                    className={`relative block whitespace-nowrap py-1 text-[11px] uppercase tracking-[0.08em] xl:tracking-[0.14em] min-[1440px]:tracking-[0.16em] min-[1600px]:tracking-[0.2em] transition-colors duration-300 ${
+                    className={`relative block whitespace-nowrap py-1 text-[11px] uppercase tracking-[0.08em] xl:tracking-[0.14em] min-[1440px]:tracking-[0.16em] min-[1600px]:tracking-[0.2em] transition-colors duration-base ${
                       active ? "text-copper-light" : "text-sand/80 hover:text-sand"
                     }`}
                   >
@@ -614,7 +615,7 @@ export default function Navbar() {
               <span
                 aria-hidden
                 style={{ transform: `translateX(${rule.x}px)`, width: rule.w }}
-                className="pointer-events-none absolute bottom-1 left-0 h-px origin-left bg-copper-light/80 transition-[transform,width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="pointer-events-none absolute bottom-1 left-0 h-px origin-left bg-copper-light/80 transition-[transform,width] duration-slow ease-luxury"
               />
             )}
           </nav>
@@ -636,7 +637,7 @@ export default function Navbar() {
               <Link
                 href="/book"
                 aria-current={isActive("/book") ? "page" : undefined}
-                className="inline-block whitespace-nowrap bg-sand px-3.5 py-3 text-[11px] uppercase tracking-[0.12em] text-ink transition-all duration-300 hover:bg-copper-deep hover:text-sand xl:px-5 xl:tracking-[0.16em] min-[1600px]:px-6 min-[1600px]:tracking-[0.2em]"
+                className="inline-block whitespace-nowrap bg-sand px-3.5 py-3 text-[11px] uppercase tracking-[0.12em] text-ink transition-colors duration-base hover:bg-copper-deep hover:text-sand xl:px-5 xl:tracking-[0.16em] min-[1600px]:px-6 min-[1600px]:tracking-[0.2em]"
               >
                 Plan your journey
               </Link>
@@ -682,7 +683,7 @@ export default function Navbar() {
         className={`grid overflow-hidden ${
           leaving && !open
             ? "transition-none"
-            : "transition-[grid-template-rows,opacity,visibility] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            : "transition-[grid-template-rows,opacity,visibility] duration-slow ease-luxury"
         } lg:hidden ${
           open
             ? "visible grid-rows-[1fr] opacity-100"

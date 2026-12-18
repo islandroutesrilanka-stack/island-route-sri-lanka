@@ -76,7 +76,7 @@ export function DestinationCard({
             requireVerifiedLocation
             fallbackTone="moss"
             fallbackPattern="contour"
-            className="transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
+            className="transition-transform duration-drift ease-luxury group-hover:scale-[1.04]"
           />
         </div>
         <div className="pt-4">
@@ -107,7 +107,7 @@ function DestinationFeature({ d, index }: { d: Destination; index: number }) {
               requireVerifiedLocation
               fallbackTone="moss"
               fallbackPattern="contour"
-              className="transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
+              className="transition-transform duration-drift ease-luxury group-hover:scale-[1.04]"
             />
           </div>
         </div>

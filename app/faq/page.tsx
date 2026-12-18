@@ -157,7 +157,7 @@ export default function FaqPage() {
                 <div className="md:col-span-8">
                   <dl className="divide-y divide-ink/10 border-y border-ink/12">
                     {group.faqs.map((f) => (
-                      <details key={f.q} className="group py-5">
+                      <details key={f.q} className="disclose group py-5">
                         <summary className="flex cursor-pointer list-none items-start justify-between gap-6 text-left">
                           <dt className="font-display text-lg text-ink md:text-xl">
                             {f.q}
@@ -165,7 +165,7 @@ export default function FaqPage() {
                           <Plus
                             size={18}
                             aria-hidden
-                            className="mt-1 shrink-0 text-copper-deep transition-transform duration-300 group-open:rotate-45"
+                            className="mt-1 shrink-0 text-copper-deep transition-transform duration-slow group-open:rotate-45"
                           />
                         </summary>
                         <dd className="mt-3 max-w-2xl pr-0 text-[15px] leading-relaxed text-ink/70 sm:pr-10">
