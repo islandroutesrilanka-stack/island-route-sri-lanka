@@ -136,6 +136,43 @@ const enter = (delay: number, from: string, dur: string): CSSProperties =>
     animationDelay: `${delay}s`,
   }) as CSSProperties;
 
+/* The wordmark, one span per letter, each with its place on the pen's path:
+   a = where the letter starts and b = how long its stroke takes, both as
+   fractions of the write-on (--write in globals.css). a is the letter's
+   left edge in Pinyon Script's advances (measured); b is its width × 1.3,
+   so each stroke overlaps the next and the pen never waits. Fractions of
+   the word, so the timing tracks the pen at every size. */
+const WORDMARK: { c: string; a: number; b: number }[] = [
+  { c: "I", a: 0, b: 0.204 },
+  { c: "s", a: 0.127, b: 0.113 },
+  { c: "l", a: 0.184, b: 0.095 },
+  { c: "a", a: 0.227, b: 0.146 },
+  { c: "n", a: 0.309, b: 0.168 },
+  { c: "d", a: 0.408, b: 0.151 },
+  { c: " ", a: 0, b: 0 },
+  { c: "R", a: 0.543, b: 0.256 },
+  { c: "o", a: 0.71, b: 0.133 },
+  { c: "u", a: 0.782, b: 0.148 },
+  { c: "t", a: 0.866, b: 0.092 },
+  { c: "e", a: 0.907, b: 0.121 },
+];
+
+function WordmarkLetters() {
+  return (
+    <>
+      {WORDMARK.map(({ c, a, b }, i) =>
+        c === " " ? (
+          " "
+        ) : (
+          <span key={i} className="brand-l" style={{ "--a": a, "--b": b } as CSSProperties}>
+            {c}
+          </span>
+        ),
+      )}
+    </>
+  );
+}
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -407,11 +444,15 @@ export default function Navbar() {
               <BrandJourney id="nav" />
               </span>
               <span className="flex items-baseline gap-2.5">
-              {/* Gold copperplate wordmark, written on once at load; see
-                  .brand-script in globals.css. The pen track is decoration. */}
-              <span className="relative">
+              {/* Gold copperplate wordmark, written letter by letter at load,
+                  then lit by a passing band of light; see .brand-stance in
+                  globals.css. The light twin and the pen are decoration. */}
+              <span className="brand-stance relative inline-block">
                 <span className="brand-script inline-block text-[1.75rem] md:text-[2.25rem] lg:text-[1.9rem] xl:text-[2.25rem]">
-                  Island Route
+                  <WordmarkLetters />
+                  <span aria-hidden className="brand-shine">
+                    <WordmarkLetters />
+                  </span>
                 </span>
                 <span aria-hidden className="brand-pen-track">
                   <span className="brand-pen" />
