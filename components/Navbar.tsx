@@ -294,6 +294,10 @@ export default function Navbar() {
   }, [open]);
 
   const solid = scrolled || !isHome || open;
+  /* The closed bar's own layers (scrim, fill, fade) follow the page only.
+     Opening the menu never touches them: the sheet layer brings its own green
+     bar and covers them, so one opacity is the only thing that moves. */
+  const barSolid = scrolled || !isHome;
 
   /*
     Exact-or-descendant, not `startsWith`.
@@ -413,17 +417,12 @@ export default function Navbar() {
     */
     <header
       style={enter(0.05, "-18px", "0.7s")}
-      className={`rise-only fixed inset-x-0 top-0 z-50 transition-colors duration-slow ease-luxury ${
-        solid && open
-          ? /* Menu open: the bar's deep green comes from the fill layer
-               below (sized to the bar only); the header behind the sheet is
-               the sheet's own cream, so nothing green shows through while it
-               fades in. Scrolled with the menu closed, the fill + fade layers
-               feather the bar into the page. The border stays (transparent)
-               so the bar height never shifts. */
-            "border-b border-transparent bg-sand"
-          : "border-b border-transparent bg-transparent"
-      }`}
+      /* Always transparent. The open menu's green bar and cream surface live
+         in the sheet layer below, which fades as one; a background-color
+         transition here would repaint on the main thread every frame while
+         the sheet faded on the compositor, and on a phone the two drifted.
+         The border stays (transparent) so the bar height never shifts. */
+      className="rise-only fixed inset-x-0 top-0 z-50 border-b border-transparent bg-transparent"
     >
       {/*
         Scrim keeps nav text legible over bright hero imagery.
@@ -459,7 +458,7 @@ export default function Navbar() {
       <div
         aria-hidden
         className={`pointer-events-none absolute inset-x-0 top-0 h-56 bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.86)_8%,rgba(11,46,38,0.8)_26%,rgba(11,46,38,0.42)_42%,rgba(11,46,38,0.1)_62%,transparent_80%)] transition-opacity duration-slow ease-luxury [will-change:opacity] before:absolute before:inset-x-0 before:bottom-full before:h-[calc(6rem_+_env(safe-area-inset-top,0px))] before:bg-[#0b2e26] before:content-[''] ${
-          solid ? "opacity-0" : "opacity-100"
+          barSolid ? "opacity-0" : "opacity-100"
         }`}
       />
       {/*
@@ -477,8 +476,8 @@ export default function Navbar() {
         the softening begins higher up and reads as one long, gentle feather.
         Eased stops (not a 2-stop ramp) avoid a visible band. Both layers are
         absolutely positioned with pointer-events off (no layout, no blocked
-        clicks) and switch on with opacity only. The fade hides while the
-        mobile menu is open, so it never tints the sheet.
+        clicks) and switch on with opacity only. Opening the mobile menu leaves
+        both alone: the sheet layer brings its own green bar and covers them.
 
         Top bleed: the fill reaches 96px above the bar (plus any top safe
         area), off-screen. On phones the fixed bar can land a fraction of a
@@ -489,25 +488,18 @@ export default function Navbar() {
         every page's top offset stay as they are.
 
         Height: fixed to the bar (bleed + bar, less the fade's overlap), not
-        to the header, because the header also holds the mobile menu sheet.
-        Anchored to the header's bottom, the fill grew with the open sheet
-        and, being positioned, painted over its cream surface. Closed, these
-        heights end exactly where the old bottom-2.5 / md:bottom-3 did
-        (55 / 69 / 68px); open, the fill covers the whole bar and stops at
-        the sheet, which stays on its own cream (bg-sand).
+        to the header's bottom, so it ends exactly where the old
+        bottom-2.5 / md:bottom-3 did (55 / 69 / 68px).
       */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-[calc(-6rem_-_env(safe-area-inset-top,0px))] bg-[#0b2e26] transition-opacity duration-slow ease-luxury [will-change:opacity] ${
-          open
-            ? "h-[calc(160px_+_env(safe-area-inset-top,0px))] md:h-[calc(176px_+_env(safe-area-inset-top,0px))]"
-            : "h-[calc(151px_+_env(safe-area-inset-top,0px))] md:h-[calc(165px_+_env(safe-area-inset-top,0px))] lg:h-[calc(164px_+_env(safe-area-inset-top,0px))]"
-        } ${solid ? "opacity-100" : "opacity-0"}`}
+        className={`pointer-events-none absolute inset-x-0 top-[calc(-6rem_-_env(safe-area-inset-top,0px))] h-[calc(151px_+_env(safe-area-inset-top,0px))] bg-[#0b2e26] transition-opacity duration-slow ease-luxury [will-change:opacity] md:h-[calc(165px_+_env(safe-area-inset-top,0px))] lg:h-[calc(164px_+_env(safe-area-inset-top,0px))] ${
+          barSolid ? "opacity-100" : "opacity-0"
+        }`}
       />
       {/* The fade is placed from the fill's bottom (1px overlap, invisible
           since both are solid green there), not from the header's: the
-          header also holds the sheet, so 100% would be the sheet's bottom.
-          Open, it hangs from the bar's bottom edge over the cream sheet.
+          header's own box is not what the feather should hang from.
           Over the home video it runs 3.5x longer (96 / 120px) on gentler
           stops: the video is lighter than the bar, and the short feather
           read there as a line where the green stopped. Once the video has
@@ -516,12 +508,10 @@ export default function Navbar() {
       <div
         aria-hidden
         className={`pointer-events-none absolute inset-x-0 transition-opacity duration-slow ease-luxury [will-change:opacity] ${
-          overHero && !open
+          overHero
             ? "h-[96px] bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.9)_10%,rgba(11,46,38,0.74)_26%,rgba(11,46,38,0.52)_44%,rgba(11,46,38,0.3)_62%,rgba(11,46,38,0.13)_78%,rgba(11,46,38,0.04)_90%,rgba(11,46,38,0))] md:h-[120px]"
             : "h-[27px] bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.86)_16%,rgba(11,46,38,0.62)_36%,rgba(11,46,38,0.36)_56%,rgba(11,46,38,0.15)_75%,rgba(11,46,38,0.04)_90%,rgba(11,46,38,0))] md:h-[34px]"
-        } ${
-          open ? "top-[63px] md:top-[79px]" : "top-[54px] md:top-[68px] lg:top-[67px]"
-        } ${solid ? "opacity-100" : "opacity-0"}`}
+        } top-[54px] md:top-[68px] lg:top-[67px] ${barSolid ? "opacity-100" : "opacity-0"}`}
       />
       {/* `z-10` so the language panel, which drops out of this bar, paints
           over the sheet below it — a later sibling would otherwise win. */}
@@ -681,33 +671,60 @@ export default function Navbar() {
       </div>
 
       {/*
-        Mobile sheet.
+        Mobile sheet: one layer, one opacity.
 
-        `grid-template-rows: 0fr → 1fr` is the height-auto transition without a
-        measurement — the row resolves to the content's natural height at both
-        ends, so it animates open and shut without anything reading a box. It
-        replaces an AnimatePresence whose only job was the same two states.
+        Everything the open menu adds — the bar's full green, the cream sheet
+        and the feather where the two meet — sits in this one container, and
+        the container's opacity is the only property that animates. The bar's
+        own scrim, fill and fade underneath never change when the menu opens;
+        this layer simply covers them. On a phone there is then nothing to
+        drift: no sibling layers on their own timelines, no background-color
+        repainting on the main thread, no height animating through layout.
+        Earlier versions had all three, and in a desktop browser they stayed in
+        step, but a real phone starts each one on its own frame.
 
-        `visibility` is in the transition list on purpose: it is discrete, so it
-        holds `visible` for the full collapse and only then flips, which both
-        keeps the closing animation on screen and takes the links out of the
-        tab order once they are gone.
+        Always mounted and always laid out at full size, never `hidden`,
+        `invisible` or collapsed to zero height. The browser paints and
+        rasterises it at load, ahead of time, so the first frame of the fade
+        has nothing left to draw — a layer revealed from `visibility: hidden`
+        or a zero-height row has to be painted on the tap, and on a phone that
+        paint is the visible lag. `translateZ(0)` and `will-change: opacity`
+        keep it on its own compositor layer, and nothing inside it is `fixed`,
+        so the transform's containing block changes nothing.
+
+        Closed, its opacity is 0.001, not 0. Chromium and WebKit skip painting
+        a layer that is fully transparent, so at 0 the paint would still wait
+        for the tap; at 0.001 it is painted at load and the tap only changes a
+        compositor value. 0.001 of the cream rounds to nothing on an 8-bit
+        screen, so it stays invisible.
+
+        Closed, it also ignores the pointer and is `inert`, so nothing in it can be
+        tapped, focused or read out while it is invisible. Absolutely
+        positioned, so the header's box stays the height of the bar.
+        Following a link to another page drops the transition (`leaving`), so
+        the sheet goes in the same frame as the new page arrives.
       */}
       <div
-        className={`grid overflow-hidden ${
-          leaving && !open
-            ? "transition-none"
-            : "transition-[grid-template-rows,opacity,visibility] duration-slow ease-luxury"
-        } lg:hidden ${
-          open
-            ? "visible grid-rows-[1fr] opacity-100"
-            : "invisible grid-rows-[0fr] opacity-0"
-        }`}
+        /* React 18 (the App Router's stable build) passes `inert` through
+           only as a string: `true` is dropped with a warning. The types are
+           React 19's boolean, hence the cast. On React 19, make it a boolean. */
+        {...(open ? {} : { inert: "" as unknown as boolean })}
+        aria-hidden={open ? undefined : true}
+        className={`absolute inset-x-0 top-0 [transform:translateZ(0)] [will-change:opacity] ${
+          leaving && !open ? "transition-none" : "transition-opacity duration-slow ease-luxury"
+        } lg:hidden ${open ? "opacity-100" : "pointer-events-none opacity-[0.001]"}`}
       >
+        {/* The bar's green, from the 96px bleed above the screen down to the
+            bar's bottom edge (64 / 80px), so the open bar never depends on
+            the closed bar's layers having faded in. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-[calc(-6rem_-_env(safe-area-inset-top,0px))] h-[calc(160px_+_env(safe-area-inset-top,0px))] bg-[#0b2e26] md:h-[calc(176px_+_env(safe-area-inset-top,0px))]"
+        />
         <nav
           id="mobile-nav"
           aria-label="Main"
-          className="min-h-0 overflow-hidden border-b border-ink/10 bg-sand"
+          className="relative mt-16 border-b border-ink/10 bg-sand md:mt-20"
         >
           {/*
             One centred column.
@@ -876,6 +893,12 @@ export default function Navbar() {
             </div>
           </div>
         </nav>
+        {/* The feather where the green bar meets the cream, drawn over the
+            sheet's top edge (1px overlap with the green, invisible there). */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-[63px] h-[27px] bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.86)_16%,rgba(11,46,38,0.62)_36%,rgba(11,46,38,0.36)_56%,rgba(11,46,38,0.15)_75%,rgba(11,46,38,0.04)_90%,rgba(11,46,38,0))] md:top-[79px] md:h-[34px]"
+        />
       </div>
 
       {/* Google's gadget builds itself in here and is hidden in
