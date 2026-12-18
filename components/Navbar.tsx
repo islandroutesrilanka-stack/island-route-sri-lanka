@@ -139,6 +139,8 @@ const enter = (delay: number, from: string, dur: string): CSSProperties =>
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  // True while the home video is still under the bar (see the fade below).
+  const [overHero, setOverHero] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/";
@@ -147,11 +149,19 @@ export default function Navbar() {
   const [rule, setRule] = useState<{ x: number; w: number } | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const hero = isHome ? document.querySelector("[data-hero]") : null;
+      setOverHero(!!hero && hero.getBoundingClientRect().bottom > 140);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [isHome]);
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -340,13 +350,14 @@ export default function Navbar() {
 
         Top edge: the band starts fully opaque, the exact green of the phone's
         status bar / browser bar (themeColor in app/layout.tsx), and eases to
-        0.92 over its first 14%, so where the bar's tint meets the page there
+        0.86 over its first 8%, holds ~0.8 behind the links, then clears by 80%
+        (about 180px) so the video shows through, so where the bar's tint meets the page there
         is no step in tone. Above it, the same 96px green bleed as the fill
         (::before), so no rounding at the top edge can show the photo.
       */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-0 h-56 bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.92)_14%,rgba(11,46,38,0.84)_45%,rgba(11,46,38,0.36)_72%,transparent)] transition-opacity duration-500 before:absolute before:inset-x-0 before:bottom-full before:h-[calc(6rem_+_env(safe-area-inset-top,0px))] before:bg-[#0b2e26] before:content-[''] ${
+        className={`pointer-events-none absolute inset-x-0 top-0 h-56 bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.86)_8%,rgba(11,46,38,0.8)_26%,rgba(11,46,38,0.42)_42%,rgba(11,46,38,0.1)_62%,transparent_80%)] transition-opacity duration-500 before:absolute before:inset-x-0 before:bottom-full before:h-[calc(6rem_+_env(safe-area-inset-top,0px))] before:bg-[#0b2e26] before:content-[''] ${
           solid ? "opacity-0" : "opacity-100"
         }`}
       />
@@ -395,10 +406,19 @@ export default function Navbar() {
       {/* The fade is placed from the fill's bottom (1px overlap, invisible
           since both are solid green there), not from the header's: the
           header also holds the sheet, so 100% would be the sheet's bottom.
-          Open, it hangs from the bar's bottom edge over the cream sheet. */}
+          Open, it hangs from the bar's bottom edge over the cream sheet.
+          Over the home video it runs 3.5x longer (96 / 120px) on gentler
+          stops: the video is lighter than the bar, and the short feather
+          read there as a line where the green stopped. Once the video has
+          gone it switches back to the short one, over the hero's own dark
+          foot, so the swap is never seen. */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 h-[27px] bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.86)_16%,rgba(11,46,38,0.62)_36%,rgba(11,46,38,0.36)_56%,rgba(11,46,38,0.15)_75%,rgba(11,46,38,0.04)_90%,rgba(11,46,38,0))] transition-opacity duration-500 md:h-[34px] ${
+        className={`pointer-events-none absolute inset-x-0 transition-opacity duration-500 ${
+          overHero && !open
+            ? "h-[96px] bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.9)_10%,rgba(11,46,38,0.74)_26%,rgba(11,46,38,0.52)_44%,rgba(11,46,38,0.3)_62%,rgba(11,46,38,0.13)_78%,rgba(11,46,38,0.04)_90%,rgba(11,46,38,0))] md:h-[120px]"
+            : "h-[27px] bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.86)_16%,rgba(11,46,38,0.62)_36%,rgba(11,46,38,0.36)_56%,rgba(11,46,38,0.15)_75%,rgba(11,46,38,0.04)_90%,rgba(11,46,38,0))] md:h-[34px]"
+        } ${
           open ? "top-[63px] md:top-[79px]" : "top-[54px] md:top-[68px] lg:top-[67px]"
         } ${solid ? "opacity-100" : "opacity-0"}`}
       />
@@ -420,7 +440,7 @@ export default function Navbar() {
             <Link
               href="/"
               translate="no"
-              className="group flex items-center gap-2.5 whitespace-nowrap"
+              className="lockup-nav group flex items-center whitespace-nowrap"
             >
               {/* The island mark, cut out with no tile. The bar is dark in both
                   states (transparent over the hero, deep green once solid), so
@@ -433,23 +453,27 @@ export default function Navbar() {
                 alt=""
                 width={160}
                 height={200}
-                className="h-10 w-auto md:h-12 lg:h-10 xl:h-12 [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.35))]"
+                className="lockup-nav-mark w-auto [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.35))]"
               />
               <BrandJourney id="nav" />
               </span>
               <span className="flex items-baseline gap-2.5">
-              {/* Gold copperplate wordmark, written letter by letter at load,
-                  then lit by a passing band of light; see .brand-stance in
-                  globals.css. The light twin and the pen are decoration. */}
+              {/* Gold copperplate wordmark, written letter by letter at load
+                  by a glowing pen, then traced by a looping gold light-trail;
+                  see .brand-stance in globals.css. The twin, the pen and the
+                  pulse are decoration. */}
               <span className="brand-stance relative inline-block">
-                <span className="brand-script inline-block text-[1.95rem] md:text-[2.25rem] lg:text-[1.9rem] xl:text-[2.25rem]">
+                <span className="brand-script lockup-nav-word inline-block">
                   <WordmarkLetters />
-                  <span aria-hidden className="brand-shine">
+                  <span aria-hidden className="brand-trail">
                     <WordmarkLetters />
                   </span>
                 </span>
                 <span aria-hidden className="brand-pen-track">
                   <span className="brand-pen" />
+                </span>
+                <span aria-hidden className="brand-pulse-track">
+                  <span className="brand-pulse" />
                 </span>
               </span>
               <span

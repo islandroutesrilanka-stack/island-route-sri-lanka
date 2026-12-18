@@ -78,7 +78,7 @@ export default async function HomePage() {
           Full height on phones, where a tall frame is the natural shape. On
           large screens it settles to roughly 21:9 — a film aspect — while never
           collapsing below 42rem or exceeding the viewport. */}
-      <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-deep lg:min-h-0 lg:h-[max(42rem,min(94svh,calc(100vw*9/21)))]">
+      <section data-hero className="relative flex min-h-[100svh] items-end overflow-hidden bg-deep lg:min-h-0 lg:h-[max(42rem,min(94svh,calc(100vw*9/21)))]">
         <VideoHero
           video={hero.video}
           variants={hero.variants}

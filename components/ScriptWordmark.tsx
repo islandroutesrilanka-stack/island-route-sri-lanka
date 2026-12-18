@@ -38,17 +38,20 @@ export function WordmarkLetters() {
 }
 
 /* The footer's wordmark: the same gold copperplate, already written (no
-   pen, no write-on; .brand-settled in globals.css), lit by the same
-   continuous light. Always one line (nowrap): "Island Route" is one name.
+   pen, no write-on; .brand-settled in globals.css), traced by the same
+   looping gold light-trail. Always one line (nowrap): "Island Route" is one name.
    Pass the size classes. */
 export function SettledScriptWordmark({ className = "" }: { className?: string }) {
   return (
     <span translate="no" className="brand-stance brand-settled relative inline-block whitespace-nowrap">
       <span className={`brand-script inline-block ${className}`}>
         <WordmarkLetters />
-        <span aria-hidden className="brand-shine">
+        <span aria-hidden className="brand-trail">
           <WordmarkLetters />
         </span>
+      </span>
+      <span aria-hidden className="brand-pulse-track">
+        <span className="brand-pulse" />
       </span>
     </span>
   );

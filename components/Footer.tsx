@@ -132,17 +132,17 @@ export default function Footer() {
         */}
         <div className="grid gap-10 md:grid-cols-12 md:gap-x-8 md:gap-y-12">
           <div className="md:col-span-12 lg:col-span-4">
-            <div className="flex items-center gap-3">
+            <div className="lockup-foot flex items-center">
               <span className="brand-mark">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/brand-mark-transparent.png?v=3" alt="" width={160} height={200} className="h-16 w-auto [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.35))]" />
+                <img src="/brand-mark-transparent.png?v=3" alt="" width={160} height={200} className="lockup-foot-mark w-auto [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.35))]" />
                 <BrandJourney id="foot" />
               </span>
-              <div>
+              <div className="shrink-0 whitespace-nowrap">
                 {/* The header's gold copperplate, settled (no write-on down
                     here), lit on the same cycle as the mark beside it. */}
                 <p className="leading-none">
-                  <SettledScriptWordmark className="text-[2.6rem] md:text-[2.75rem]" />
+                  <SettledScriptWordmark className="lockup-foot-word" />
                 </p>
                 <p className="eyebrow mt-1 text-copper-light">Sri Lanka</p>
               </div>
