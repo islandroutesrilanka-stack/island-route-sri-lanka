@@ -350,10 +350,18 @@ export default function Navbar() {
         absolutely positioned with pointer-events off (no layout, no blocked
         clicks) and switch on with opacity only. The fade hides while the
         mobile menu is open, so it never tints the sheet.
+
+        Top bleed: the fill reaches 96px above the bar (plus any top safe
+        area), off-screen. On phones the fixed bar can land a fraction of a
+        pixel low while the URL bar collapses, during rubber-band overscroll or
+        on fractional pixel ratios, which used to show a 1px cream sliver of the
+        page above it. With green already behind the edge, no rounding can
+        expose anything. The header box itself is unchanged, so its height and
+        every page's top offset stay as they are.
       */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-0 bottom-2.5 bg-[#0b2e26] transition-opacity duration-500 md:bottom-3 ${
+        className={`pointer-events-none absolute inset-x-0 top-[calc(-6rem_-_env(safe-area-inset-top,0px))] bottom-2.5 bg-[#0b2e26] transition-opacity duration-500 md:bottom-3 ${
           solid ? "opacity-100" : "opacity-0"
         }`}
       />
