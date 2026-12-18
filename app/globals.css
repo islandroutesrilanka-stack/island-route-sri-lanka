@@ -515,12 +515,16 @@ body {
   box-shadow: none !important;
 }
 
-/* ── Brand mark: fade in once, then a slow gold sheen ────────────────────────
+/* ── Brand mark: fade in once, then a looping "journey" ──────────────────────
 
-   The sheen is a light band that slides across a span masked to the mark's
-   own alpha, so it only ever lights the gold lines, the sun and the wave,
-   never the space around them. Transform and opacity only: no layout, no JS.
-   About 1.4s of movement every 7.5s, then rest. */
+   One 7.5s cycle, shared by the mark and the wordmark so they stay in step:
+     0–24%   a soft aqua light runs along the wave crests
+     22–50%  a gold light climbs the winding road to the sun
+     46–84%  the sun blooms and fades; the "Island Route" wordmark catches it
+     84–100% rest
+   The SVG overlay (components/BrandJourney.tsx) shares the PNG's 160x200
+   viewBox, so the lights sit on shapes already drawn underneath. CSS only,
+   no layout changes; everything stops under prefers-reduced-motion. */
 .brand-mark {
   position: relative;
   display: inline-flex;
@@ -529,43 +533,90 @@ body {
 .brand-mark > img {
   animation: brand-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
 }
-.brand-sheen {
+.brand-journey {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   pointer-events: none;
-  -webkit-mask: url("/brand-mark-transparent.png?v=3") center / contain no-repeat;
-  mask: url("/brand-mark-transparent.png?v=3") center / contain no-repeat;
 }
-.brand-sheen::before {
-  content: "";
-  position: absolute;
-  inset: -10% auto -10% 0;
-  width: 60%;
-  background: linear-gradient(
-    105deg,
-    transparent 15%,
-    rgba(255, 244, 214, 0.7) 50%,
-    transparent 85%
+.brand-journey path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 24 200;
+  stroke-dashoffset: 24;
+}
+.brand-journey .bj-glow { stroke-width: 6; stroke-opacity: 0.35; }
+.brand-journey .bj-core { stroke-width: 2.2; }
+.bj-wave .bj-glow { stroke: #38bdf8; }
+.bj-wave .bj-core { stroke: #b6f4ea; }
+.bj-road .bj-glow { stroke: #f5c451; stroke-width: 7; stroke-opacity: 0.5; }
+.bj-road .bj-core { stroke: #fff1bf; stroke-width: 2.6; }
+.bj-wave path { animation: bj-wave 7.5s linear 1.2s infinite both; }
+.bj-road path { animation: bj-road 7.5s linear 1.2s infinite both; }
+.bj-sun {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bj-sun 7.5s ease-out 1.2s infinite both;
+}
+
+/* The wordmark keeps its own colour; a narrow band of gold light passes
+   through it as the sun blooms. --brand-shine is deeper on the light bar. */
+.brand-word {
+  --brand-shine: #fde68a;
+  background-image: linear-gradient(
+    100deg,
+    currentColor 42%,
+    var(--brand-shine) 50%,
+    currentColor 58%
   );
-  transform: translateX(-110%);
-  animation: brand-sheen 7.5s ease-in-out 1.8s infinite;
-  will-change: transform;
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: brand-word 7.5s ease-in-out 1.2s infinite both;
 }
+.brand-word--light { --brand-shine: #b8862b; }
+
 @keyframes brand-in {
   from { opacity: 0; transform: scale(0.94); }
   to { opacity: 1; transform: none; }
 }
-@keyframes brand-sheen {
-  0% { transform: translateX(-110%); }
-  19%, 100% { transform: translateX(175%); }
+@keyframes bj-wave {
+  0% { stroke-dashoffset: 24; opacity: 0; }
+  2% { opacity: 1; }
+  20% { opacity: 1; }
+  24%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes bj-road {
+  0%, 22% { stroke-dashoffset: 24; opacity: 0; }
+  24% { opacity: 1; }
+  44% { opacity: 1; }
+  50%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes bj-sun {
+  0%, 46% { opacity: 0; transform: scale(0.7); }
+  58% { opacity: 1; transform: scale(1); }
+  70% { opacity: 0.7; transform: scale(1.08); }
+  84%, 100% { opacity: 0; transform: scale(1.12); }
+}
+@keyframes brand-word {
+  0%, 52% { background-position: 100% 0; }
+  80%, 100% { background-position: 0% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .brand-mark > img,
-  .brand-sheen::before {
+  .brand-word {
     animation: none !important;
   }
-  .brand-sheen {
+  .brand-journey {
     display: none;
+  }
+  .brand-word {
+    background: none;
+    -webkit-text-fill-color: currentColor;
   }
 }

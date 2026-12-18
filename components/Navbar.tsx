@@ -1,5 +1,6 @@
 "use client";
 
+import BrandJourney from "./BrandJourney";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -366,12 +367,12 @@ export default function Navbar() {
                     : "[filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.35))]"
                 }`}
               />
-              <span aria-hidden className="brand-sheen" />
+              <BrandJourney id="nav" />
               </span>
               <span className="flex items-baseline gap-2.5">
               <span
-                className={`font-display text-xl tracking-[-0.015em] transition-colors md:text-[1.6rem] lg:text-[1.3rem] xl:text-[1.6rem] ${
-                  solid ? "text-ink" : "text-sand"
+                className={`brand-word font-display text-xl tracking-[-0.015em] transition-colors md:text-[1.6rem] lg:text-[1.3rem] xl:text-[1.6rem] ${
+                  solid ? "brand-word--light text-ink" : "text-sand"
                 }`}
               >
                 Island Route

@@ -1,4 +1,5 @@
 import { CurrencyNote } from "@/components/Price";
+import BrandJourney from "./BrandJourney";
 import Link from "next/link";
 import { Instagram, Facebook, MessageCircle } from "lucide-react";
 import { site, waLink, defaultWaMessage, socialProfiles } from "@/lib/site";
@@ -134,10 +135,10 @@ export default function Footer() {
               <span className="brand-mark">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/brand-mark-transparent.png?v=3" alt="" width={160} height={200} className="h-16 w-auto [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.35))]" />
-                <span aria-hidden className="brand-sheen" />
+                <BrandJourney id="foot" />
               </span>
               <div>
-                <p className="font-display text-3xl text-sand">Island Route</p>
+                <p className="font-display text-3xl text-sand"><span className="brand-word">Island Route</span></p>
                 <p className="eyebrow mt-1 text-copper-light">Sri Lanka</p>
               </div>
             </div>
