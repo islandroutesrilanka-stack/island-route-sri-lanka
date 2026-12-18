@@ -399,8 +399,15 @@ export default function Navbar() {
               <BrandJourney id="nav" />
               </span>
               <span className="flex items-baseline gap-2.5">
-              <span className="brand-word font-display text-xl tracking-[-0.015em] text-[#fbf6ea] md:text-[1.6rem] lg:text-[1.3rem] xl:text-[1.6rem]">
-                Island Route
+              {/* Gold copperplate wordmark, written on once at load; see
+                  .brand-script in globals.css. The pen track is decoration. */}
+              <span className="relative">
+                <span className="brand-script inline-block text-[1.75rem] md:text-[2.25rem] lg:text-[1.9rem] xl:text-[2.25rem]">
+                  Island Route
+                </span>
+                <span aria-hidden className="brand-pen-track">
+                  <span className="brand-pen" />
+                </span>
               </span>
               <span
                 className={`hidden text-[10px] uppercase tracking-[0.28em] transition-colors min-[1400px]:inline ${

@@ -629,6 +629,111 @@ body {
   -webkit-text-fill-color: transparent;
   animation: brand-word 7.5s ease-in-out 1.2s infinite both;
 }
+
+/* ── Header wordmark: royal gold copperplate, written on once ─────────────
+   Fill: an ivory → champagne → old-gold ink (#fbf6ea / #e3c27a / #d4af37),
+   with the same light band as .brand-word passing through it on every sun
+   burst (shared 7.5s / 1.2s cycle).
+   Write-on: a soft-edged, script-slanted mask sweeps left → right once at
+   load (0.45s → 2.45s), finishing just before the first sun burst at 3.3s.
+   The pen (.brand-pen) rides the mask edge as a gold glint.
+   The mask exists only inside the keyframes and the animation fills
+   backwards, not forwards, so the resting state has no mask at all: solid
+   and 100% legible. Nothing animates layout, so the bar never shifts. */
+.brand-script {
+  --ink-shine: rgba(255, 244, 205, 0.95);
+  font-family: var(--font-script), "Snell Roundhand", cursive;
+  font-weight: 400;
+  line-height: 1;
+  /* Room for the swash on the I and the flourish on the e, which overhang
+     the advance box and would otherwise be clipped by background-clip. */
+  padding: 0.12em 0.14em 0.16em 0.06em;
+  margin: -0.12em -0.14em -0.16em -0.06em;
+  background-image:
+    linear-gradient(100deg, transparent 40%, var(--ink-shine) 50%, transparent 60%),
+    linear-gradient(180deg, #fbf6ea 0%, #f3e3b4 30%, #e3c27a 58%, #d4af37 100%);
+  background-size: 300% 100%, 100% 100%;
+  background-position: 100% 0, 0 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #e3c27a;
+  /* Lifts the gold off a bright hero photo; invisible on the green bar. */
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.38));
+  animation:
+    brand-write 2s cubic-bezier(0.42, 0.08, 0.3, 1) 0.45s backwards,
+    brand-script-shine 7.5s ease-in-out 1.2s infinite both;
+}
+.brand-pen-track {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: brand-pen-track 2s cubic-bezier(0.42, 0.08, 0.3, 1) 0.45s both;
+}
+.brand-pen {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 0.7em;
+  height: 0.7em;
+  margin: -0.35em -0.35em 0 0;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    #fffdf4 0 12%,
+    rgba(255, 233, 170, 0.85) 28%,
+    rgba(227, 194, 122, 0.35) 52%,
+    rgba(212, 175, 55, 0) 72%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation:
+    brand-pen-glow 2s linear 0.45s both,
+    brand-pen-bob 0.42s ease-in-out 0.45s 5 alternate;
+}
+@keyframes brand-write {
+  /* Mask image is 2.4× the word: black to 40%, clear from 50%. At 100% the
+     window sees only the clear part; at 0% only the black part. */
+  from {
+    -webkit-mask-image: linear-gradient(104deg, #000 40%, transparent 50%);
+    mask-image: linear-gradient(104deg, #000 40%, transparent 50%);
+    -webkit-mask-size: 240% 100%;
+    mask-size: 240% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  to {
+    -webkit-mask-image: linear-gradient(104deg, #000 40%, transparent 50%);
+    mask-image: linear-gradient(104deg, #000 40%, transparent 50%);
+    -webkit-mask-size: 240% 100%;
+    mask-size: 240% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
+}
+@keyframes brand-pen-track {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes brand-pen-glow {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes brand-pen-bob {
+  from { transform: translateY(0.14em); }
+  to { transform: translateY(-0.2em); }
+}
+@keyframes brand-script-shine {
+  0%, 32% { background-position: 100% 0, 0 0; }
+  60%, 100% { background-position: 0% 0, 0 0; }
+}
 @keyframes brand-in {
   from { opacity: 0; transform: scale(0.94); }
   to { opacity: 1; transform: none; }
@@ -681,5 +786,14 @@ body {
   .brand-word {
     background: none;
     -webkit-text-fill-color: currentColor;
+  }
+  /* Static wordmark, fully written, no pen; the gold ink stays. */
+  .brand-script {
+    animation: none !important;
+    -webkit-mask: none;
+    mask: none;
+  }
+  .brand-pen-track {
+    display: none;
   }
 }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Archivo } from "next/font/google";
+import { Fraunces, Archivo, Pinyon_Script } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -63,6 +63,19 @@ const archivo = Archivo({
   display: "swap",
   variable: "--font-body",
   fallback: ["system-ui", "sans-serif"],
+});
+
+/**
+ * Pinyon Script: the copperplate hand used for the header wordmark only
+ * (`.brand-script` in globals.css). One weight, ~20 kB. next/font injects a
+ * size-adjusted fallback, so the swap moves nothing in the nav.
+ */
+const pinyon = Pinyon_Script({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-script",
+  fallback: ["cursive"],
 });
 
 export const viewport: Viewport = {
@@ -213,7 +226,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${frauncesItalic.variable} ${archivo.variable}`}
+      className={`${fraunces.variable} ${frauncesItalic.variable} ${archivo.variable} ${pinyon.variable}`}
     >
       <head>
         <script
