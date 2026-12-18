@@ -350,15 +350,20 @@ export default function Navbar() {
               translate="no"
               className="group flex items-center gap-2.5 whitespace-nowrap"
             >
-              {/* The island mark on its own teal tile, so it holds on both the
-                  solid bar and the hero photos. */}
+              {/* The island mark, cut out with no tile. Over the hero photos a soft
+                  shadow lifts it; on the light solid bar a thin teal rim
+                  keeps the gold and the white wave from washing out. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/brand-mark.png?v=2"
+                src="/brand-mark-transparent.png?v=3"
                 alt=""
                 width={160}
-                height={160}
-                className="h-9 w-auto md:h-11 lg:h-9 xl:h-11"
+                height={200}
+                className={`h-10 w-auto transition-[filter] md:h-12 lg:h-10 xl:h-12 ${
+                  solid
+                    ? "[filter:drop-shadow(0_0_0.6px_#0b3b3a)_drop-shadow(0_0_0.6px_#0b3b3a)_drop-shadow(0_1px_1px_rgba(11,31,25,0.2))]"
+                    : "[filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.35))]"
+                }`}
               />
               <span className="flex items-baseline gap-2.5">
               <span
