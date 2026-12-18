@@ -18,6 +18,7 @@
  */
 
 import { useEffect } from "react";
+import { isChunkLoadError, reloadOnceForChunkError } from "@/lib/chunk-reload";
 
 const DEEP = "#0B1F19";
 const SAND = "#F6F1E6";
@@ -33,7 +34,12 @@ export default function GlobalError({
 }) {
   useEffect(() => {
     console.error("[global error]", error.digest ?? "", error);
+    // A chunk missing mid-deploy: reload once (guarded) instead of stranding the visitor.
+    reloadOnceForChunkError(error);
   }, [error]);
+
+  // reset() re-renders but cannot re-fetch a failed chunk; a full reload can.
+  const retry = () => (isChunkLoadError(error) ? window.location.reload() : reset());
 
   return (
     <html lang="en">
@@ -97,7 +103,7 @@ export default function GlobalError({
           >
             <button
               type="button"
-              onClick={reset}
+              onClick={retry}
               style={{
                 fontFamily: "system-ui, sans-serif",
                 fontSize: "0.8125rem",

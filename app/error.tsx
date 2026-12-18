@@ -15,6 +15,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { RotateCcw } from "lucide-react";
 import { site, waLink } from "@/lib/site";
+import { isChunkLoadError, reloadOnceForChunkError } from "@/lib/chunk-reload";
 
 export default function Error({
   error,
@@ -27,7 +28,12 @@ export default function Error({
     // Surface it for whatever collects logs. The digest is the only handle on
     // a production error, so it's worth keeping next to the message.
     console.error("[route error]", error.digest ?? "", error);
+    // A chunk missing mid-deploy: reload once (guarded) instead of stranding the visitor.
+    reloadOnceForChunkError(error);
   }, [error]);
+
+  // reset() re-renders but cannot re-fetch a failed chunk; a full reload can.
+  const retry = () => (isChunkLoadError(error) ? window.location.reload() : reset());
 
   return (
     <section className="grain relative flex min-h-[70svh] items-center overflow-hidden bg-deep">
@@ -44,7 +50,7 @@ export default function Error({
         <div className="mt-9 flex flex-col gap-4 sm:flex-row">
           <button
             type="button"
-            onClick={reset}
+            onClick={retry}
             className="inline-flex items-center justify-center gap-2.5 bg-copper-deep px-8 py-4 text-[13px] uppercase tracking-[0.16em] text-sand transition-colors hover:bg-copper-light hover:text-deep"
           >
             <RotateCcw size={16} /> Try again
