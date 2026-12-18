@@ -79,7 +79,7 @@ const pinyon = Pinyon_Script({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0B1F19",
+  themeColor: "#0b2e26",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

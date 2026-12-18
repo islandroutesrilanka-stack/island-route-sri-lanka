@@ -337,10 +337,16 @@ export default function Navbar() {
         different greens). The alphas are a step up from the `deep` version
         to keep the same contrast on the slightly lighter green: text-sand/70
         stays above 4.5:1 over a pure white hero.
+
+        Top edge: the band starts fully opaque, the exact green of the phone's
+        status bar / browser bar (themeColor in app/layout.tsx), and eases to
+        0.92 over its first 14%, so where the bar's tint meets the page there
+        is no step in tone. Above it, the same 96px green bleed as the fill
+        (::before), so no rounding at the top edge can show the photo.
       */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-0 h-56 bg-[linear-gradient(to_bottom,rgba(11,46,38,0.92),rgba(11,46,38,0.84)_45%,rgba(11,46,38,0.36)_72%,transparent)] transition-opacity duration-500 ${
+        className={`pointer-events-none absolute inset-x-0 top-0 h-56 bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.92)_14%,rgba(11,46,38,0.84)_45%,rgba(11,46,38,0.36)_72%,transparent)] transition-opacity duration-500 before:absolute before:inset-x-0 before:bottom-full before:h-[calc(6rem_+_env(safe-area-inset-top,0px))] before:bg-[#0b2e26] before:content-[''] ${
           solid ? "opacity-0" : "opacity-100"
         }`}
       />
