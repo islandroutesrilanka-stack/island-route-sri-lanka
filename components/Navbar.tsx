@@ -345,7 +345,7 @@ export default function Navbar() {
       */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-full h-8 bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.82)_18%,rgba(11,46,38,0.52)_42%,rgba(11,46,38,0.24)_66%,rgba(11,46,38,0.07)_86%,rgba(11,46,38,0))] transition-opacity duration-500 md:h-10 ${
+        className={`pointer-events-none absolute inset-x-0 top-full h-[17px] bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.82)_18%,rgba(11,46,38,0.52)_42%,rgba(11,46,38,0.24)_66%,rgba(11,46,38,0.07)_86%,rgba(11,46,38,0))] transition-opacity duration-500 md:h-[22px] ${
           solid && !open ? "opacity-100" : "opacity-0"
         }`}
       />
