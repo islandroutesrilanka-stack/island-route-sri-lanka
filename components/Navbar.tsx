@@ -142,6 +142,8 @@ export default function Navbar() {
   // True while the home video is still under the bar (see the fade below).
   const [overHero, setOverHero] = useState(false);
   const [open, setOpen] = useState(false);
+  /* The sheet link that was tapped for another page, while that page loads. */
+  const [leaving, setLeaving] = useState<string | null>(null);
   const pathname = usePathname();
   const isHome = pathname === "/";
 
@@ -163,7 +165,79 @@ export default function Navbar() {
     };
   }, [isHome]);
 
-  useEffect(() => setOpen(false), [pathname]);
+  /*
+    Closing on a route change. A layout effect, so the sheet goes in the same
+    commit as the new page arrives, before it is painted, and in step with the
+    fade below.
+  */
+  useLayoutEffect(() => setOpen(false), [pathname]);
+
+  /*
+    A sheet link to another page. It used to close the sheet on tap, which
+    collapsed it over the page being left: for the 150-400ms the next page took
+    to arrive, the old one showed through the fading sheet, and then the new
+    one replaced it. Now the tap only marks the link, the sheet stays over the
+    old page, and it goes when the new page commits: instantly (`leaving`
+    turns its transition off) since the new page is fading up from the same
+    cream underneath it, so the two read as one motion. A link to the page
+    already showing (a #section on it, or the page itself) still closes the
+    sheet the usual way, because no route change is coming to do it. A
+    modifier click opens a new tab and leaves the sheet alone.
+  */
+  const follow = (href: string) => (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    const path = href.split(/[?#]/)[0];
+    if (path && path !== pathname) setLeaving(href);
+    else setOpen(false);
+  };
+
+  /*
+    The sheet only exists below lg. Opened on a tablet in portrait and then
+    rotated (or a desktop window widened past 1024px), it vanished while
+    `open` stayed true: the page kept its scroll lock with no visible way to
+    release it, because the close button is lg:hidden too, and the floating
+    WhatsApp button stayed tucked away. Crossing the breakpoint closes it.
+  */
+  useEffect(() => {
+    if (!open) return;
+    const wide = window.matchMedia("(min-width: 1024px)");
+    if (wide.matches) return setOpen(false);
+    const onChange = (e: MediaQueryListEvent) => e.matches && setOpen(false);
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
+  }, [open]);
+
+  /*
+    Page change: the new page fades up from the cream behind it.
+
+    Opacity only, on <main> itself. A transform would make <main> the
+    containing block for every fixed element inside a page (the gallery
+    lightbox, for one) for as long as it ran, and a wrapper would sit between
+    the layout and every page's own markup. Nothing is held back: the new page
+    is already in place and fully interactive, it is only fading in, and the
+    curve is front-loaded so most of it has landed in the first 80ms.
+
+    It runs in a layout effect so it starts before the new page is first
+    painted; in an effect the page would show at full strength for a frame
+    and then blink out. Keyed on the path, so a hash link or a filter that
+    only changes the query never fades, and the first load never does
+    either (the ref starts at the current path, which also keeps
+    StrictMode's second run from fading on mount). WAAPI is not covered by
+    the global reduced-motion rule in globals.css, so it asks for itself.
+  */
+  const shownPath = useRef(pathname);
+  useLayoutEffect(() => {
+    if (shownPath.current === pathname) return;
+    shownPath.current = pathname;
+    const main = document.getElementById("main");
+    if (!main?.animate) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const fade = main.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 260,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+    });
+    return () => fade.cancel();
+  }, [pathname]);
 
   // Close the mobile menu on Escape, and stop the page scrolling behind it
   useEffect(() => {
@@ -172,6 +246,17 @@ export default function Navbar() {
     document.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    /*
+      Hiding the overflow also removes a classic scrollbar (Windows, or any
+      desktop browser narrower than lg), so the viewport grew by its width and
+      the whole bar shifted right, the close button sliding out from under
+      the pointer that had just opened it. Keeping the gutter while locked
+      holds everything where it was. Phones use overlay scrollbars, so there
+      it changes nothing.
+    */
+    const root = document.documentElement;
+    const prevGutter = root.style.scrollbarGutter;
+    root.style.scrollbarGutter = "stable";
     /*
       Tell the page the sheet is open, so the floating WhatsApp button can get
       out of its way (globals.css). The two collide: the float is fixed to the
@@ -188,6 +273,7 @@ export default function Navbar() {
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
+      root.style.scrollbarGutter = prevGutter;
       delete document.documentElement.dataset.navOpen;
     };
   }, [open]);
@@ -567,7 +653,10 @@ export default function Navbar() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls="mobile-nav"
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => {
+                setLeaving(null);
+                setOpen((v) => !v);
+              }}
               className="-mr-2 flex h-11 w-11 items-center justify-center text-sand transition-colors"
             >
               {open ? <X size={24} /> : <Menu size={24} />}
@@ -590,7 +679,11 @@ export default function Navbar() {
         tab order once they are gone.
       */}
       <div
-        className={`grid overflow-hidden transition-[grid-template-rows,opacity,visibility] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+        className={`grid overflow-hidden ${
+          leaving && !open
+            ? "transition-none"
+            : "transition-[grid-template-rows,opacity,visibility] duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+        } lg:hidden ${
           open
             ? "visible grid-rows-[1fr] opacity-100"
             : "invisible grid-rows-[0fr] opacity-0"
@@ -619,15 +712,18 @@ export default function Navbar() {
             style={{
               paddingBottom: "max(2.25rem, env(safe-area-inset-bottom))",
             }}
-            className="max-h-[calc(100svh-4rem)] overflow-y-auto px-6 pt-8 text-center"
+            /* `overscroll-contain`: flinging past the end of the sheet stops
+               there instead of chaining to, and rubber-banding, the page
+               behind it (older iOS Safari ignores the body's scroll lock). */
+            className="max-h-[calc(100svh-4rem)] overflow-y-auto overscroll-contain px-6 pt-8 text-center"
           >
             {menuExplore.map((l, i) => {
-              const active = isActive(l.href);
+              const active = isActive(l.href) || leaving === l.href;
               return (
                 <div key={l.href} style={riseDelay(i)} className={rise}>
                   <Link
                     href={l.href}
-                    onClick={() => setOpen(false)}
+                    onClick={follow(l.href)}
                     aria-current={active ? "page" : undefined}
                     /* `h-display` keeps these in the site's display voice
                        (Fraunces Light, tight). A size down from the old
@@ -665,12 +761,12 @@ export default function Navbar() {
                 </p>
                 <ul className="mt-2">
                   {g.links.map((l) => {
-                    const active = isActive(l.href);
+                    const active = isActive(l.href) || leaving === l.href;
                     return (
                       <li key={l.href}>
                         <Link
                           href={l.href}
-                          onClick={() => setOpen(false)}
+                          onClick={follow(l.href)}
                           aria-current={active ? "page" : undefined}
                           className={`inline-block py-2 text-[15px] transition-colors hover:text-copper-deep ${
                             active ? "text-copper-deep" : "text-ink/80"
