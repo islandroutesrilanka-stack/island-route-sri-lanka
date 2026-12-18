@@ -221,10 +221,12 @@ export default function Navbar() {
     It runs in a layout effect so it starts before the new page is first
     painted; in an effect the page would show at full strength for a frame
     and then blink out. Keyed on the path, so a hash link or a filter that
-    only changes the query never fades, and the first load never does
-    either (the ref starts at the current path, which also keeps
-    StrictMode's second run from fading on mount). WAAPI is not covered by
-    the global reduced-motion rule in globals.css, so it asks for itself.
+    only changes the query never fades. The first load never runs it either:
+    the ref starts at the current path, which also stops StrictMode's second
+    run from fading on mount. A cold load gets the CSS page-enter in
+    globals.css instead, so a first visit never fades twice. WAAPI is not
+    covered by the global reduced-motion rule in globals.css, so it asks for
+    itself.
   */
   const shownPath = useRef(pathname);
   useLayoutEffect(() => {

@@ -2,6 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Fallback for Fraunces while it loads (see the note in app/layout.tsx).
+
+  - Weight 400 keeps the metrics Next generated for the default instance.
+  - Weight 300 is the light display weight, set at large optical sizes where
+    Fraunces is much narrower, so it gets a smaller face.
+  - 104% was fitted across 13 pages at six widths from 390 to 1920. It is the
+    value that keeps the most headings on the same number of lines as the
+    real face.
+  - The ascent and descent overrides are scaled by the size-adjust, so the
+    vertical metrics are the same in both faces.
+*/
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Times New Roman");
+  font-weight: 400;
+  ascent-override: 84.71%;
+  descent-override: 22.09%;
+  line-gap-override: 0%;
+  size-adjust: 115.45%;
+}
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Times New Roman");
+  font-weight: 300;
+  ascent-override: 94.04%;
+  descent-override: 24.52%;
+  line-gap-override: 0%;
+  size-adjust: 104%;
+}
+
 :root {
   --sand: #f8f3e7;
   --deep: #032722;
@@ -22,6 +53,7 @@
      fast    hovers, colour, presses               180ms
      base    small panels, tab content, chevrons    280ms
      page    the cream-backed route fade            260ms
+     enter   first paint of a cold load             380ms
      slow    menus, drawers, accordions, underlines 450ms
      reveal  scroll-in sections, floating controls 700ms
      drift   image zoom on hover, video dissolves  1200ms
@@ -33,6 +65,7 @@
   --dur-fast: 180ms;
   --dur-base: 280ms;
   --dur-page: 260ms;
+  --dur-enter: 380ms;
   --dur-slow: 450ms;
   --dur-reveal: 700ms;
   --dur-drift: 1200ms;
@@ -164,6 +197,41 @@ body {
 }
 .rise-only {
   animation: rise-only var(--rise-dur, var(--dur-slow)) var(--ease-luxury) both;
+}
+
+/*
+  First paint of a cold load. The page content settles in instead of
+  snapping on. The header sits outside <main>, so the brand lockup is steady
+  and visible from the first frame.
+
+  - It is pure CSS and runs off the stylesheet parse. With no JS, slow JS or
+    failed JS it still finishes, so nothing can stay hidden.
+  - <main> persists across client navigations, so this plays once per
+    document. After that the route fade in Navbar.tsx takes over, and there
+    is no double fade.
+  - It starts at 0.01, not 0. Chrome does not count opacity-0 content for
+    Largest Contentful Paint (see rise-only above), and 0.01 is not visible.
+  - Fill is `backwards` only, so no transform outlives the animation. A
+    lingering transform would make <main> the containing block for its fixed
+    descendants, such as the gallery lightbox.
+*/
+@keyframes page-enter {
+  from {
+    opacity: 0.01;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+#main {
+  animation: page-enter var(--dur-enter) var(--ease-luxury) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  #main {
+    animation: none;
+  }
 }
 
 /*

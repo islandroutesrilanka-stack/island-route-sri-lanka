@@ -31,6 +31,8 @@ export const DUR_MS = {
   base: 280,
   /** Route changes: the cream-backed fade of <main>. */
   page: 260,
+  /** Cold load: the CSS page-enter on <main> (globals.css). */
+  enter: 380,
   slow: 450,
   reveal: 700,
   drift: 1200,
@@ -41,6 +43,7 @@ export const DUR = {
   fast: DUR_MS.fast / 1000,
   base: DUR_MS.base / 1000,
   page: DUR_MS.page / 1000,
+  enter: DUR_MS.enter / 1000,
   slow: DUR_MS.slow / 1000,
   reveal: DUR_MS.reveal / 1000,
   drift: DUR_MS.drift / 1000,

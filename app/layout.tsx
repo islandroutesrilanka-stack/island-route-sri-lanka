@@ -30,7 +30,17 @@ const fraunces = Fraunces({
   axes: ["opsz"],
   display: "swap",
   variable: "--font-display",
-  fallback: ["Georgia", "serif"],
+  /*
+   * Next's automatic fallback is sized from Fraunces at its default instance,
+   * which suits 18–20px body copy. The light display headings are set at a
+   * large optical size, where Fraunces draws much narrower. In that fallback
+   * they wrapped onto an extra line and then jumped when the real face
+   * arrived: 0.13–0.17 CLS on the home hero at desktop widths. "Fraunces
+   * Fallback" is defined in globals.css with a separate, narrower face for
+   * weight 300.
+   */
+  adjustFontFallback: false,
+  fallback: ["Fraunces Fallback", "Georgia", "serif"],
 });
 
 /**
