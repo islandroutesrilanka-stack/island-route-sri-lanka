@@ -340,12 +340,13 @@ export default function Navbar() {
       style={enter(0.05, "-18px", "0.7s")}
       className={`rise-only fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
         solid && open
-          ? /* Menu open: the whole bar is solid so it joins the sheet below
-               cleanly. Scrolled with the menu closed, the bar's colour comes
-               from the fill + fade layers below instead, so it can feather
-               into the page. The border stays (transparent) so the bar height
-               never shifts. */
-            "border-b border-transparent bg-[#0b2e26]"
+          ? /* Menu open: the bar's deep green comes from the fill layer
+               below (sized to the bar only); the header behind the sheet is
+               the sheet's own cream, so nothing green shows through while it
+               fades in. Scrolled with the menu closed, the fill + fade layers
+               feather the bar into the page. The border stays (transparent)
+               so the bar height never shifts. */
+            "border-b border-transparent bg-sand"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -395,12 +396,22 @@ export default function Navbar() {
         page above it. With green already behind the edge, no rounding can
         expose anything. The header box itself is unchanged, so its height and
         every page's top offset stay as they are.
+
+        Height: fixed to the bar (bleed + bar, less the fade's overlap), not
+        to the header, because the header also holds the mobile menu sheet.
+        Anchored to the header's bottom, the fill grew with the open sheet
+        and, being positioned, painted over its cream surface. Closed, these
+        heights end exactly where the old bottom-2.5 / md:bottom-3 did
+        (55 / 69 / 68px); open, the fill covers the whole bar and stops at
+        the sheet, which stays on its own cream (bg-sand).
       */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-[calc(-6rem_-_env(safe-area-inset-top,0px))] bottom-2.5 bg-[#0b2e26] transition-opacity duration-500 md:bottom-3 ${
-          solid ? "opacity-100" : "opacity-0"
-        }`}
+        className={`pointer-events-none absolute inset-x-0 top-[calc(-6rem_-_env(safe-area-inset-top,0px))] bg-[#0b2e26] transition-opacity duration-500 ${
+          open
+            ? "h-[calc(160px_+_env(safe-area-inset-top,0px))] md:h-[calc(176px_+_env(safe-area-inset-top,0px))]"
+            : "h-[calc(151px_+_env(safe-area-inset-top,0px))] md:h-[calc(165px_+_env(safe-area-inset-top,0px))] lg:h-[calc(164px_+_env(safe-area-inset-top,0px))]"
+        } ${solid ? "opacity-100" : "opacity-0"}`}
       />
       <div
         aria-hidden
