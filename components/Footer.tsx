@@ -1,5 +1,6 @@
 import { CurrencyNote } from "@/components/Price";
 import BrandJourney from "./BrandJourney";
+import { SettledScriptWordmark } from "./ScriptWordmark";
 import Link from "next/link";
 import { Instagram, Facebook, MessageCircle } from "lucide-react";
 import { site, waLink, defaultWaMessage, socialProfiles } from "@/lib/site";
@@ -138,7 +139,11 @@ export default function Footer() {
                 <BrandJourney id="foot" />
               </span>
               <div>
-                <p className="font-display text-3xl text-sand"><span className="brand-word">Island Route</span></p>
+                {/* The header's gold copperplate, settled (no write-on down
+                    here), lit on the same cycle as the mark beside it. */}
+                <p className="leading-none">
+                  <SettledScriptWordmark className="text-[2.6rem] md:text-[2.75rem]" />
+                </p>
                 <p className="eyebrow mt-1 text-copper-light">Sri Lanka</p>
               </div>
             </div>

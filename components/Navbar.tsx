@@ -1,6 +1,7 @@
 "use client";
 
 import BrandJourney from "./BrandJourney";
+import { WordmarkLetters } from "./ScriptWordmark";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -135,43 +136,6 @@ const enter = (delay: number, from: string, dur: string): CSSProperties =>
     "--rise-dur": dur,
     animationDelay: `${delay}s`,
   }) as CSSProperties;
-
-/* The wordmark, one span per letter, each with its place on the pen's path:
-   a = where the letter starts and b = how long its stroke takes, both as
-   fractions of the write-on (--write in globals.css). a is the letter's
-   left edge in Pinyon Script's advances (measured); b is its width × 1.3,
-   so each stroke overlaps the next and the pen never waits. Fractions of
-   the word, so the timing tracks the pen at every size. */
-const WORDMARK: { c: string; a: number; b: number }[] = [
-  { c: "I", a: 0, b: 0.204 },
-  { c: "s", a: 0.127, b: 0.113 },
-  { c: "l", a: 0.184, b: 0.095 },
-  { c: "a", a: 0.227, b: 0.146 },
-  { c: "n", a: 0.309, b: 0.168 },
-  { c: "d", a: 0.408, b: 0.151 },
-  { c: " ", a: 0, b: 0 },
-  { c: "R", a: 0.543, b: 0.256 },
-  { c: "o", a: 0.71, b: 0.133 },
-  { c: "u", a: 0.782, b: 0.148 },
-  { c: "t", a: 0.866, b: 0.092 },
-  { c: "e", a: 0.907, b: 0.121 },
-];
-
-function WordmarkLetters() {
-  return (
-    <>
-      {WORDMARK.map(({ c, a, b }, i) =>
-        c === " " ? (
-          " "
-        ) : (
-          <span key={i} className="brand-l" style={{ "--a": a, "--b": b } as CSSProperties}>
-            {c}
-          </span>
-        ),
-      )}
-    </>
-  );
-}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -364,13 +328,22 @@ export default function Navbar() {
         The band is taller than the bar it protects (14rem against 5rem) for
         the same reason a film title has a graded top edge: the fade has to
         finish somewhere the eye does not read as an edge.
+
+        Colour: the bar's own green (#0b2e26), not the darker footer `deep`
+        (#032722), so the hero band and the scrolled bar are one colour. It is
+        always mounted and cross-fades with the fill on the same 500ms,
+        instead of vanishing the instant the bar goes solid while the fill
+        is still fading in (which flashed the photo through between two
+        different greens). The alphas are a step up from the `deep` version
+        to keep the same contrast on the slightly lighter green: text-sand/70
+        stays above 4.5:1 over a pure white hero.
       */}
-      {!solid && (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[linear-gradient(to_bottom,rgba(3,39,34,0.88),rgba(3,39,34,0.78)_45%,rgba(3,39,34,0.34)_72%,transparent)]"
-        />
-      )}
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-x-0 top-0 h-56 bg-[linear-gradient(to_bottom,rgba(11,46,38,0.92),rgba(11,46,38,0.84)_45%,rgba(11,46,38,0.36)_72%,transparent)] transition-opacity duration-500 ${
+          solid ? "opacity-0" : "opacity-100"
+        }`}
+      />
       {/*
         Scrolled bar = solid fill + feathered fade, so the green dissolves into
         the page instead of ending on a line.
@@ -413,11 +386,15 @@ export default function Navbar() {
             : "h-[calc(151px_+_env(safe-area-inset-top,0px))] md:h-[calc(165px_+_env(safe-area-inset-top,0px))] lg:h-[calc(164px_+_env(safe-area-inset-top,0px))]"
         } ${solid ? "opacity-100" : "opacity-0"}`}
       />
+      {/* The fade is placed from the fill's bottom (1px overlap, invisible
+          since both are solid green there), not from the header's: the
+          header also holds the sheet, so 100% would be the sheet's bottom.
+          Open, it hangs from the bar's bottom edge over the cream sheet. */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-[calc(100%-10px)] h-[27px] bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.86)_16%,rgba(11,46,38,0.62)_36%,rgba(11,46,38,0.36)_56%,rgba(11,46,38,0.15)_75%,rgba(11,46,38,0.04)_90%,rgba(11,46,38,0))] transition-opacity duration-500 md:top-[calc(100%-12px)] md:h-[34px] ${
-          solid && !open ? "opacity-100" : "opacity-0"
-        }`}
+        className={`pointer-events-none absolute inset-x-0 h-[27px] bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.86)_16%,rgba(11,46,38,0.62)_36%,rgba(11,46,38,0.36)_56%,rgba(11,46,38,0.15)_75%,rgba(11,46,38,0.04)_90%,rgba(11,46,38,0))] transition-opacity duration-500 md:h-[34px] ${
+          open ? "top-[63px] md:top-[79px]" : "top-[54px] md:top-[68px] lg:top-[67px]"
+        } ${solid ? "opacity-100" : "opacity-0"}`}
       />
       {/* `z-10` so the language panel, which drops out of this bar, paints
           over the sheet below it — a later sibling would otherwise win. */}
@@ -459,7 +436,7 @@ export default function Navbar() {
                   then lit by a passing band of light; see .brand-stance in
                   globals.css. The light twin and the pen are decoration. */}
               <span className="brand-stance relative inline-block">
-                <span className="brand-script inline-block text-[1.75rem] md:text-[2.25rem] lg:text-[1.9rem] xl:text-[2.25rem]">
+                <span className="brand-script inline-block text-[1.95rem] md:text-[2.25rem] lg:text-[1.9rem] xl:text-[2.25rem]">
                   <WordmarkLetters />
                   <span aria-hidden className="brand-shine">
                     <WordmarkLetters />
@@ -612,7 +589,7 @@ export default function Navbar() {
             style={{
               paddingBottom: "max(2.25rem, env(safe-area-inset-bottom))",
             }}
-            className="max-h-[calc(100svh-4rem)] overflow-y-auto px-6 pt-4 text-center"
+            className="max-h-[calc(100svh-4rem)] overflow-y-auto px-6 pt-8 text-center"
           >
             {menuExplore.map((l, i) => {
               const active = isActive(l.href);
