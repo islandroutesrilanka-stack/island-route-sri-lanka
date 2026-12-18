@@ -10,6 +10,9 @@
  * All motion is CSS in globals.css (.brand-journey); it is hidden under
  * prefers-reduced-motion, which leaves the plain mark.
  *
+ * On the light scrolled header (.brand-mark--light) globals.css swaps every
+ * light to deeper antique gold and teal so it reads against cream.
+ *
  * `id` keeps the gradient id unique when the header and footer both render it.
  */
 const WAVE =
@@ -37,9 +40,9 @@ export default function BrandJourney({ id }: { id: string }) {
     >
       <defs>
         <radialGradient id={sun}>
-          <stop offset="0" stopColor="#fffbe8" stopOpacity="0.95" />
-          <stop offset="0.45" stopColor="#fde68a" stopOpacity="0.5" />
-          <stop offset="1" stopColor="#f5c451" stopOpacity="0" />
+          <stop className="bj-stop0" offset="0" stopColor="#fffbe8" stopOpacity="0.95" />
+          <stop className="bj-stop1" offset="0.45" stopColor="#fde68a" stopOpacity="0.5" />
+          <stop className="bj-stop2" offset="1" stopColor="#f5c451" stopOpacity="0" />
         </radialGradient>
       </defs>
       {/* Always on: slow-turning ray glints */}

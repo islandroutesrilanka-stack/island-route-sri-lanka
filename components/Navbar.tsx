@@ -351,21 +351,29 @@ export default function Navbar() {
               translate="no"
               className="group flex items-center gap-2.5 whitespace-nowrap"
             >
-              {/* The island mark, cut out with no tile. Over the hero photos a soft
-                  shadow lifts it; on the light solid bar a thin teal rim
-                  keeps the gold and the white wave from washing out. */}
-              <span className="brand-mark">
+              {/* The island mark, cut out with no tile. Over the hero photos the
+                  bright gold / aqua mark sits on a soft shadow; on the light
+                  solid bar it swaps to the light-surface mark (deep teal waves,
+                  antique-gold island, road and sun) so it stays crisp on cream.
+                  Both are 160x200, so the journey overlay fits either. */}
+              <span className={`brand-mark ${solid ? "brand-mark--light" : ""}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/brand-mark-transparent.png?v=3"
                 alt=""
                 width={160}
                 height={200}
-                className={`h-10 w-auto transition-[filter] md:h-12 lg:h-10 xl:h-12 ${
-                  solid
-                    ? "[filter:drop-shadow(0_0_0.6px_#0b3b3a)_drop-shadow(0_0_0.6px_#0b3b3a)_drop-shadow(0_1px_1px_rgba(11,31,25,0.2))]"
-                    : "[filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.35))]"
+                className={`h-10 w-auto md:h-12 lg:h-10 xl:h-12 [filter:drop-shadow(0_1px_2px_rgba(0,0,0,0.35))] ${
+                  solid ? "hidden" : ""
                 }`}
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand-mark-light.png?v=1"
+                alt=""
+                width={160}
+                height={200}
+                className={`h-10 w-auto md:h-12 lg:h-10 xl:h-12 ${solid ? "" : "hidden"}`}
               />
               <BrandJourney id="nav" />
               </span>
