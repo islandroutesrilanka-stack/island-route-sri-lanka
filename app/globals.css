@@ -268,8 +268,8 @@ body {
 
   `visibility` is discrete, so it holds `visible` for the whole fade and only
   then flips — the button dissolves rather than vanishing, and stops taking
-  taps either way. Set by Navbar on the root element; see the Escape and
-  scroll-lock effect there.
+  taps either way. Set by Navbar on the root element; see the
+  nav-open layout effect there.
 */
 [data-nav-open] [data-wa-float] {
   opacity: 0;

@@ -258,6 +258,15 @@ export default function Navbar() {
     const root = document.documentElement;
     const prevGutter = root.style.scrollbarGutter;
     root.style.scrollbarGutter = "stable";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+      root.style.scrollbarGutter = prevGutter;
+    };
+  }, [open]);
+
+  useLayoutEffect(() => {
+    if (!open) return;
     /*
       Tell the page the sheet is open, so the floating WhatsApp button can get
       out of its way (globals.css). The two collide: the float is fixed to the
@@ -269,12 +278,15 @@ export default function Navbar() {
       server component in the root layout with no JavaScript of its own, and
       making it a client component to hide it would add a hydration boundary
       to every page on the site to solve a corner-of-the-screen problem.
+
+      A layout effect, not a plain effect: it runs in the same commit as the
+      sheet's open classes, before the browser paints, so the button starts
+      leaving on the very frame the sheet starts arriving. A plain effect can
+      land a frame or more later on a slow phone, after the sheet is already
+      moving.
     */
     document.documentElement.dataset.navOpen = "true";
     return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
-      root.style.scrollbarGutter = prevGutter;
       delete document.documentElement.dataset.navOpen;
     };
   }, [open]);
@@ -399,7 +411,7 @@ export default function Navbar() {
     */
     <header
       style={enter(0.05, "-18px", "0.7s")}
-      className={`rise-only fixed inset-x-0 top-0 z-50 transition-colors duration-slow ease-settle ${
+      className={`rise-only fixed inset-x-0 top-0 z-50 transition-colors duration-slow ease-luxury ${
         solid && open
           ? /* Menu open: the bar's deep green comes from the fill layer
                below (sized to the bar only); the header behind the sheet is
@@ -444,7 +456,7 @@ export default function Navbar() {
       */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-0 h-56 bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.86)_8%,rgba(11,46,38,0.8)_26%,rgba(11,46,38,0.42)_42%,rgba(11,46,38,0.1)_62%,transparent_80%)] transition-opacity duration-slow ease-settle before:absolute before:inset-x-0 before:bottom-full before:h-[calc(6rem_+_env(safe-area-inset-top,0px))] before:bg-[#0b2e26] before:content-[''] ${
+        className={`pointer-events-none absolute inset-x-0 top-0 h-56 bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.86)_8%,rgba(11,46,38,0.8)_26%,rgba(11,46,38,0.42)_42%,rgba(11,46,38,0.1)_62%,transparent_80%)] transition-opacity duration-slow ease-luxury [will-change:opacity] before:absolute before:inset-x-0 before:bottom-full before:h-[calc(6rem_+_env(safe-area-inset-top,0px))] before:bg-[#0b2e26] before:content-[''] ${
           solid ? "opacity-0" : "opacity-100"
         }`}
       />
@@ -484,7 +496,7 @@ export default function Navbar() {
       */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 top-[calc(-6rem_-_env(safe-area-inset-top,0px))] bg-[#0b2e26] transition-opacity duration-slow ease-settle ${
+        className={`pointer-events-none absolute inset-x-0 top-[calc(-6rem_-_env(safe-area-inset-top,0px))] bg-[#0b2e26] transition-opacity duration-slow ease-luxury [will-change:opacity] ${
           open
             ? "h-[calc(160px_+_env(safe-area-inset-top,0px))] md:h-[calc(176px_+_env(safe-area-inset-top,0px))]"
             : "h-[calc(151px_+_env(safe-area-inset-top,0px))] md:h-[calc(165px_+_env(safe-area-inset-top,0px))] lg:h-[calc(164px_+_env(safe-area-inset-top,0px))]"
@@ -501,7 +513,7 @@ export default function Navbar() {
           foot, so the swap is never seen. */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 transition-opacity duration-slow ease-settle ${
+        className={`pointer-events-none absolute inset-x-0 transition-opacity duration-slow ease-luxury [will-change:opacity] ${
           overHero && !open
             ? "h-[96px] bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.9)_10%,rgba(11,46,38,0.74)_26%,rgba(11,46,38,0.52)_44%,rgba(11,46,38,0.3)_62%,rgba(11,46,38,0.13)_78%,rgba(11,46,38,0.04)_90%,rgba(11,46,38,0))] md:h-[120px]"
             : "h-[27px] bg-[linear-gradient(to_bottom,#0b2e26,rgba(11,46,38,0.86)_16%,rgba(11,46,38,0.62)_36%,rgba(11,46,38,0.36)_56%,rgba(11,46,38,0.15)_75%,rgba(11,46,38,0.04)_90%,rgba(11,46,38,0))] md:h-[34px]"
