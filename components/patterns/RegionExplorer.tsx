@@ -11,7 +11,7 @@ import {
   type CSSProperties,
 } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, X } from "lucide-react";
 import Img from "@/components/media/Img";
 import { destinationAsset } from "@/lib/media/registry";
 import { commonsPlaceAsset, type CommonsPlaceAsset } from "@/lib/media/commons";
@@ -29,6 +29,12 @@ import {
   writeFilter,
   type DestinationFilter,
 } from "@/lib/destination-filter";
+import {
+  getInterest,
+  placeHas,
+  regionForInterest,
+  type InterestSlug,
+} from "@/lib/place-interests";
 
 /**
  * The region explorer.
@@ -60,6 +66,12 @@ import {
  *   • Only places with a published guide are linked. The rest are genuine stops
  *     with no page written yet, so their cards carry the copy and no link. A
  *     link to a 404 costs more than a card that simply doesn't offer one.
+ *
+ *   • An interest narrows the panel, it never hides a region. With
+ *     `?interest=` set (the "By interest" mode of the map above), each tab
+ *     shows how many of its places fit, the panel shows only those, and a
+ *     quiet bar says so with a way to clear it. A region with none says where
+ *     the interest does live instead of showing an empty grid.
  *
  *   • A photograph and a guide are separate things. They used to be the same
  *     thing here — the image resolved through `destinationAsset(d)`, so a place
@@ -129,13 +141,24 @@ export default function RegionExplorer({
      above picked it: the visitor is looking at the map, and the card waits
      below with its ring on until they scroll down or choose again. */
   const scrollToFocus = useRef(false);
-  const select = useCallback((slug: string) => {
-    setChanged(true);
-    setActive(slug);
-    setFocusPlace(null);
-    /* Tell the map on /destinations, and keep the URL saying what is open. */
-    writeFilter({ region: slug, place: null, source: "explorer" });
-  }, []);
+  /* The interest the map above has chosen, if any. Set only from the URL and
+     the map; the explorer can clear it but not choose one. */
+  const [interest, setInterest] = useState<InterestSlug | null>(null);
+  const select = useCallback(
+    (slug: string) => {
+      setChanged(true);
+      setActive(slug);
+      setFocusPlace(null);
+      /* Tell the map on /destinations, and keep the URL saying what is open. */
+      writeFilter({ region: slug, place: null, interest, source: "explorer" });
+    },
+    [interest],
+  );
+
+  const clearInterest = () => {
+    setInterest(null);
+    writeFilter({ region: active, place: focusPlace, interest: null, source: "explorer" });
+  };
 
   /* The island map on /destinations filters this explorer. */
   useEffect(() => {
@@ -144,6 +167,7 @@ export default function RegionExplorer({
       if (d.source === "explorer") return;
       setChanged(true);
       setActive(d.region);
+      setInterest(d.interest);
       scrollToFocus.current = false;
       setFocusPlace(d.place);
     };
@@ -171,7 +195,9 @@ export default function RegionExplorer({
   */
   useEffect(() => {
     const f = readFilter();
-    if (f.region) setActive(f.region);
+    if (f.interest) setInterest(f.interest);
+    const r = f.region ?? (f.interest ? regionForInterest(f.interest, null) : null);
+    if (r) setActive(r);
     /* #place-<slug>: a place the map names but that has no guide of its own.
        Remember it; the effect below scrolls to its card once the region's
        cards are the ones on screen. ?place=<slug> is the map on this page
@@ -222,6 +248,27 @@ export default function RegionExplorer({
     [bySlug],
   );
   const published = places.filter((p) => rowFor(p)?.guide);
+  const activeInterest = getInterest(interest);
+  const fits = useCallback(
+    (name: string) => !interest || placeHas(placeSlug(name), interest),
+    [interest],
+  );
+  /* Per-tab counts for the chosen interest, and where it mostly lives. */
+  const matchCount = useMemo(
+    () =>
+      interest
+        ? Object.fromEntries(
+            regions.map((r) => [
+              r.slug,
+              r.places.filter((n) => placeHas(placeSlug(n), interest)).length,
+            ]),
+          )
+        : null,
+    [interest],
+  );
+  const bestRegion = interest
+    ? regions.find((r) => r.slug === regionForInterest(interest, null)) ?? null
+    : null;
 
   /*
     Resolve each card's photograph once, here, rather than inline in the map.
@@ -272,21 +319,22 @@ export default function RegionExplorer({
      to know here?" — so it gets a single answer. Off by default: the panel's
      job at rest is eleven photographs and eleven place names. */
   const [notes, setNotes] = useState(false);
-  const hasTips = cards.some((c) => c.note.rest);
+  const shown = useMemo(() => cards.filter((c) => fits(c.place.name)), [cards, fits]);
+  const hasTips = shown.some((c) => c.note.rest);
 
   /* CC BY, CC BY-SA and the Free Art Licence all require attribution. De-duped
      by src because one file could legitimately serve two places. */
   const credits = useMemo(() => {
     const seen = new Set<string>();
     const out: CommonsPlaceAsset[] = [];
-    for (const c of cards) {
+    for (const c of shown) {
       if (c.commons && !seen.has(c.commons.src)) {
         seen.add(c.commons.src);
         out.push(c.commons);
       }
     }
     return out;
-  }, [cards]);
+  }, [shown]);
 
   /* Roving tabindex: only the selected tab is in the tab order, arrows move
      between them. Standard tab-widget behaviour, and the reason this is a
@@ -337,7 +385,8 @@ export default function RegionExplorer({
       y: el.offsetTop + el.offsetHeight - 1,
       w: el.offsetWidth,
     });
-  }, [activeIndex]);
+    // `interest` changes the tabs' widths: each gains or loses a count.
+  }, [activeIndex, interest]);
 
   useLayoutEffect(measure, [measure]);
 
@@ -370,7 +419,7 @@ export default function RegionExplorer({
           >
             {regions.map((r) => (
               <option key={r.slug} value={r.slug}>
-                {r.name}
+                {matchCount ? `${r.name} (${matchCount[r.slug]})` : r.name}
               </option>
             ))}
           </select>
@@ -425,10 +474,50 @@ export default function RegionExplorer({
               }`}
             >
               {r.name}
+              {matchCount && (
+                <span
+                  className={`ml-2 inline-block min-w-[1.5em] rounded-full border px-1.5 py-px text-center text-[10.5px] tabular-nums tracking-normal ${
+                    matchCount[r.slug]
+                      ? "border-[#B8914F]/60 text-copper-deep"
+                      : "border-ink/15 text-ink/70"
+                  }`}
+                >
+                  <span className="sr-only">, </span>
+                  {matchCount[r.slug]}
+                  <span className="sr-only"> for {activeInterest?.name}</span>
+                </span>
+              )}
             </button>
           );
         })}
       </div>
+
+      {/* ------------------------------------------------- interest filter */}
+      {activeInterest && (
+        <div
+          aria-live="polite"
+          className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-l-2 border-[#B8914F] bg-white/55 py-3 pl-4 pr-2 md:mt-8"
+        >
+          <p className="min-w-0 text-[14px] text-ink/80">
+            <span className="mr-2 text-[11px] uppercase tracking-[0.16em] text-copper-deep">
+              Interest
+            </span>
+            <span className="font-display text-[17px] text-ink">{activeInterest.name}</span>
+            <span className="text-ink/70">
+              {" "}
+              · {shown.length} of {places.length} places in {withArticle(region.name)}
+            </span>
+          </p>
+          <button
+            type="button"
+            onClick={clearInterest}
+            className="inline-flex min-h-[44px] items-center gap-1.5 px-3 text-[12px] uppercase tracking-[0.16em] text-ink/70 transition-colors hover:text-copper-deep"
+          >
+            <X size={14} aria-hidden />
+            Clear
+          </button>
+        </div>
+      )}
 
       {/* ------------------------------------------------------------- panel */}
       <div
@@ -466,6 +555,7 @@ export default function RegionExplorer({
                     seven regions. Cheap to get right, and this line is now the
                     page's primary answer to "what's in this region?". */}
               <p className="text-[12px] uppercase tracking-[0.16em] text-ink/65">
+                {activeInterest && `${shown.length} of `}
                 {places.length} {places.length === 1 ? "place" : "places"}
                 {published.length > 0 &&
                   ` · ${published.length} ${published.length === 1 ? "guide" : "guides"}`}
@@ -490,11 +580,29 @@ export default function RegionExplorer({
             </div>
           </div>
 
+          {activeInterest && shown.length === 0 && (
+            <div className="mt-12 border-y border-ink/10 py-10 md:mt-14">
+              <p className="max-w-xl font-display text-2xl font-light leading-snug text-ink">
+                Nothing in {withArticle(region.name)} is one for {activeInterest.name}.
+              </p>
+              {bestRegion && bestRegion.slug !== region.slug && (
+                <button
+                  type="button"
+                  onClick={() => select(bestRegion.slug)}
+                  className="mt-5 inline-flex min-h-[44px] items-center gap-2 text-[13px] uppercase tracking-[0.16em] text-copper-deep transition-colors hover:text-ink"
+                >
+                  Most of it is in {withArticle(bestRegion.name)}
+                  <ArrowRight size={15} aria-hidden />
+                </button>
+              )}
+            </div>
+          )}
+
           <ul
             data-notes={notes ? "open" : "closed"}
             className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 md:mt-14 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-16"
           >
-            {cards.map(({ place: p, href, asset, note }, i) => {
+            {shown.map(({ place: p, href, asset, note }, i) => {
               const media = (
                 <div className="img-frame aspect-[4/5]">
                   {/* requireVerifiedLocation stays: these slots claim a named
