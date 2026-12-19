@@ -86,7 +86,14 @@ export default async function HomePage() {
           slideshow={hero.slideshow}
         />
 
-        <div className="relative z-20 mx-auto w-full max-w-wrap px-5 pb-14 pt-32 sm:pb-16 sm:pt-40 md:px-8 md:pb-20">
+        {/*
+          From lg up the copy shares the header's grid (Navbar: max-w-[1600px],
+          lg:px-6 xl:px-10 1440:px-12 1600:px-14), so the eyebrow rule, h1 and
+          CTAs start on the brand mark's left edge instead of 96–170px inside
+          it. Bottom padding scales with the viewport height (80px at 800–900,
+          ~97px at 1080) so the CTAs sit in proportion above the strip.
+        */}
+        <div className="relative z-20 mx-auto w-full max-w-wrap px-5 pb-14 pt-32 sm:pb-16 sm:pt-40 md:px-8 md:pb-20 lg:max-w-[1600px] lg:px-6 lg:pb-[max(5rem,min(9svh,7rem))] xl:px-10 min-[1440px]:px-12 min-[1600px]:px-14">
           <HeroLine delay={0.1}>
             {/* Editorial index rule — a quiet piece of magazine furniture that
                 anchors the type block without adding UI decoration.

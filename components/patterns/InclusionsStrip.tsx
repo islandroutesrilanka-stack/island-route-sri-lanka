@@ -32,7 +32,13 @@ export default function InclusionsStrip({
         dark ? "border-t border-sand/10 bg-deep text-sand" : "border-y border-ink/10 bg-dune/70 text-ink"
       } ${className}`}
     >
-      <div className="mx-auto flex max-w-wrap flex-col gap-4 px-5 py-5 md:flex-row md:items-center md:justify-between md:gap-8 md:px-8">
+      {/* On the homepage (dark) the strip continues the hero, so from lg up it
+          shares the hero/header grid; light pages keep their own wrap width. */}
+      <div
+        className={`mx-auto flex max-w-wrap flex-col gap-4 px-5 py-5 md:flex-row md:items-center md:justify-between md:gap-8 md:px-8 ${
+          dark ? "lg:max-w-[1600px] lg:px-6 xl:px-10 min-[1440px]:px-12 min-[1600px]:px-14" : ""
+        }`}
+      >
         <p className="shrink-0 text-[15px] leading-snug">
           <strong className="font-semibold">All-inclusive</strong>
           <span className={dark ? "text-sand/75" : "text-ink/70"}>
