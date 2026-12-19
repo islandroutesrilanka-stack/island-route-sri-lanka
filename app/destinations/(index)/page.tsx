@@ -5,6 +5,7 @@ import {
   CTABand,
   SectionHeading,
 } from "@/components/ui";
+import DestinationMap from "@/components/patterns/DestinationMap";
 import EmptyState from "@/components/patterns/EmptyState";
 import RegionExplorer from "@/components/patterns/RegionExplorer";
 import ScrollToAnchor from "@/components/patterns/ScrollToAnchor";
@@ -151,6 +152,31 @@ export default async function DestinationsPage() {
         rather than a line of script is written out in the file.
       */}
       <ScrollToAnchor id="regions" />
+      {/*
+        The island map. It filters the explorer directly below it through
+        ?region=…&place=… (lib/destination-filter.ts), so the two stay one
+        thing on the page: the map to choose, the cards to read. #0b2e26 is
+        the header's own green, so the band reads as part of the site's frame.
+      */}
+      <section
+        id="island-map"
+        aria-label="Map of Sri Lanka"
+        className="section-tight bg-[#0b2e26] text-sand"
+      >
+        <div className="mx-auto max-w-wrap px-5 md:px-8">
+          <SectionHeading
+            dark
+            eyebrow="The island map"
+            title="Find it on the map"
+            intro="Thirty-one places we drive to, plotted where they are. Choose one and the regions below open on it."
+          />
+          <div className="section-body">
+            <DestinationMap
+              guideSlugs={all.map((d) => d.slug)}
+            />
+          </div>
+        </div>
+      </section>
       <section
         id="regions"
         aria-label="Explore by region"

@@ -23,6 +23,12 @@ import {
   type RegionPlace,
 } from "@/lib/region-places";
 import { splitIfLong } from "@/lib/copy";
+import {
+  FILTER_EVENT,
+  readFilter,
+  writeFilter,
+  type DestinationFilter,
+} from "@/lib/destination-filter";
 
 /**
  * The region explorer.
@@ -118,9 +124,31 @@ export default function RegionExplorer({
   */
   const [changed, setChanged] = useState(false);
   const [focusPlace, setFocusPlace] = useState<string | null>(null);
+  /* Whether the ringed card should also be scrolled to. Yes for an arrival
+     on a #place-… link, where the card is the point. No when the island map
+     above picked it: the visitor is looking at the map, and the card waits
+     below with its ring on until they scroll down or choose again. */
+  const scrollToFocus = useRef(false);
   const select = useCallback((slug: string) => {
     setChanged(true);
     setActive(slug);
+    setFocusPlace(null);
+    /* Tell the map on /destinations, and keep the URL saying what is open. */
+    writeFilter({ region: slug, place: null, source: "explorer" });
+  }, []);
+
+  /* The island map on /destinations filters this explorer. */
+  useEffect(() => {
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<DestinationFilter>).detail;
+      if (d.source === "explorer") return;
+      setChanged(true);
+      setActive(d.region);
+      scrollToFocus.current = false;
+      setFocusPlace(d.place);
+    };
+    window.addEventListener(FILTER_EVENT, on);
+    return () => window.removeEventListener(FILTER_EVENT, on);
   }, []);
 
   /*
@@ -142,19 +170,26 @@ export default function RegionExplorer({
     this panel as the tab changes, and arrives with the right one open.
   */
   useEffect(() => {
-    const slug = new URLSearchParams(window.location.search).get("region");
-    if (slug && regions.some((r) => r.slug === slug)) setActive(slug);
+    const f = readFilter();
+    if (f.region) setActive(f.region);
     /* #place-<slug>: a place the map names but that has no guide of its own.
        Remember it; the effect below scrolls to its card once the region's
-       cards are the ones on screen. */
+       cards are the ones on screen. ?place=<slug> is the map on this page
+       and only rings the card. */
     const m = window.location.hash.match(/^#place-([a-z0-9-]+)$/);
-    if (m) setFocusPlace(m[1]);
+    if (m) {
+      scrollToFocus.current = true;
+      setFocusPlace(m[1]);
+    } else if (f.place) {
+      setFocusPlace(f.place);
+    }
   }, []);
 
   useEffect(() => {
-    if (!focusPlace) return;
+    if (!focusPlace || !scrollToFocus.current) return;
     const el = document.getElementById(`place-${focusPlace}`);
     if (!el) return;
+    scrollToFocus.current = false;
     /* A frame late, for the same reason as ScrollToAnchor: the router's own
        scroll handling runs in the commit this effect follows. */
     const raf = requestAnimationFrame(() =>
