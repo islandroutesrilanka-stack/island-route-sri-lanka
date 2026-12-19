@@ -7,7 +7,6 @@ import {
   useMemo,
   useRef,
   useState,
-  type CSSProperties,
 } from "react";
 import Link from "next/link";
 import {
@@ -877,16 +876,6 @@ const pinGap = (a: Pin, b: Pin) => Math.hypot(a.x - b.x, (a.y - b.y) * 1.76);
 /* One quiet accent per region, drawn from what each region is: temple brick,
    tea, lagoon, savanna, open sea, sunset coral, palmyra. Each reads at 4.8:1
    or better on the card and on its own 10% tint, so it can carry small text. */
-const REGION_TONE: Record<string, string> = {
-  "cultural-triangle": "#9A4F24",
-  "hill-country": "#356243",
-  "south-coast": "#1C6670",
-  "wild-south": "#7D5F14",
-  "east-coast": "#2A5A86",
-  "west-coast": "#9C4436",
-  north: "#6A4570",
-};
-
 /**
  * The card beside a pin. It sits above the pin, or below it near the top of
  * the island, and keeps inside the map box at either coast. The card never
@@ -903,7 +892,6 @@ function Tooltip({
 }) {
   const below = pin.y < 22;
   const side = pin.x < 32 ? "left" : pin.x > 68 ? "right" : "center";
-  const tone = REGION_TONE[pin.region] ?? "#07423C";
   const style = {
     top: `${pin.y}%`,
     ...(side === "left"
@@ -911,9 +899,7 @@ function Tooltip({
       : side === "right"
         ? { right: `max(-0.5rem, calc(${100 - pin.x}% - 1.5rem))` }
         : { left: `${pin.x}%` }),
-    "--tone": tone,
-    "--tint": `${tone}1A`,
-  } as CSSProperties & Record<"--tone" | "--tint", string>;
+  };
   const shift = `${side === "center" ? "-translate-x-1/2" : ""} ${
     below ? "translate-y-5" : "-translate-y-[calc(100%+1.25rem)]"
   }`;
@@ -922,56 +908,54 @@ function Tooltip({
       role="tooltip"
       onPointerMove={(e) => e.stopPropagation()}
       onClick={(e) => e.stopPropagation()}
-      className={`map-card-in absolute z-20 w-[14rem] cursor-auto rounded-[3px] border border-[#0b2e26]/15 bg-[#FBF7EE]/[0.97] text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_2px_6px_-2px_rgba(3,39,34,0.45),0_26px_50px_-18px_rgba(3,39,34,0.85)] backdrop-blur-md ${shift}`}
+      className={`map-card-in absolute z-20 w-[14.5rem] cursor-auto rounded-[2px] border border-[#DDB672]/40 bg-[linear-gradient(165deg,#0F4136_0%,#0A2E26_55%,#07221C_100%)] p-[3px] text-left shadow-[0_1px_0_rgba(237,217,174,0.08)_inset,0_2px_8px_-2px_rgba(2,20,16,0.6),0_30px_60px_-20px_rgba(2,20,16,0.95)] ${shift}`}
       style={style}
     >
-      {/* The region's accent: a strip set just inside the top edge, so it reads
-          against the cream rather than merging into the dark map behind. */}
-      <span
-        aria-hidden
-        className="absolute inset-x-[5px] top-[5px] h-[3px] rounded-full bg-[color:var(--tone)]"
-      />
-      <div className="px-4 pb-3 pt-[22px]">
-        <p className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--tint)] py-[3px] pl-2 pr-2.5 text-[10px] font-medium uppercase leading-none tracking-[0.16em] text-[color:var(--tone)]">
-          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[color:var(--tone)]" />
+      {/* A second brass hairline set just inside the first: the double rule of
+          an engraved card, in the map's own green and brass. */}
+      <div className="relative rounded-[1px] border border-[#DDB672]/[0.16] px-5 pb-3.5 pt-4">
+        <p className="flex items-start gap-2 text-[9.5px] font-medium uppercase leading-[1.5] tracking-[0.24em] text-[#DDB672]">
+          <span aria-hidden className="mt-[7px] h-px w-4 shrink-0 bg-[#DDB672]/70" />
           {pin.regionName}
         </p>
-        <p className="mt-2.5 font-display text-[23px] font-light leading-[1.1] tracking-[-0.01em] text-ink">
+        <p className="mt-3 font-display text-[26px] font-light leading-[1.05] tracking-[-0.01em] text-[#F5EEDF]">
           {pin.name}
         </p>
         {pin.note && (
-          <p className="mt-2 line-clamp-3 text-[13px] leading-snug text-ink/75">{pin.note}</p>
+          <p className="mt-2.5 line-clamp-3 text-[12.5px] leading-[1.55] text-[#F5EEDF]/70">{pin.note}</p>
         )}
-        <div className="mt-3 border-t border-[#0b2e26]/10 pt-1.5">
+        {/* Hairline fading out to both edges, with a small brass lozenge. */}
+        <div aria-hidden className="relative mt-3.5 h-px bg-[linear-gradient(90deg,transparent,rgba(221,182,114,0.45)_25%,rgba(221,182,114,0.45)_75%,transparent)]">
+          <span className="absolute left-1/2 top-1/2 h-[5px] w-[5px] -translate-x-1/2 -translate-y-1/2 rotate-45 border border-[#DDB672]/70 bg-[#0A2E26]" />
+        </div>
+        <div className="pt-1.5">
           {pin.guide ? (
             <Link
               href={`/destinations/${pin.guide}`}
-              className="group inline-flex min-h-[32px] items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:text-[color:var(--tone)]"
+              className="group inline-flex min-h-[32px] items-center gap-2 text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#DDB672] transition-colors duration-base ease-luxury hover:text-[#F5EEDF] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#DDB672]"
             >
-              <span aria-hidden className="h-2 w-2 rounded-full bg-[color:var(--tone)]" />
               Read the guide
               <ArrowUpRight
                 aria-hidden
-                className="-ml-0.5 h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px"
-                strokeWidth={1.75}
+                className="h-3.5 w-3.5 transition-transform duration-base ease-luxury group-hover:-translate-y-px group-hover:translate-x-px"
+                strokeWidth={1.5}
               />
             </Link>
           ) : (
-            <span className="inline-flex min-h-[32px] items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-ink/70">
-              <span aria-hidden className="h-2 w-2 rounded-full border-[1.5px] border-ink/45" />
+            <span className="inline-flex min-h-[32px] items-center text-[10.5px] uppercase tracking-[0.22em] text-[#F5EEDF]/55">
               Guide in progress
             </span>
           )}
         </div>
         {near.length > 0 && (
-          <div className="mt-1 flex flex-wrap items-center gap-1.5">
-            <span className="mr-0.5 text-[10px] uppercase tracking-[0.16em] text-ink/70">Close by</span>
+          <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 text-[9.5px] uppercase tracking-[0.24em] text-[#F5EEDF]/55">Close by</span>
             {near.map((q) => (
               <button
                 key={q.slug}
                 type="button"
                 onClick={() => onChoose(q)}
-                className="inline-flex min-h-[32px] items-center rounded-full border border-[#0b2e26]/15 bg-white/60 px-3 text-[12px] text-ink transition-colors hover:border-[color:var(--tone)] hover:text-[color:var(--tone)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--tone)]"
+                className="inline-flex min-h-[32px] items-center rounded-full border border-[#DDB672]/30 bg-[#F5EEDF]/[0.03] px-3 font-display-italic text-[13px] text-[#F5EEDF]/90 transition-colors duration-base ease-luxury hover:border-[#DDB672]/80 hover:text-[#EDD9AE] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#DDB672]"
               >
                 {q.name}
               </button>
