@@ -496,9 +496,23 @@ export default function DestinationMap({
 const NEAR = 9;
 const pinGap = (a: Pin, b: Pin) => Math.hypot(a.x - b.x, (a.y - b.y) * 1.76);
 
+/* One quiet accent per region, drawn from what each region is: temple brick,
+   tea, lagoon, savanna, open sea, sunset coral, palmyra. Each reads at 4.8:1
+   or better on the card and on its own 10% tint, so it can carry small text. */
+const REGION_TONE: Record<string, string> = {
+  "cultural-triangle": "#9A4F24",
+  "hill-country": "#356243",
+  "south-coast": "#1C6670",
+  "wild-south": "#7D5F14",
+  "east-coast": "#2A5A86",
+  "west-coast": "#9C4436",
+  north: "#6A4570",
+};
+
 /**
  * The card beside a pin. It sits above the pin, or below it near the top of
- * the island, and keeps inside the map box at either coast.
+ * the island, and keeps inside the map box at either coast. The card never
+ * reaches over its own pin.
  */
 function Tooltip({
   pin,
@@ -511,14 +525,17 @@ function Tooltip({
 }) {
   const below = pin.y < 22;
   const side = pin.x < 32 ? "left" : pin.x > 68 ? "right" : "center";
-  const style: CSSProperties = {
+  const tone = REGION_TONE[pin.region] ?? "#07423C";
+  const style = {
     top: `${pin.y}%`,
     ...(side === "left"
       ? { left: `max(-0.5rem, calc(${pin.x}% - 1.5rem))` }
       : side === "right"
         ? { right: `max(-0.5rem, calc(${100 - pin.x}% - 1.5rem))` }
         : { left: `${pin.x}%` }),
-  };
+    "--tone": tone,
+    "--tint": `${tone}1A`,
+  } as CSSProperties & Record<"--tone" | "--tint", string>;
   const shift = `${side === "center" ? "-translate-x-1/2" : ""} ${
     below ? "translate-y-5" : "-translate-y-[calc(100%+1.25rem)]"
   }`;
@@ -527,44 +544,63 @@ function Tooltip({
       role="tooltip"
       onPointerMove={(e) => e.stopPropagation()}
       onClick={(e) => e.stopPropagation()}
-      className={`map-card-in absolute z-20 w-[13.5rem] cursor-auto bg-sand p-4 text-left shadow-[0_18px_40px_-12px_rgba(3,39,34,0.7)] ${shift}`}
+      className={`map-card-in absolute z-20 w-[14rem] cursor-auto rounded-[3px] border border-[#0b2e26]/15 bg-[#FBF7EE]/[0.97] text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_2px_6px_-2px_rgba(3,39,34,0.45),0_26px_50px_-18px_rgba(3,39,34,0.85)] backdrop-blur-md ${shift}`}
       style={style}
     >
-      <p className="text-[10px] uppercase tracking-[0.18em] text-ink/60">{pin.regionName}</p>
-      <p className="mt-1 font-display text-[22px] font-light leading-tight text-ink">{pin.name}</p>
-      {pin.note && (
-        <p className="mt-2 line-clamp-3 text-[13px] leading-snug text-ink/70">{pin.note}</p>
-      )}
-      <div className="mt-3 border-t border-ink/10 pt-3">
-        {pin.guide ? (
-          <Link
-            href={`/destinations/${pin.guide}`}
-            className="inline-flex min-h-[32px] items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-copper-deep transition-colors hover:text-ink"
-          >
-            Read the guide
-            <ArrowUpRight aria-hidden className="h-3.5 w-3.5" strokeWidth={1.75} />
-          </Link>
-        ) : (
-          <span className="inline-flex min-h-[32px] items-center text-[11px] uppercase tracking-[0.16em] text-ink/60">
-            Guide in progress
-          </span>
+      {/* The region's accent: a strip set just inside the top edge, so it reads
+          against the cream rather than merging into the dark map behind. */}
+      <span
+        aria-hidden
+        className="absolute inset-x-[5px] top-[5px] h-[3px] rounded-full bg-[color:var(--tone)]"
+      />
+      <div className="px-4 pb-3 pt-[22px]">
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--tint)] py-[3px] pl-2 pr-2.5 text-[10px] font-medium uppercase leading-none tracking-[0.16em] text-[color:var(--tone)]">
+          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[color:var(--tone)]" />
+          {pin.regionName}
+        </p>
+        <p className="mt-2.5 font-display text-[23px] font-light leading-[1.1] tracking-[-0.01em] text-ink">
+          {pin.name}
+        </p>
+        {pin.note && (
+          <p className="mt-2 line-clamp-3 text-[13px] leading-snug text-ink/75">{pin.note}</p>
+        )}
+        <div className="mt-3 border-t border-[#0b2e26]/10 pt-1.5">
+          {pin.guide ? (
+            <Link
+              href={`/destinations/${pin.guide}`}
+              className="group inline-flex min-h-[32px] items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:text-[color:var(--tone)]"
+            >
+              <span aria-hidden className="h-2 w-2 rounded-full bg-[color:var(--tone)]" />
+              Read the guide
+              <ArrowUpRight
+                aria-hidden
+                className="-ml-0.5 h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-px group-hover:translate-x-px"
+                strokeWidth={1.75}
+              />
+            </Link>
+          ) : (
+            <span className="inline-flex min-h-[32px] items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-ink/70">
+              <span aria-hidden className="h-2 w-2 rounded-full border-[1.5px] border-ink/45" />
+              Guide in progress
+            </span>
+          )}
+        </div>
+        {near.length > 0 && (
+          <div className="mt-1 flex flex-wrap items-center gap-1.5">
+            <span className="mr-0.5 text-[10px] uppercase tracking-[0.16em] text-ink/70">Close by</span>
+            {near.map((q) => (
+              <button
+                key={q.slug}
+                type="button"
+                onClick={() => onChoose(q)}
+                className="inline-flex min-h-[32px] items-center rounded-full border border-[#0b2e26]/15 bg-white/60 px-3 text-[12px] text-ink transition-colors hover:border-[color:var(--tone)] hover:text-[color:var(--tone)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[color:var(--tone)]"
+              >
+                {q.name}
+              </button>
+            ))}
+          </div>
         )}
       </div>
-      {near.length > 0 && (
-        <p className="mt-1 flex flex-wrap items-center gap-x-3 text-[11px] uppercase tracking-[0.16em] text-ink/60">
-          <span>Close by</span>
-          {near.map((q) => (
-            <button
-              key={q.slug}
-              type="button"
-              onClick={() => onChoose(q)}
-              className="min-h-[32px] text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:text-copper-deep"
-            >
-              {q.name}
-            </button>
-          ))}
-        </p>
-      )}
     </div>
   );
 }
