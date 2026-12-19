@@ -41,9 +41,9 @@ import {
 /**
  * The island map on /destinations.
  *
- * A sibling of IslandMap (homepage and /tours) built from the same coastline
- * and the same 31 projected points, but with a different job. IslandMap sends
- * people somewhere else. This one filters the page it sits on: choosing a pin
+ * The site's only map, built on the coastline and the 31 projected points in
+ * lib/island-geometry.ts. (IslandMap, the older map on /tours that sent people
+ * to other pages, was removed.) This one filters the page it sits on: choosing a pin
  * or a region writes `?region=…&place=…` and the region explorer below opens
  * that region's tab and rings that place's card (lib/destination-filter.ts).
  *
@@ -252,7 +252,8 @@ export default function DestinationMap({
 
   /* Arrive on whatever the URL already says. The page is static, so the
      query is read here rather than handed down from the server. A
-     #place-<slug> from IslandMap's links counts as a place too. */
+     A #place-<slug> counts as a place too: the removed /tours map linked
+     that way, and copies of those links may still be out there. */
   useEffect(() => {
     const f = readFilter();
     if (f.interest) {

@@ -137,21 +137,26 @@ export default async function DestinationsPage() {
       />
 
       {/*
-        #regions is a real landing target, not decoration. The island map links
-        here as /destinations?region=…#regions so a region click arrives at the
-        explorer with the right tab already open, rather than at the top of a
-        full-height hero the visitor has already decided to skip. scroll-mt
-        clears the fixed header; without it the section heading lands underneath
-        it. If this id is ever renamed, IslandMap's `hash` prop, the homepage
-        region index and ScrollToAnchor below all have to move with it.
+        #regions is a real landing target, not decoration. Links of the form
+        /destinations?region=…#regions arrive at the explorer with the right tab
+        already open, rather than at the top of a full-height hero the visitor
+        has already decided to skip. The old /tours island map (removed; this
+        page now holds the site's only map) wrote those links, and copies of
+        them may still be out there, so the target stays. scroll-mt clears the
+        fixed header; without it the section heading lands underneath it.
 
-        The browser resolves that fragment on a hard load. It does not on a
+        #island-map is the second target: the header menu, the footer and the
+        homepage's "Explore the map" all link to /destinations#island-map.
+
+        The browser resolves either fragment on a hard load. It does not on a
         client-side navigation, because this page has a loading.tsx and the
         router looks for the id while the skeleton is still mounted —
         ScrollToAnchor is what closes that gap, and the reason it is a component
-        rather than a line of script is written out in the file.
+        rather than a line of script is written out in the file. Each instance
+        acts only when the URL's hash names its own id.
       */}
       <ScrollToAnchor id="regions" />
+      <ScrollToAnchor id="island-map" />
       {/*
         The island map. It filters the explorer directly below it through
         ?region=…&place=… (lib/destination-filter.ts), so the two stay one
@@ -161,7 +166,7 @@ export default async function DestinationsPage() {
       <section
         id="island-map"
         aria-label="Map of Sri Lanka"
-        className="section-tight bg-[#0b2e26] text-sand"
+        className="section-tight scroll-mt-20 bg-[#0b2e26] text-sand"
       >
         <div className="mx-auto max-w-wrap px-5 md:px-8">
           <SectionHeading

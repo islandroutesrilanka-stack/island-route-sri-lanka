@@ -4,7 +4,6 @@ import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { PageHeader, TourCard, CTABand, SectionHeading } from "@/components/ui";
 import EmptyState from "@/components/patterns/EmptyState";
-import IslandMap from "@/components/patterns/IslandMap";
 import JourneyBuilder from "@/components/patterns/JourneyBuilder";
 import ReadMore from "@/components/patterns/ReadMore";
 import Img from "@/components/media/Img";
@@ -419,42 +418,18 @@ export default async function ToursPage() {
         */
         slot="header-tours"
       >
+        {/* Was "Browse journeys on the map", to a map section that used to sit
+            here. The island map now lives on /destinations only, so this page
+            keeps one job, choosing a journey, and the header points at the
+            text index of journeys by region further down. */}
         <a
-          href="#map"
+          href="#by-region"
           className="group inline-flex items-center gap-2 border border-ink/20 px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-ink transition-colors hover:border-copper hover:text-copper-deep"
         >
           <MapPin size={15} className="text-copper-deep" aria-hidden />
-          Browse journeys on the map
+          Browse journeys by region
         </a>
       </PageHeader>
-
-      {/* ═══════════ Journeys by region — map ═══════════
-          IslandMap is reused rather than cloned, with basePath pointing at this
-          page, so a region click lands on /tours?region=… and is picked up by
-          the filter below. The coastline, hotspots, keyboard behaviour and
-          always-present region list all come along.
-
-          Region membership is derived from each tour's own destinationSlugs —
-          no `region` field was added to the tour model.
-
-          Destinations are the map's second layer: the seven region markers say
-          which part of the island a journey covers, and the nine destination
-          pins say what is actually in it. Without them the map answered "where
-          would I go?" with a shape and a name; with them it answers with
-          Sigiriya, Ella and Yala sitting where they really are. */}
-      <section id="map" className="scroll-mt-20 section grain relative overflow-hidden bg-deep">
-        <div className="relative z-10 mx-auto max-w-wrap px-5 md:px-8">
-          <SectionHeading
-            dark
-            eyebrow="Journeys across Sri Lanka"
-            title="Start with a region"
-            intro="Seven regions and the places inside them. Choose a region to see the journeys that go there, or open a destination to read about it first."
-          />
-          <div className="section-body">
-            <IslandMap basePath="/tours" destinations={allDestinations} />
-          </div>
-        </div>
-      </section>
 
       {/* ═══════════ The catalogue ═══════════
           Everything below is the unfiltered catalogue, rendered here and handed
@@ -548,8 +523,11 @@ export default async function ToursPage() {
 
             `region.places` is editorial copy naming towns we cover; most have no
             destination page. Only the ones backed by a real route are linked, so
-            this index cannot produce a 404. */}
-        <section className="section-tight">
+            this index cannot produce a 404.
+
+            #by-region is the header button's target; scroll-mt clears the
+            fixed header. */}
+        <section id="by-region" className="section-tight scroll-mt-20">
           <div className="mx-auto max-w-wrap px-5 md:px-8">
             <SectionHeading
               eyebrow="By region"
@@ -698,9 +676,9 @@ export default async function ToursPage() {
           could actually book. Season is the second question, not the first, and
           it now sits where it is asked: after you have seen what there is.
 
-          Moving it below the catalogue rather than above the map is what the
-          map requires. IslandMap writes ?region= into the URL and the catalogue
-          reads it, so the map has to stay above the thing it filters. */}
+          It sits below the catalogue because the catalogue is what this page is
+          for; the region filter (?region=, from the "By region" index) reads
+          the URL and narrows the catalogue in place. */}
       <SeasonSwitch
         nowKey={nowKey}
         panels={seasons.map((s) => ({

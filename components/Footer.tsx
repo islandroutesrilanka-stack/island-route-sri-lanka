@@ -21,7 +21,7 @@ const explore: [label: string, href: string][] = [
   ["Journeys", "/tours"],
   ["Destinations", "/destinations"],
   ["Experiences", "/experiences"],
-  ["Map of Sri Lanka", "/tours#map"],
+  ["Map of Sri Lanka", "/destinations#island-map"],
   ["Plan your journey", "/book"],
   ["Questions, answered", "/faq"],
 ];

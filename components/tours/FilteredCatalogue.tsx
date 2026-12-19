@@ -109,7 +109,8 @@ export default function FilteredCatalogue({
           )}
           {/* Same-page navigation, so `scroll={false}` — clearing a filter
               should leave you looking at the catalogue you just unfiltered,
-              not at the top of the page. See IslandMap for the full note. */}
+              not at the top of the page. A query-string change on the same
+              page would otherwise reset scroll, which next/link does by default. */}
           <Link
             href="/tours"
             scroll={false}

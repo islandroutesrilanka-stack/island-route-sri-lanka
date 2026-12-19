@@ -290,12 +290,21 @@ export default async function HomePage() {
               title="Places worth the drive"
               intro="Ancient capitals, tea terraces, leopard country, the long southern coast — often in a single week."
             />
-            <Reveal>
+            {/* "Explore the map" goes to the island map on /destinations, the
+                site's only map. A text link rather than a map on this page: the
+                homepage stays five sections and carries no map script. */}
+            <Reveal className="flex flex-wrap gap-x-7 gap-y-3">
               <Link
                 href="/destinations"
                 className="link-line text-[13px] uppercase tracking-[0.16em] text-copper-deep"
               >
                 All destinations →
+              </Link>
+              <Link
+                href="/destinations#island-map"
+                className="link-line text-[13px] uppercase tracking-[0.16em] text-copper-deep"
+              >
+                Explore the map →
               </Link>
             </Reveal>
           </div>

@@ -235,7 +235,7 @@ body {
 }
 
 /*
-  Island map (components/patterns/IslandMap.tsx). The pulse is a ring that
+  Island map (components/patterns/DestinationMap.tsx). The pulse is a ring that
   grows and fades around the selected marker; the open region's place names
   fade in when the region changes; the preview card eases in when its subject
   changes. The reduced-motion block above stops all three.

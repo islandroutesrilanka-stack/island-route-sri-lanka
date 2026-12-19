@@ -98,7 +98,7 @@ const menuGroups: { title: string; links: { href: string; label: string }[] }[] 
   {
     title: "Quick sections & info",
     links: [
-      { href: "/tours#map", label: "Map of Sri Lanka" },
+      { href: "/destinations#island-map", label: "Map of Sri Lanka" },
       { href: "/about#fleet", label: "Our fleet" },
       { href: "/about#reviews", label: "Reviews" },
       { href: "/faq", label: "Questions, answered" },

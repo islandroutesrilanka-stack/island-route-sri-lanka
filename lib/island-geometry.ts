@@ -1,6 +1,6 @@
 /**
- * Sri Lanka map geometry, shared by IslandMap (homepage, /tours) and
- * DestinationMap (/destinations). Moved out of IslandMap unchanged.
+ * Sri Lanka map geometry for DestinationMap (/destinations), the site's only
+ * map. It was shared with IslandMap (/tours) until that map was removed.
  */
 
 /**
