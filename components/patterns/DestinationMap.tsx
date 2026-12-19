@@ -91,12 +91,6 @@ type Pin = {
 
 type Mode = "region" | "interest";
 
-/* Projection for the graticule, fitted to the pins: Colombo (6.93N 79.85E)
-   sits at 9.3/74.4, Arugam Bay (81.83E) at x 97.3, Jaffna (9.66N) at y 4.9.
-   Expressed in viewBox units (100 × 176). */
-const lonX = (lon: number) => 9.3 + 44.44 * (lon - 79.85);
-const latY = (lat: number) => (74.4 - 25.46 * (lat - 6.93)) * 1.76;
-
 /* With no region open, these carry names: the published guides plus the two
    northern and eastern anchors, so the island reads end to end. */
 const DEFAULT_LABELS = new Set([
@@ -139,16 +133,31 @@ const INTEREST_ICON: Record<InterestSlug, LucideIcon> = {
 
 type Rect = [number, number, number, number];
 
+/* Fallback spots for a name, nearest first: beside, above and below, then the
+   diagonals, each a step further out. Horizontal steps start clear of the dot;
+   vertical ones clear the name's own height. */
+const NUDGES: [number, number, Align][] = [8, 14, 20, 27, 34].flatMap((d) => [
+  [d, 0, "r"],
+  [-d, 0, "l"],
+  [0, -(d + 4), "c"],
+  [0, d + 4, "c"],
+  [d * 0.8, -(d * 0.8), "r"],
+  [-(d * 0.8), -(d * 0.8), "l"],
+  [d * 0.8, d * 0.8, "r"],
+  [-(d * 0.8), d * 0.8, "l"],
+]);
+
 /**
  * Names for the lit pins of an interest, kept apart.
  *
  * An interest crosses regions, so the per-region offsets in PLACE_PINS can meet
  * a neighbour they were never laid out against. Each lit pin tries its own
- * offset, then the island-wide one, and takes the first that clears every name
- * already placed and every other lit pin. A pin with no clear spot stays
- * unnamed until it is hovered or chosen; it is still ringed and still in the
- * card's Close by list. Widths are estimated on the generous side, so a near
- * miss drops a name rather than letting two touch.
+ * offset, then the island-wide one, then a ring of nudges in eight directions
+ * at growing distances, and takes the first spot that clears every name already
+ * placed, every other lit pin and its own dot, and stays inside the map (or
+ * the strip just under it, where the south coast's names already sit). Names
+ * pushed 11px or more from their pin get the thin leader line the pins already
+ * use. Widths are estimated on the generous side, so two names never touch.
  */
 function placeInterestLabels(lit: Pin[], first: string | null, width: number) {
   const out = new Map<string, [number, number, Align]>();
@@ -164,7 +173,7 @@ function placeInterestLabels(lit: Pin[], first: string | null, width: number) {
   for (const p of order) {
     const [px, py] = at(p);
     const w = p.name.length * charW + 6;
-    const tries = [p.label, DEFAULT_OFFSETS[p.name]].filter(Boolean) as [
+    const tries = [p.label, DEFAULT_OFFSETS[p.name], ...NUDGES].filter(Boolean) as [
       number,
       number,
       Align,
@@ -175,8 +184,11 @@ function placeInterestLabels(lit: Pin[], first: string | null, width: number) {
       const ay = py + dy;
       const x0 = al === "l" ? ax - w : al === "r" ? ax : ax - w / 2;
       const r: Rect = [x0, ay - h / 2, x0 + w, ay + h / 2];
+      const outside = r[0] < -10 || r[2] > width + 10 || r[1] < 0 || r[3] > H + 16;
+      const hitsOwn = px > r[0] - 4 && px < r[2] + 4 && py > r[1] - 4 && py < r[3] + 4;
+      if (outside || hitsOwn) continue;
       const hitsName = placed.some(
-        (q) => r[0] < q[2] + 3 && r[2] + 3 > q[0] && r[1] < q[3] + 2 && r[3] + 2 > q[1],
+        (q) => r[0] < q[2] + 3 && r[2] + 3 > q[0] && r[1] < q[3] + 1 && r[3] + 1 > q[1],
       );
       const hitsPin = lit.some((q) => {
         if (q === p) return false;
@@ -577,35 +589,6 @@ export default function DestinationMap({
                   <stop offset="1" stopColor="#0F4238" />
                 </linearGradient>
               </defs>
-
-              {/* Graticule: whole degrees, faint, labelled at the edge. */}
-              <g className="stroke-sand/[0.09]" strokeWidth="0.25" strokeDasharray="0.8 1.6">
-                {[6, 7, 8, 9].map((lat) => (
-                  <line key={lat} x1="-6" x2="106" y1={latY(lat)} y2={latY(lat)} />
-                ))}
-                {[80, 81].map((lon) => (
-                  <line key={lon} y1="-4" y2="180" x1={lonX(lon)} x2={lonX(lon)} />
-                ))}
-              </g>
-              <g className="fill-sand/35" fontSize="2.6" letterSpacing="0.2">
-                {/* 7°N reaches the east coast at Arugam Bay, so it is labelled on
-                    the west, where the line meets the sea south of Colombo. */}
-                {[7, 8, 9].map((lat) => (
-                  <text
-                    key={lat}
-                    x={lat === 7 ? -4 : 104}
-                    y={latY(lat) - 1}
-                    textAnchor={lat === 7 ? "start" : "end"}
-                  >
-                    {lat}°N
-                  </text>
-                ))}
-                {[80, 81].map((lon) => (
-                  <text key={lon} x={lonX(lon) + 1} y="2">
-                    {lon}°E
-                  </text>
-                ))}
-              </g>
 
               <path d={ISLAND_PATH} transform="translate(1 1.8)" className="fill-black/30" />
               <path
