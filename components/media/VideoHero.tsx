@@ -174,6 +174,7 @@ export default function VideoHero({
   const [sources, setSources] = useState<VideoAsset["sources"]>([]);
   const [ready, setReady] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [failed, setFailed] = useState(false); // play() rejected this visit
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   /* ---- Gate evaluation. Runs after hydration, never during render. ---- */
@@ -182,13 +183,15 @@ export default function VideoHero({
     const chosen = desktop ? film.sources : film.mobileSources;
 
     if (chosen.length === 0) return; // nothing configured — poster stays
+    if (failed) return; // play() already refused this visit — stay on the still
     /*
-      Phones keep the poster. The mobile clip is still ~10 MB, autoplaying and
-      looping, and it was the bulk of the home page's 11 MB mobile payload,
-      downloaded on a metered connection for a hero that is already complete
-      without it. Wider screens, where the clip is the point, still get it.
+      Phones get their own cut too, behind the same gates as desktop: no
+      Save-Data, no sub-4g connection, no reduced-motion preference, a visible
+      tab and no remembered pause. Any gate failing leaves the poster (or the
+      slideshow) as the hero; so does play() rejecting, handled below. The
+      request starts on idle with preload="none", after the poster has painted,
+      so the film never competes with the LCP image.
     */
-    if (!desktop) return;
     if (prefersReducedMotion()) return; // never requested, not merely paused
     if (!connectionAllows()) return;
     if (document.visibilityState !== "visible") return;
@@ -207,7 +210,34 @@ export default function VideoHero({
       setReady(false);
       setSources(chosen);
     });
-  }, [film]);
+  }, [film, failed]);
+
+  /*
+    ---- Explicit play(), with a way out. ----
+    `autoPlay` alone fails silently: iOS Low Power Mode, a browser autoplay
+    policy, or a file the device cannot decode all leave a transparent <video>
+    over the poster and nothing to show for the bytes. play() reports those as
+    a rejected promise (NotAllowedError / NotSupportedError), so on rejection
+    the element is removed and the hero stays the still photo or slideshow it
+    already was. AbortError is not a failure — it is a pause() or a swapped
+    element interrupting the request — and is ignored.
+  */
+  useEffect(() => {
+    if (sources.length === 0) return;
+    const el = videoRef.current;
+    if (!el) return;
+    let cancelled = false;
+    el.play().catch((err: unknown) => {
+      if (cancelled || el !== videoRef.current) return;
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      setFailed(true);
+      setReady(false);
+      setSources([]);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [sources]);
 
   /* ---- Pause when the tab is hidden: a background tab decoding video
          drains battery for no benefit. ---- */
@@ -389,6 +419,9 @@ export default function VideoHero({
           aria-hidden="true"
           tabIndex={-1}
           onCanPlayThrough={() => setReady(true)}
+          /* iOS Safari may never fire canplaythrough for a preload="none"
+             element; `playing` means real frames are on screen. */
+          onPlaying={() => setReady(true)}
           /*
             Matched to the poster underneath rather than left at the CSS
             default. They are the same picture, so they have to be cropped the
@@ -511,8 +544,12 @@ export default function VideoHero({
              not satisfy 2.2.2. Below lg the hero is full-height, so its
              bottom-right corner IS the viewport corner the button occupies.
              At lg the hero becomes a fixed 672px band that ends above the
-             button on any viewport, so the corner is free again. */
-          className="absolute bottom-6 right-[5.5rem] z-30 flex h-11 w-11 items-center justify-center border border-sand/30 bg-deep/50 text-sand backdrop-blur-sm transition-colors hover:bg-deep/80 lg:bottom-8 lg:right-8"
+             button on any viewport, so the corner is free again.
+             Phones (below md) put it top-right instead: there the CTAs run
+             full-width to 56px above the hero's bottom, so the bottom corner
+             overlapped the second button. Under the 64px header bar and above
+             the content's 128px top padding nothing can sit beneath it. */
+          className="absolute right-5 top-[calc(5rem+env(safe-area-inset-top,0px))] z-30 md:top-auto md:bottom-6 md:right-[5.5rem] flex h-11 w-11 items-center justify-center border border-sand/30 bg-deep/50 text-sand backdrop-blur-sm transition-colors hover:bg-deep/80 lg:bottom-8 lg:right-8"
         >
           {paused ? <Play size={16} /> : <Pause size={16} />}
         </button>
