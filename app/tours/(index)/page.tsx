@@ -1,7 +1,7 @@
 import Price from "@/components/Price";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { Clock, MapPin } from "lucide-react";
 import { PageHeader, TourCard, CTABand, SectionHeading } from "@/components/ui";
 import EmptyState from "@/components/patterns/EmptyState";
 import JourneyBuilder from "@/components/patterns/JourneyBuilder";
@@ -28,6 +28,14 @@ import {
   type SeasonPick,
 } from "@/lib/seasons";
 import type { Tour } from "@/lib/tours";
+
+/** The length chips in the header. Keys are lib/tour-filters.ts buckets. */
+const DURATION_CHIPS = [
+  { key: "day", label: "Day", aria: "Day trips" },
+  { key: "5-7", label: "5–7", aria: "5 to 7 days" },
+  { key: "8-10", label: "8–10", aria: "8 to 10 days" },
+  { key: "11-14", label: "11–14", aria: "11 to 14 days" },
+] as const;
 
 /**
  * The transport figure that follows a duration in a meta line.
@@ -422,13 +430,41 @@ export default async function ToursPage() {
             here. The island map now lives on /destinations only, so this page
             keeps one job, choosing a journey, and the header points at the
             text index of journeys by region further down. */}
-        <a
-          href="#by-region"
-          className="group inline-flex items-center gap-2 border border-ink/20 px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-ink transition-colors hover:border-copper hover:text-copper-deep"
-        >
-          <MapPin size={15} className="text-copper-deep" aria-hidden />
-          Browse journeys by region
-        </a>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
+          <a
+            href="#by-region"
+            className="group inline-flex items-center gap-2 border border-ink/20 px-4 py-2.5 text-xs uppercase tracking-[0.16em] text-ink transition-colors hover:border-copper hover:text-copper-deep"
+          >
+            <MapPin size={15} className="text-copper-deep" aria-hidden />
+            Browse journeys by region
+          </a>
+          {/* How long: the first question a first-time visitor has, answered
+              with the same ?duration= buckets lib/tour-filters.ts already
+              reads. Plain links, so the header stays server-rendered and
+              FilteredCatalogue swaps the grid just below; it shows the active
+              filter and a Clear link. `scroll={false}` keeps the visitor
+              here, with the filtered list starting directly underneath. */}
+          <nav aria-label="Filter journeys by length" className="flex items-center gap-3">
+            <span className="text-[11px] uppercase tracking-[0.16em] text-ink/60">
+              <Clock size={14} className="-mt-0.5 mr-1.5 inline text-copper-deep" aria-hidden />
+              Length
+            </span>
+            <ul className="flex flex-wrap gap-1.5">
+              {DURATION_CHIPS.map((c) => (
+                <li key={c.key}>
+                  <Link
+                    href={`/tours?duration=${c.key}`}
+                    scroll={false}
+                    aria-label={c.aria}
+                    className="inline-block border border-ink/15 px-3 py-2 text-xs tabular-nums text-ink/80 transition-colors hover:border-copper hover:text-copper-deep"
+                  >
+                    {c.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </PageHeader>
 
       {/* ═══════════ The catalogue ═══════════

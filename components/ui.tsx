@@ -301,6 +301,27 @@ export async function CTABand({
               {title}
             </h2>
             <p className="mt-6 leading-relaxed text-sand/75">{body}</p>
+            {/* How it works, in one line rather than a section: the three
+                steps a first-time visitor asks about, said where they are
+                about to take the first one. An ordered list, so a screen
+                reader hears three steps; the arrows are decoration. */}
+            <ol
+              aria-label="How it works"
+              className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] uppercase tracking-[0.14em] text-sand/85"
+            >
+              {["Enquire", "We shape your route", "Your private driver"].map(
+                (step, i) => (
+                  <li key={step} className="flex items-center gap-x-2.5">
+                    {i > 0 && (
+                      <span aria-hidden className="text-mango">
+                        →
+                      </span>
+                    )}
+                    {step}
+                  </li>
+                ),
+              )}
+            </ol>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <Link
                 href="/book"

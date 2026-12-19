@@ -175,6 +175,21 @@ export default async function DestinationsPage() {
             title="Find it on the map"
             intro="Thirty-one places we drive to, plotted where they are. Choose one and the regions below open on it."
           />
+          {/*
+            The island's two monsoons in one static line, so a first-time
+            visitor knows which coast suits their dates before choosing a
+            pin. Static on purpose: the page stays prerendered, and the
+            full month-by-month guide lives in lib/seasons.ts.
+          */}
+          <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-sand/80">
+            <span>
+              <span className="font-semibold text-[#DDB672]">Dec–Apr:</span> South &amp; West coasts
+            </span>
+            <span aria-hidden className="text-sand/40">·</span>
+            <span>
+              <span className="font-semibold text-[#DDB672]">May–Sep:</span> East Coast &amp; Cultural Triangle
+            </span>
+          </p>
           <div className="section-body">
             <DestinationMap
               guideSlugs={all.map((d) => d.slug)}

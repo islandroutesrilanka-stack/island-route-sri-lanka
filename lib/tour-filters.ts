@@ -53,7 +53,9 @@ export type TourFilters = {
 /** The duration buckets the UI offers, as inclusive day ranges. */
 const DURATION_BUCKETS: Record<string, [number, number]> = {
   "half-day": [0, 0],
-  day: [1, 1],
+  // "Day" is anything done in a day, half or full: the /tours chip is labelled
+  // just "Day", and a visitor choosing it expects the half-day safaris too.
+  day: [0, 1],
   "3-4": [3, 4],
   "5-7": [5, 7],
   "8-10": [8, 10],
@@ -186,7 +188,7 @@ export function filtersToQuery(f: TourFilters): string {
 
 export const DURATION_LABELS: Record<string, string> = {
   "half-day": "Half day",
-  day: "Day tours",
+  day: "Day trips",
   "3-4": "3–4 days",
   "5-7": "5–7 days",
   "8-10": "8–10 days",
