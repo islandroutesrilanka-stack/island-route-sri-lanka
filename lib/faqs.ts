@@ -85,7 +85,7 @@ const visa: Faq = {
 
 const bestTime: Faq = {
   q: "When is the best time to visit Sri Lanka?",
-  a: "Two monsoons reach opposite coasts at different times of year, so the real question is which side of the island suits your dates. December to February, the south and west coasts are at their most settled and the Cultural Triangle is comfortable to travel. March and April are a changeover: no coast is guaranteed, but the highlands are at their surest and Yala is at its best. May to September, the south-west monsoon crosses the island and the east comes into its own, with Trincomalee, Pasikudah, Arugam Bay and the dry zone at their best. October and November are the second changeover, when inland and wildlife routes travel well and coastal weather is the least predictable of the year.",
+  a: "Two monsoons reach opposite coasts at different times of year, so the real question is which side of the island suits your dates. December to February, the south and west coasts are at their most settled and the Cultural Triangle is comfortable to travel. March and April are a changeover: no coast is guaranteed, but the highlands are at their surest and Yala is at its best. May to September, the south-west monsoon crosses the island and the east comes into its own, with Trincomalee, Pasikuda, Arugam Bay and the dry zone at their best. October and November are the second changeover, when inland and wildlife routes travel well and coastal weather is the least predictable of the year.",
 };
 
 const customRoute: Faq = {

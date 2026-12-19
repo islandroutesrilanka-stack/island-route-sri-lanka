@@ -43,7 +43,7 @@ const serviceAreas = [
   "Kandy",
   "Sigiriya",
   "Trincomalee",
-  "Pasikudah",
+  "Pasikuda",
   "Arugam Bay",
 ];
 

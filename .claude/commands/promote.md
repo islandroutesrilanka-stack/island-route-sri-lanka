@@ -34,7 +34,7 @@ Read the "Marketing & SEO workflow" section of `CLAUDE.md` before starting. Its 
 2. Read `MARKETING_KIT.md` and the four landing pages listed in CLAUDE.md. Check the things the script can't:
    - **Season.** Today's date decides which season is current:
      - December–April is South Coast peak.
-     - May–September is the south-west monsoon, when the East Coast (Trincomalee, Pasikudah, Arugam Bay) and the Cultural Triangle are the pitch.
+     - May–September is the south-west monsoon, when the East Coast (Trincomalee, Pasikuda, Arugam Bay) and the Cultural Triangle are the pitch.
      - Copy that promises the wrong coast for the month, or names a past year, is drift.
    - **Fleet and prices.** Every price, passenger count and vehicle name must match `lib/pricing.ts`. The only sellable tiers are Compact SUV / Sedan, Mid-Size Crossover SUV / MPV, Modern Electric / Hybrid SUV and High-Roof Tour Van (Toyota HiAce). Never write a standalone "KDH" in site copy. The mini coach and safari jeep are quoted per route. Nothing retired may appear (see the `RETIRED` list in `scripts/promote-audit.mjs`).
    - **Ad length limits.** Google RSA headlines must be ≤30 characters and descriptions ≤90. Each Meta ad's primary text should lead with the hook in its first 125 characters.

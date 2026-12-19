@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Img from "@/components/media/Img";
-import { destinationAsset, toVerifiedOgImage } from "@/lib/media/registry";
+import { OG_FALLBACK, destinationAsset, toVerifiedOgImage } from "@/lib/media/registry";
 import { clampDesc } from "@/lib/seo";
-import { MapPin, CalendarDays, Check } from "lucide-react";
+import { MapPin, CalendarDays, Check, Clock } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import { CTABand, TourCard } from "@/components/ui";
 import { getDestinationBySlug, getDestinations, getTours } from "@/lib/data";
 import { waLink } from "@/lib/site";
+import { destinationJsonLd, guideFor, jsonLdString } from "@/lib/destination-guides";
 
 export const revalidate = 60;
 
@@ -61,7 +62,21 @@ export default async function DestinationPage({
 }) {
   const d = await getDestinationBySlug(params.slug);
   if (!d) notFound();
-  const tours = await getTours();
+  const [tours, guides] = await Promise.all([getTours(), getDestinations()]);
+
+  /*
+    The practical sections. Drive times and nearby places come from
+    lib/destination-guides.ts, keyed by slug. A nearby place links only when it
+    is itself a published guide here, so an "in progress" place reads as plain
+    text instead of sending the visitor to a 404.
+  */
+  const guide = guideFor(d.slug);
+  const guideSlugs = new Set(guides.map((g) => g.slug));
+  const ogImage = toVerifiedOgImage(destinationAsset(d));
+  const jsonLd = destinationJsonLd({
+    ...d,
+    image: ogImage === OG_FALLBACK ? undefined : ogImage,
+  });
 
   /*
     Explicit relationship, not substring matching.
@@ -81,6 +96,10 @@ export default async function DestinationPage({
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
+      />
       <section className="relative bg-deep pt-32 md:pt-44 pb-16 md:pb-24 overflow-hidden">
         {/*
           Same verification gate as DestinationCard. This hero sits directly
@@ -144,6 +163,66 @@ export default async function DestinationPage({
                 ))}
               </ul>
             </Reveal>
+            {guide && (
+              <Reveal index={2}>
+                <h2 className="eyebrow text-copper-deep mt-12 mb-4">
+                  Getting there
+                </h2>
+                <p className="text-[15px] leading-relaxed text-ink/75">
+                  {guide.gettingThere}
+                </p>
+                {guide.driveTimes.length > 0 && (
+                  <>
+                    <dl className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
+                      {guide.driveTimes.map((t) => (
+                        <div
+                          key={t.route}
+                          className="flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+                        >
+                          <dt className="text-[15px] text-ink">{t.route}</dt>
+                          <dd className="flex items-center gap-2 text-[14px] text-ink/70 sm:text-right">
+                            <Clock size={14} className="shrink-0 text-copper-deep" aria-hidden />
+                            {t.time}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <p className="mt-3 text-[13px] leading-relaxed text-ink/65">
+                      The drive times our own itineraries are planned around.
+                      Traffic and the hour you set off change them, so your
+                      driver plans each day around both.
+                    </p>
+                  </>
+                )}
+                {guide.nearby.length > 0 && (
+                  <>
+                    <h2 className="eyebrow text-copper-deep mt-12 mb-4">
+                      Close by
+                    </h2>
+                    <ul className="divide-y divide-ink/10 border-y border-ink/10">
+                      {guide.nearby.map((n) => {
+                        const live = n.slug && guideSlugs.has(n.slug);
+                        return (
+                          <li key={n.name} className="py-3 text-[15px] leading-relaxed text-ink/75">
+                            {live ? (
+                              <Link
+                                href={`/destinations/${n.slug}`}
+                                className="link-line font-medium text-copper-deep"
+                              >
+                                {n.name}
+                              </Link>
+                            ) : (
+                              <span className="font-medium text-ink">{n.name}</span>
+                            )}
+                            <span className="text-ink/65"> · {n.note}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </>
+                )}
+              </Reveal>
+            )}
           </div>
 
           <aside className="lg:col-span-5">

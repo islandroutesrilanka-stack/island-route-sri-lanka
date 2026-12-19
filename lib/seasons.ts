@@ -53,10 +53,9 @@
  *    rules out both the Cultural Odyssey and the all-island route. Only the southern escape qualifies, and
  *    only from November. Leaving the slot to a catalogue tour is the honest
  *    outcome, not a placeholder.
- *  · `udawalawe-elephant-safari` has no destinationSlugs because no Udawalawe
- *    destination record exists. It therefore belongs to no region and cannot
- *    be region-filtered. Left as-is deliberately: inventing a destination to
- *    tidy a relationship would be worse than the gap.
+ *  · (Closed Dec 2026.) `udawalawe-elephant-safari` used to have no
+ *    destinationSlugs because no Udawalawe guide existed. The guide now does,
+ *    so the tour links to "udawalawe" and sits in The Wild South.
  */
 
 import { commonsPlaces } from "./media/commons";

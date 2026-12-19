@@ -109,7 +109,7 @@ const PLACES: [string, RegExp][] = [
   ["Polonnaruwa", /\bpolonnaruwa\b/i],
   ["Anuradhapura", /\banuradhapura\b/i],
   ["Trincomalee", /\b(trincomalee|trinco)\b/i],
-  ["Pasikudah", /\bpasikuda[h]?\b/i],
+  ["Pasikuda", /\bpasikuda[h]?\b/i],
   ["Arugam Bay", /\barugam\b/i],
   ["Jaffna", /\bjaffna\b/i],
 ];

@@ -132,6 +132,86 @@ export const destinations: Destination[] = [
     */
     image: "/photography/colombo-lotus-tower.jpg",
   },
+  /*
+    Batch 1 of the place guides. The copy is built only from what the repo
+    already says about each place (lib/region-places.ts notes, lib/itineraries.ts
+    and lib/journeys.ts days), and the photographs are the located Commons
+    assets in lib/media/commons.ts. The live `destinations` rows are what
+    actually publish these: until each row's headline is filled in, the page
+    stays unpublished there and this seed only feeds builds without Supabase.
+  */
+  {
+    slug: "dambulla",
+    name: "Dambulla",
+    region: "Cultural Triangle",
+    headline: "Five painted caves under one overhanging rock",
+    description:
+      "Some 150 Buddha images and the finest surviving temple murals on the island, painted end to end across five caves sheltered beneath a granite overhang. The golden temple at the foot of the hill is modern; everything worth the climb is above it. Come in the late afternoon, after a morning on Sigiriya, when the light comes in low.",
+    bestFor: ["History", "Temple art", "Pairs with Sigiriya"],
+    bestTime: "Year-round · driest Jan–Sep",
+    highlights: ["Five painted cave temples", "Some 150 Buddha images", "Temple murals painted end to end", "Late-afternoon light, after Sigiriya"],
+    image: commonsPlaces.Dambulla.src,
+  },
+  {
+    slug: "polonnaruwa",
+    name: "Polonnaruwa",
+    region: "Cultural Triangle",
+    headline: "The medieval capital, seen by bicycle",
+    description:
+      "Compact enough to cover on two wheels or on foot: royal audience halls, a man-made sea, and the serene colossi of Gal Vihara cut straight from the granite face. It is an easy day from a Sigiriya or Habarana base, about an hour each way, with an optional elephant safari at Minneriya or Kaudulla on the drive back.",
+    bestFor: ["History", "Cycling", "Elephants nearby"],
+    bestTime: "Year-round · driest Jan–Sep",
+    highlights: ["Gal Vihara rock-cut Buddhas", "The royal audience halls", "The man-made sea", "Minneriya or Kaudulla elephant safari"],
+    image: commonsPlaces.Polonnaruwa.src,
+  },
+  {
+    slug: "udawalawe",
+    name: "Udawalawe",
+    region: "The Wild South",
+    headline: "Elephants in numbers, in any month",
+    description:
+      "Open grassland around a great reservoir, where elephant herds are close to certain whatever the season: the surest big-game outing on the island. Go for the last two hours of light, when the elephants come down to the water, and add the feeding at the Elephant Transit Home. The park sits two hours from Yala, on the way back toward the airport.",
+    bestFor: ["Elephants", "Safari", "Last stop before a flight"],
+    bestTime: "Year-round",
+    highlights: ["Afternoon game drive by private jeep", "Elephant Transit Home feeding", "The Udawalawe reservoir", "Herds at the water in the last light"],
+    image: commonsPlaces.Udawalawe.src,
+  },
+  {
+    slug: "weligama",
+    name: "Weligama",
+    region: "South Coast",
+    headline: "The long, shallow bay where most people learn to surf",
+    description:
+      "A wide sweep of sand and gentle, even waves that teach half the island to surf, with the breaks at Midigama and Hiriketiya a short drive along the coast. The stilt fishermen of the Koggala coast are just along the road. These days they are as much performance as livelihood, and it is worth knowing that before you go.",
+    bestFor: ["Learning to surf", "Surf trips", "Beach stays"],
+    bestTime: "Nov–Apr · surf season",
+    highlights: ["First surf lessons in the bay", "Midigama and Hiriketiya breaks", "Koggala stilt fishermen", "Mirissa's whale boats next door"],
+    image: commonsPlaces.Weligama.src,
+  },
+  {
+    slug: "unawatuna",
+    name: "Unawatuna",
+    region: "South Coast",
+    headline: "A sheltered bay ten minutes past Galle",
+    description:
+      "A horseshoe of sand, calm enough to swim all season, with Jungle Beach and the peace pagoda a short climb over the headland. Galle Fort is ten minutes away, so the ramparts at sunset make an easy evening out.",
+    bestFor: ["Swimming", "Beach stays", "Near Galle"],
+    bestTime: "Nov–Apr",
+    highlights: ["Swimming in the sheltered bay", "Jungle Beach", "The peace pagoda on the headland", "Galle Fort, ten minutes away"],
+    image: commonsPlaces.Unawatuna.src,
+  },
+  {
+    slug: "negombo",
+    name: "Negombo",
+    region: "West Coast & Colombo",
+    headline: "Twenty minutes from the airport, and a world softer than it",
+    description:
+      "A Dutch canal, a beach lined with fishing catamarans, and the morning fish auction held on the sand. It is the closest coast to the terminal, so a late arrival or an early flight costs you almost nothing in road time: the easiest first or last night of a Sri Lanka route.",
+    bestFor: ["First/last nights", "Fishing culture", "Near the airport"],
+    bestTime: "Year-round",
+    highlights: ["The Dutch canal", "Fishing catamarans on the beach", "The morning fish auction on the sand", "Negombo lagoon"],
+    image: commonsPlaces.Negombo.src,
+  },
 ];
 
 export const getDestination = (slug: string) =>

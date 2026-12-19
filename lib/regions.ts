@@ -30,7 +30,7 @@ export const regions: Region[] = [
     slug: "cultural-triangle",
     name: "Cultural Triangle",
     character: "Rock fortresses, cave temples and the ruins of three ancient capitals.",
-    destinationSlugs: ["sigiriya"],
+    destinationSlugs: ["sigiriya", "dambulla", "polonnaruwa"],
     places: ["Sigiriya", "Dambulla", "Polonnaruwa", "Anuradhapura", "Habarana"],
   },
   {
@@ -44,14 +44,14 @@ export const regions: Region[] = [
     slug: "south-coast",
     name: "South Coast",
     character: "Dutch ramparts, whale-rich water and long mornings on warm sand.",
-    destinationSlugs: ["galle", "mirissa"],
+    destinationSlugs: ["galle", "mirissa", "unawatuna", "weligama"],
     places: ["Galle", "Mirissa", "Unawatuna", "Weligama", "Tangalle"],
   },
   {
     slug: "wild-south",
     name: "The Wild South",
     character: "Leopard country — scrub, lagoons and dawn game drives.",
-    destinationSlugs: ["yala"],
+    destinationSlugs: ["yala", "udawalawe"],
     places: ["Yala", "Udawalawe", "Tissamaharama", "Bundala"],
   },
   {
@@ -65,7 +65,7 @@ export const regions: Region[] = [
     slug: "west-coast",
     name: "West Coast & Colombo",
     character: "The island's front door — markets, coastal rail and colonial streets.",
-    destinationSlugs: ["colombo"],
+    destinationSlugs: ["colombo", "negombo"],
     places: ["Colombo", "Negombo", "Bentota", "Kalpitiya"],
   },
   {

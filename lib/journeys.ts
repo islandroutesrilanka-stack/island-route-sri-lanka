@@ -58,9 +58,9 @@ export const journeys: Tour[] = [
     duration: "9 days · 8 nights",
     image: "/images/destinations/nine-arch-bridge-blue-train.webp",
     featured: true,
-    destinationSlugs: ["sigiriya", "kandy", "ella", "mirissa", "galle"],
-    /* Days 2 and 6 — two real stops with no guide page to link to yet. */
-    storyImages: [commonsPlaces.Dambulla.src, commonsPlaces.Udawalawe.src],
+    /* Dambulla (day 2) and Udawalawe (day 6) moved here from storyImages when
+       their guides were written. */
+    destinationSlugs: ["sigiriya", "kandy", "ella", "mirissa", "galle", "dambulla", "udawalawe"],
     themeSlugs: [
       "culture-heritage",
       "tea-country",
@@ -152,14 +152,11 @@ export const journeys: Tour[] = [
     duration: "8 days · 7 nights",
     image: "/images/destinations/sigiriya-rock-pidurangala.webp",
     featured: true,
-    destinationSlugs: ["sigiriya", "kandy"],
-    /* Days 2, 4 and 5. The three ancient capitals the excerpt names but that
-       `destinationSlugs` cannot carry, because none of them has a guide page. */
-    storyImages: [
-      commonsPlaces.Anuradhapura.src,
-      commonsPlaces.Polonnaruwa.src,
-      commonsPlaces.Dambulla.src,
-    ],
+    destinationSlugs: ["sigiriya", "kandy", "polonnaruwa", "dambulla"],
+    /* Day 2. Anuradhapura is the one ancient capital on this route still
+       without a guide page; Polonnaruwa and Dambulla now link through
+       `destinationSlugs`. */
+    storyImages: [commonsPlaces.Anuradhapura.src],
     themeSlugs: ["culture-heritage", "local-life", "slow-travel"],
     excerpt:
       "Two thousand years of kingship in a single arc — from the tended bo tree at Anuradhapura to a sky palace on bare granite, ending with the drums of the evening puja in Kandy. Three ancient capitals, unhurried, in the right order.",
@@ -238,15 +235,10 @@ export const journeys: Tour[] = [
     duration: "9 days · 8 nights",
     image: "/images/packages/mirissa-coconut-tree-hill-palms.webp",
     featured: true,
-    destinationSlugs: ["galle", "mirissa"],
-    /* Days 1, 5, 6 and 8 — the coast either side of the two towns that have
-       guides. */
-    storyImages: [
-      commonsPlaces.Bentota.src,
-      commonsPlaces.Unawatuna.src,
-      commonsPlaces.Weligama.src,
-      commonsPlaces.Tangalle.src,
-    ],
+    destinationSlugs: ["galle", "mirissa", "unawatuna", "weligama"],
+    /* Days 1 and 8. Bentota and Tangalle, the two coastal stops on this route
+       that have no guide page yet. */
+    storyImages: [commonsPlaces.Bentota.src, commonsPlaces.Tangalle.src],
     themeSlugs: ["beaches", "food", "wellness"],
     excerpt:
       "The south taken slowly: Bawa's gardens above the Bentota river, a Dutch fort with the sea on three sides, blue whales beyond the shelf, and a last stretch of coast at Tangalle where the crowds simply stop.",
@@ -407,13 +399,12 @@ export const journeys: Tour[] = [
     duration: "8 days · 7 nights",
     image: "/images/destinations/yala-leopard-track.webp",
     featured: true,
-    destinationSlugs: ["yala"],
-    /* Days 1–6. Yala is the only park on this route with a guide page, so
-       without these the one journey that visits four parks would be
-       illustrated entirely by the fourth. */
+    destinationSlugs: ["yala", "udawalawe"],
+    /* Days 1–6. Yala and Udawalawe have guide pages; these are the route's
+       other stops, so the one journey that visits four parks is not
+       illustrated by two of them alone. */
     storyImages: [
       commonsPlaces.Wilpattu.src,
-      commonsPlaces.Udawalawe.src,
       commonsPlaces.Bundala.src,
       commonsPlaces.Tissamaharama.src,
     ],

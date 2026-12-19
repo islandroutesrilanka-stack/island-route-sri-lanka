@@ -62,7 +62,7 @@ Google RSA lines are written as `- H:` (30 characters max) and `- D:` (90 charac
 
 **Seasons:**
 - December–April is South Coast peak (Galle, Mirissa, Weligama, Yala, Ella). This is the current campaign.
-- May–September is the south-west monsoon: push the East Coast (Trincomalee, Pasikudah, Arugam Bay) and the Cultural Triangle.
+- May–September is the south-west monsoon: push the East Coast (Trincomalee, Pasikuda, Arugam Bay) and the Cultural Triangle.
 
 Copy must match the season it's served in.
 

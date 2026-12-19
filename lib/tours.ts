@@ -58,7 +58,7 @@ const catalogue: Tour[] = [
   /* --------------------------------- Multi-day -------------------------------- */
   {
     slug: "essential-sri-lanka-7-days",
-    destinationSlugs: ["sigiriya", "kandy", "ella", "yala", "galle"],
+    destinationSlugs: ["sigiriya", "kandy", "ella", "yala", "galle", "dambulla"],
     themeSlugs: ["culture-heritage", "wildlife", "slow-travel"],
     title: "Essential Sri Lanka",
     category: "Multi-Day",
@@ -96,7 +96,7 @@ const catalogue: Tour[] = [
   },
   {
     slug: "grand-island-circuit-14-days",
-    destinationSlugs: ["sigiriya", "kandy", "nuwara-eliya", "ella", "yala", "mirissa", "galle"],
+    destinationSlugs: ["sigiriya", "kandy", "nuwara-eliya", "ella", "yala", "mirissa", "galle", "dambulla", "polonnaruwa", "udawalawe", "unawatuna", "negombo"],
     themeSlugs: ["culture-heritage", "wildlife", "tea-country", "beaches"],
     title: "Grand Island Circuit",
     category: "Multi-Day",
@@ -161,7 +161,7 @@ const catalogue: Tour[] = [
   },
   {
     slug: "wild-coast-safari-beaches-10-days",
-    destinationSlugs: ["yala", "mirissa"],
+    destinationSlugs: ["yala", "mirissa", "udawalawe", "unawatuna"],
     themeSlugs: ["wildlife", "beaches"],
     title: "Wild Coast — Safari & Beaches",
     category: "Multi-Day",
@@ -210,7 +210,7 @@ const catalogue: Tour[] = [
   /* ---------------------------------- Day tours -------------------------------- */
   {
     slug: "sigiriya-dambulla-day-tour",
-    destinationSlugs: ["sigiriya"],
+    destinationSlugs: ["sigiriya", "dambulla"],
     themeSlugs: ["culture-heritage"],
     title: "Sigiriya & Dambulla in a Day",
     category: "Day Tour",
@@ -331,7 +331,7 @@ const catalogue: Tour[] = [
   },
   {
     slug: "udawalawe-elephant-safari",
-    destinationSlugs: [],
+    destinationSlugs: ["udawalawe"],
     themeSlugs: ["wildlife"],
     title: "Udawalawe Elephant Safari",
     category: "Safari",

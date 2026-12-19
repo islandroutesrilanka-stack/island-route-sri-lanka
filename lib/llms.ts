@@ -56,7 +56,7 @@ function keyFacts(f: Awaited<ReturnType<typeof facts>>): string[] {
   return [
     "## Key facts",
     "",
-    `- Based in ${f.s.address || site.address}. Operates island-wide, with most guests on the South Coast (Galle, Weligama, Mirissa, Hiriketiya, Yala) from December to April and the East Coast (Trincomalee, Pasikudah, Arugam Bay) and the Cultural Triangle from May to September.`,
+    `- Based in ${f.s.address || site.address}. Operates island-wide, with most guests on the South Coast (Galle, Weligama, Mirissa, Hiriketiya, Yala) from December to April and the East Coast (Trincomalee, Pasikuda, Arugam Bay) and the Cultural Triangle from May to September.`,
     `- Prices are in US dollars, ${rateBasis}. Lowest rate: ${money(Math.min(...dayRates.map((r) => r.usdPerDay)))} per day.`,
     `- Every day rate includes: ${transportInclusions.slice(0, 4).map((x) => x[0].toLowerCase() + x.slice(1)).join("; ")}. No hidden charges.`,
     "- Not included: your hotels, your own meals and entrance tickets. Hotel booking help is available on request, as an option.",
@@ -168,7 +168,7 @@ export async function buildLlmsFullTxt(): Promise<string> {
     "## Seasons",
     "",
     "- December to April: the South and West coasts are at their best (Galle, Unawatuna, Weligama, Mirissa, Hiriketiya), with whale watching off Mirissa and Yala safaris. Ella and the hill country are good too.",
-    "- May to September: the south-west monsoon. The East Coast is in season (Trincomalee, Pasikudah, Arugam Bay surf), and the Cultural Triangle (Sigiriya, Dambulla, Polonnaruwa) is dry.",
+    "- May to September: the south-west monsoon. The East Coast is in season (Trincomalee, Pasikuda, Arugam Bay surf), and the Cultural Triangle (Sigiriya, Dambulla, Polonnaruwa) is dry.",
     "- The hill country (Kandy, Nuwara Eliya, Ella) can be visited all year.",
     "",
     "## Curated journeys",

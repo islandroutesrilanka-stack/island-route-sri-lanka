@@ -10,7 +10,7 @@ import type { Region } from "./regions";
  * and see, and where a place is seasonal or oversold, it says so.
  *
  * `destinationSlug` is set only where a published guide exists at
- * /destinations/<slug>. The other twenty-two places are real stops we run and
+ * /destinations/<slug>. The other sixteen places are real stops we run and
  * have no page for yet, so their cards carry the copy without a link — which is
  * the correct behaviour until the guide is written, not a gap to paper over.
  *
@@ -46,10 +46,12 @@ export const regionPlaces: Record<string, RegionPlace> = {
   },
   Dambulla: {
     name: "Dambulla",
+    destinationSlug: "dambulla",
     note: "Five caves under an overhanging rock, painted end to end and holding some 150 Buddha images — the finest surviving temple murals on the island. The golden temple below is modern; everything worth the walk is above it.",
   },
   Polonnaruwa: {
     name: "Polonnaruwa",
+    destinationSlug: "polonnaruwa",
     note: "The medieval capital, compact enough to see by bicycle: audience halls, a man-made sea, and the serene colossi of Gal Vihara cut straight from the granite face.",
   },
   Anuradhapura: {
@@ -102,10 +104,12 @@ export const regionPlaces: Record<string, RegionPlace> = {
   },
   Unawatuna: {
     name: "Unawatuna",
+    destinationSlug: "unawatuna",
     note: "A sheltered horseshoe of sand, calm enough to swim all season, with Jungle Beach and the peace pagoda a short climb over the headland.",
   },
   Weligama: {
     name: "Weligama",
+    destinationSlug: "weligama",
     note: "The long, shallow bay that teaches half the island to surf, with the stilt fishermen of the Koggala coast just along the road — these days as much performance as livelihood, and worth knowing that before you go.",
     season: "Surf Nov–Apr",
   },
@@ -124,6 +128,7 @@ export const regionPlaces: Record<string, RegionPlace> = {
   },
   Udawalawe: {
     name: "Udawalawe",
+    destinationSlug: "udawalawe",
     note: "Open grassland around a great reservoir where elephants are all but guaranteed, in numbers and in any month — the surest big-game morning on the island.",
     season: "Year-round",
   },
@@ -167,6 +172,7 @@ export const regionPlaces: Record<string, RegionPlace> = {
   },
   Negombo: {
     name: "Negombo",
+    destinationSlug: "negombo",
     note: "Twenty minutes from the airport and a world softer than it: a Dutch canal, a beach of fishing catamarans, and the morning auction held on the sand.",
   },
   Bentota: {
