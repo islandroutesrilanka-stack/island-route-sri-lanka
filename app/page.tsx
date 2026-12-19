@@ -108,22 +108,41 @@ export default async function HomePage() {
             {/* The value proposition, fixed in code rather than read from the
                 admin's hero_headline: it is the promise every campaign points
                 at, so it should not drift with an edit in the CMS. */}
-            <h1 className="h-display mt-4 max-w-5xl text-[clamp(2.5rem,7.4vw,6rem)] leading-[0.98] text-sand">
-              Private chauffeur-driven journeys{" "}
-              <span className="text-copper-light">across Sri Lanka</span>
+            {/* The lines are set, not left to text-wrap: balance. Balance
+                breaks at a hard hyphen to even out lengths (a phone got
+                "Private chauffeur-" over "driven journeys"), and once the
+                compounds were held whole it stopped balancing at all.
+
+                Line one is always "Private chauffeur-driven". In Fraunces Light
+                at phone sizes it measures about 10.35em (the optical-size axis
+                widens the letters as the size drops), so below sm the size
+                tracks the column: 31px at 375, 32px at 390, 36px at 430. "Sri
+                Lanka" takes its own short third line there, a wide, medium,
+                short taper. From sm one fluid scale (49px at 640, 66px at 1024,
+                84px from 1440) sets two lines of near-equal length. On a 320px
+                phone line one wraps at the space after "Private", never inside
+                the compound. */}
+            <h1 className="h-display mt-4 max-w-5xl text-[clamp(1.625rem,calc(9.5vw-0.3rem),2.5rem)] leading-[1.06] text-sand [text-wrap:wrap] sm:text-[clamp(2.5rem,1.36rem+4.32vw,5.25rem)] sm:leading-[1.03]">
+              <span className="block">
+                Private <span className="whitespace-nowrap">chauffeur-driven</span>{" "}
+              </span>
+              journeys{" "}
+              <span className="text-copper-light">
+                across <span className="block whitespace-nowrap sm:inline">Sri Lanka</span>
+              </span>
             </h1>
           </HeroLine>
 
           <HeroLine delay={0.4}>
-            <p className="mt-6 max-w-[46ch] leading-relaxed text-sand/80 md:text-lg">
-              Your own car and English-speaking chauffeur-guide, from airport
+            <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.6] text-sand/80 text-pretty md:mt-7 md:max-w-[46ch] md:text-[17.5px] md:leading-[1.65]">
+              Your own car and English-speaking <span className="whitespace-nowrap">chauffeur-guide</span>, from airport
               arrivals to your last beach day. One all-inclusive price per
               vehicle, from <Price usd={lowestDayRate} /> a day.
             </p>
           </HeroLine>
 
           <HeroLine delay={0.5}>
-            <ul className="mt-6 flex flex-col gap-2 text-[14px] text-sand sm:flex-row sm:flex-wrap sm:gap-x-6">
+            <ul className="mt-6 flex flex-col gap-2.5 text-[14px] leading-snug text-sand/90 sm:flex-row sm:flex-wrap sm:gap-x-7 sm:gap-y-2 md:mt-7">
               {[
                 "100% tailor-made itineraries",
                 "English-speaking chauffeur-guides",
@@ -137,19 +156,23 @@ export default async function HomePage() {
           </HeroLine>
 
           <HeroLine delay={0.6}>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 md:mt-10">
+            {/* Below md the fixed contact stack (WhatsAppFloat: 52px discs,
+                12px from the right edge) sits beside these buttons, so they
+                stop 3.5rem short of the column: at 375 and 390 the stack sits
+                12px clear. From md the stack is hidden and the lane closes. */}
+            <div className="mt-8 flex flex-col gap-3 pr-14 sm:flex-row sm:items-center sm:gap-4 md:mt-10 md:pr-0">
               <a
                 href={waLink(`${defaultWaMessage} Could you send me a custom quote?\n\nArrival date:\nGuests:\nPlaces to visit:`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 data-wa-source="hero:quote"
-                className="flex min-h-[56px] items-center justify-center gap-2.5 bg-[#25D366] px-7 text-[14px] font-semibold text-[#05301C] transition-colors hover:bg-[#3ee07c]"
+                className="flex min-h-[56px] items-center justify-center gap-2 whitespace-nowrap bg-[#25D366] px-3.5 text-[13.5px] font-semibold text-[#05301C] transition-colors hover:bg-[#3ee07c] sm:gap-2.5 sm:px-7 sm:text-[14px]"
               >
                 <WhatsAppMark size={22} /> Get a Custom Quote on WhatsApp
               </a>
               <Link
                 href="/winter-sun-tour-7-days"
-                className="flex min-h-[56px] items-center justify-center gap-2 border border-sand/60 px-7 text-[14px] font-semibold text-sand transition-colors hover:border-sand hover:bg-sand/10"
+                className="flex min-h-[56px] items-center justify-center gap-2 whitespace-nowrap border border-sand/60 px-3.5 text-[13.5px] font-semibold text-sand transition-colors hover:border-sand hover:bg-sand/10 sm:px-7 sm:text-[14px]"
               >
                 Explore 7-Day Classic Loop <ArrowRight size={16} aria-hidden />
               </Link>
