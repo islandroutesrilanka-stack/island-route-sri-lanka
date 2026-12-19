@@ -20,6 +20,12 @@ import {
  * on one host and canonicals on another.
  */
 
+/**
+ * Rebuild hourly, like the pages' ISR. Without this the sitemap was frozen at
+ * build time, so guides published in Supabase after a deploy never reached it.
+ */
+export const revalidate = 3600;
+
 /** Index the DB rows by slug so we can attach real timestamps in one pass. */
 function timestampLookup(rows: SitemapRow[]): Map<string, string> {
   const map = new Map<string, string>();
