@@ -82,9 +82,6 @@ export const journeys: Tour[] = [
     includes: [
       "Private A/C vehicle & chauffeur-guide throughout",
       "All fuel, tolls, parking and the driver's own costs",
-      "Private 4x4 jeep and tracker for the Udawalawe game drive",
-      "Udawalawe national park entry and permits",
-      "Sigiriya and Dambulla site tickets, and temple donations",
       "A shortlist of stays at each of the five stops, on request",
       "Airport pickup & drop-off, bottled water daily",
       "24/7 WhatsApp support",
@@ -176,8 +173,6 @@ export const journeys: Tour[] = [
     ],
     includes: [
       "Private A/C vehicle & chauffeur-guide throughout",
-      "Chartered licensed site guide at Anuradhapura and Polonnaruwa",
-      "Cultural Triangle site tickets and temple donations",
       "All fuel, tolls, parking and the driver's own costs",
       "A shortlist of heritage stays near each night's stop, on request",
       "Airport pickup & drop-off, bottled water daily",
@@ -266,10 +261,6 @@ export const journeys: Tour[] = [
     includes: [
       "Private A/C vehicle & chauffeur-guide throughout",
       "All fuel, tolls, parking and the driver's own costs",
-      "Private half-day cookery session with a local family",
-      "Small-boat whale excursion with a licensed skipper (in season)",
-      "Ayurvedic consultation and treatment at a certified centre",
-      "Rekawa turtle watch with the conservation project's ranger",
       "Airport pickup & drop-off, bottled water daily",
       "24/7 WhatsApp support",
     ],
@@ -359,9 +350,6 @@ export const journeys: Tour[] = [
     includes: [
       "Private A/C vehicle & chauffeur-guide throughout",
       "All fuel, tolls, parking and the driver's own costs",
-      "Reserved first-class observation seats, Haputale–Ella",
-      "Private tea factory tour and a guided tasting with the estate's taster",
-      "Horton Plains park entry and a licensed nature guide",
       "Airport pickup & drop-off, bottled water daily",
       "24/7 WhatsApp support",
     ],
@@ -442,10 +430,8 @@ export const journeys: Tour[] = [
     ],
     includes: [
       "Private A/C vehicle & chauffeur-guide between parks",
-      "Private 4x4 jeep and tracker for every game drive",
-      "All national park entry fees and permits",
       "All fuel, tolls, parking and the driver's own costs",
-      "Dawn departures timed to the park gates, water and a cool box in the jeep",
+      "Dawn departures timed to the park gates",
       "Airport pickup & drop-off, bottled water daily",
       "24/7 WhatsApp support",
     ],
@@ -530,9 +516,6 @@ export const journeys: Tour[] = [
     includes: [
       "Private A/C vehicle & chauffeur-guide throughout",
       "All fuel, tolls, parking and the driver's own costs",
-      "Snorkelling boat and equipment at Pigeon Island",
-      "Guided lagoon paddle at Pottuvil",
-      "Surf guiding and board hire at Arugam Bay",
       "Airport pickup & drop-off, bottled water daily",
       "24/7 WhatsApp support",
     ],
@@ -624,9 +607,6 @@ export const journeys: Tour[] = [
     includes: [
       "Private A/C vehicle & chauffeur-guide throughout",
       "All fuel, tolls, parking and the driver's own costs",
-      "Tamil-speaking guide for the peninsula",
-      "Delft and Nagadeepa ferry crossings, arranged and timed",
-      "Private jeep and tracker for the Wilpattu game drive",
       "Airport pickup & drop-off, bottled water daily",
       "24/7 WhatsApp support",
     ],

@@ -230,6 +230,38 @@ export const transportInclusions = [
   "No hidden charges — all-inclusive transport",
 ] as const;
 
+/**
+ * The two lists every journey page shows beside its price.
+ *
+ * The policy is transport only, and these are fixed rather than per tour on
+ * purpose. Each tour used to render its own `includes` array (Supabase
+ * `tours.includes`, mirrored in lib/journeys.ts and lib/tours.ts), and several
+ * of those ticked jeeps, park fees and site tickets directly under a
+ * transport-only total, which the homepage, /faq and the calculator all
+ * correctly call extra. A policy statement doesn't vary by route, so it lives
+ * here once and no row can contradict it.
+ */
+export const includedInPrice = [
+  "Private air-conditioned vehicle",
+  "English-speaking chauffeur-guide",
+  "Fuel or charging",
+  "Highway tolls",
+  "Parking",
+  "Driver's meals and accommodation",
+] as const;
+
+export const paidOnTheDay = [
+  "Site and temple entry tickets",
+  "National park entry fees",
+  "4x4 safari jeeps",
+  "Hotels",
+  "Your own meals",
+] as const;
+
+/** Said once under the paid-on-the-day list, for extras a route names in passing. */
+export const paidOnTheDayNote =
+  "Anything else the itinerary mentions, such as boat trips, local site guides, classes or train seats, is paid on the day too.";
+
 /* --------------------------- Scope and add-ons ---------------------------- */
 
 /**

@@ -53,7 +53,7 @@ const perVehicle: Faq = {
 
 const included: Faq = {
   q: "What is actually included in the day rate?",
-  a: "The private vehicle and your English-speaking chauffeur-guide, fuel and all vehicle running costs, every parking fee, toll and highway charge, and the driver's own accommodation and meals. Those last two catch people out elsewhere: a rate that excludes them is not comparable to this one. What the day rate does not include is your own accommodation, your meals, and entrance tickets to the places you visit.",
+  a: "The private vehicle and your English-speaking chauffeur-guide, fuel and all vehicle running costs, every parking fee, toll and highway charge, and the driver's own accommodation and meals. Those last two catch people out elsewhere: a rate that excludes them is not comparable to this one. What the day rate does not include, and you pay on the day, is your own accommodation and meals, entrance tickets to sites and temples, national park entry fees, and 4x4 safari jeeps.",
 };
 
 const hotels: Faq = {
@@ -78,6 +78,16 @@ const plansChange: Faq = {
   a: "Itineraries are a starting point, not a contract with the road. Stay an extra night, skip something, add a detour your guide suggests — changes during the trip are handled between you and your chauffeur-guide. If dates move before you travel, talk to us early and we'll do what we can.",
 };
 
+const visa: Faq = {
+  q: "Do we need a visa, and how do we get one?",
+  a: "Yes: apply online for an Electronic Travel Authorisation (ETA) before you fly. Use only the official portal, eta.gov.lk, run by Sri Lanka's Department of Immigration and Emigration. It sets out the current fee, which nationalities pay nothing, and how long approval takes, and those change often enough that we would rather point you there than repeat a figure that may be out of date. Lookalike sites charge extra for the same form, so check the address ends in .gov.lk before you pay.",
+};
+
+const bestTime: Faq = {
+  q: "When is the best time to visit Sri Lanka?",
+  a: "Two monsoons reach opposite coasts at different times of year, so the real question is which side of the island suits your dates. December to February, the south and west coasts are at their most settled and the Cultural Triangle is comfortable to travel. March and April are a changeover: no coast is guaranteed, but the highlands are at their surest and Yala is at its best. May to September, the south-west monsoon crosses the island and the east comes into its own, with Trincomalee, Pasikudah, Arugam Bay and the dry zone at their best. October and November are the second changeover, when inland and wildlife routes travel well and coastal weather is the least predictable of the year.",
+};
+
 const customRoute: Faq = {
   q: "Can you build a route that isn't one of your journeys?",
   a: "That is the usual case, not the exception. The journeys on this site are inspiration — a route, a length and a reason to go — and every price on the site is composed from the same day rate, so a route we have never run before costs no more to plan than one we have. Send us the places you already know you want and roughly how long you have, and we will build around them.",
@@ -93,6 +103,11 @@ const whoDrives: Faq = {
 const vehicles: Faq = {
   q: "What are the vehicles like?",
   a: "Air-conditioned, maintained, and sized to the group rather than to the booking — a compact SUV or sedan for up to three travellers, a mid-size crossover SUV, MPV or electric / hybrid SUV for up to four, and the high-roof tour van when there are more of you or more luggage than a boot will take. The fleet, with capacities and what each one is suited to, is set out on the About page.",
+};
+
+const driveTimes: Faq = {
+  q: "How long are the drives between places?",
+  a: "Most travel days are two to four hours of driving. These are the times our own itineraries are planned around. From the airport it is about 2 to 2½ hours to Galle, around 3 hours to Weligama or Mirissa, and 3½ to 4 hours to Sigiriya. Sigiriya to Kandy is about 2½ hours. Kandy up to Nuwara Eliya is about 3 hours by road, then the train down to Ella. Ella to Yala, or the south coast to Yala, is 2½ to 3 hours. Udawalawe back to the airport is 4 to 4½ hours. The hour you set off matters, so your driver plans each day around it.",
 };
 
 const airport: Faq = {
@@ -113,14 +128,14 @@ export const FAQ_GROUPS: FaqGroup[] = [
   {
     id: "planning",
     label: "Planning",
-    blurb: "Dates, lead times, and how fixed an itinerary really is.",
-    faqs: [howFarAhead, plansChange, customRoute],
+    blurb: "Seasons, visas, lead times, and how fixed an itinerary really is.",
+    faqs: [bestTime, howFarAhead, visa, plansChange, customRoute],
   },
   {
     id: "on-the-road",
     label: "On the road",
-    blurb: "Your driver, the vehicle, and the day you arrive.",
-    faqs: [whoDrives, vehicles, airport],
+    blurb: "Your driver, the vehicle, drive times, and the day you arrive.",
+    faqs: [whoDrives, vehicles, driveTimes, airport],
   },
 ];
 
@@ -175,7 +190,7 @@ export const SERVICES_FAQS: Faq[] = [driverCost, chauffeurIncluded, perVehicle, 
  *
  * These are the FAQs a Sri Lanka tour operator is actually searched for, and
  * every one of them is a business or legal fact that is nowhere in this
- * codebase: visa cost and process, what deposit you take and how, your
+ * codebase: what deposit you take and how, your
  * cancellation and refund terms, whether you require travel insurance,
  * tipping, child seats, and your SLTDA registration.
  *
@@ -189,16 +204,6 @@ export const SERVICES_FAQS: Faq[] = [driverCost, chauffeurIncluded, perVehicle, 
  * with no other change. Nothing reads this array.
  */
 export const PENDING_FAQS: { q: string; needs: string }[] = [
-  {
-    q: "Do we need a visa, and how do we get one?",
-    needs:
-      "Current ETA cost and process. Changes often — link to the official portal rather than restating the fee, so the page cannot go stale.",
-  },
-  {
-    q: "When is the best time to visit Sri Lanka?",
-    needs:
-      "Owner's own month-by-month view. lib/seasons.ts already holds the coastal split the journeys use; this answer should agree with it.",
-  },
   {
     q: "How do I pay, and is there a deposit?",
     needs: "Accepted methods, deposit amount or percentage, and when the balance is due.",

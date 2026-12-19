@@ -117,7 +117,6 @@ const catalogue: Tour[] = [
       "Private A/C vehicle & chauffeur-guide throughout",
       "All fuel, parking, and driver accommodation",
       "Airport pickup & drop-off",
-      "Highland railway reservations",
       "24/7 WhatsApp support",
     ],
     itinerary: [
@@ -150,7 +149,6 @@ const catalogue: Tour[] = [
     includes: [
       "Private A/C vehicle & chauffeur-guide throughout",
       "All fuel, parking, and driver accommodation",
-      "Railway reservations",
       "24/7 WhatsApp support",
     ],
     itinerary: [
@@ -182,7 +180,6 @@ const catalogue: Tour[] = [
     includes: [
       "Private A/C vehicle & chauffeur-guide throughout",
       "All fuel, parking, and driver accommodation",
-      "Safari jeep coordination",
       "24/7 WhatsApp support",
     ],
   },
@@ -309,7 +306,7 @@ const catalogue: Tour[] = [
       "Park permits arranged",
       "Best-light dawn or dusk timing",
     ],
-    includes: ["Private 4×4 jeep", "Park entrance coordination", "Hotel pickup nearby", "Binoculars & water"],
+    includes: ["Private car & driver to the park and back", "Fuel & parking", "Hotel pickup nearby", "Binoculars & water"],
   },
   {
     slug: "minneriya-elephant-gathering",
@@ -330,7 +327,7 @@ const catalogue: Tour[] = [
       "Combines perfectly with Sigiriya",
       "Expert naturalist drivers",
     ],
-    includes: ["Private 4×4 jeep", "Park entrance coordination", "Hotel pickup nearby", "Binoculars & water"],
+    includes: ["Private car & driver to the park and back", "Fuel & parking", "Hotel pickup nearby", "Binoculars & water"],
   },
   {
     slug: "udawalawe-elephant-safari",
@@ -348,7 +345,7 @@ const catalogue: Tour[] = [
       "Open savannah photography",
       "En-route stop between hills & coast",
     ],
-    includes: ["Private 4×4 jeep", "Park entrance coordination", "Hotel pickup nearby", "Binoculars & water"],
+    includes: ["Private car & driver to the park and back", "Fuel & parking", "Hotel pickup nearby", "Binoculars & water"],
   },
 ];
 

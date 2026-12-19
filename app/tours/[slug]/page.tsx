@@ -5,14 +5,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { toOgImage } from "@/lib/images";
 import { clampDesc } from "@/lib/seo";
-import { Check, Clock, Tag } from "lucide-react";
+import { Check, Clock, Minus, Tag } from "lucide-react";
 import { Reveal } from "@/components/motion";
 import { CTABand, TourCard } from "@/components/ui";
 import GradientPanel from "@/components/media/GradientPanel";
 import ReviewRail from "@/components/patterns/ReviewRail";
 import { getTours, getTourBySlug, getReviews } from "@/lib/data";
 import { waLink, site } from "@/lib/site";
-import { lowestDayRate, tripDays } from "@/lib/pricing";
+import {
+  includedInPrice,
+  lowestDayRate,
+  paidOnTheDay,
+  paidOnTheDayNote,
+  tripDays,
+} from "@/lib/pricing";
 import { PackageStance, TripCost } from "@/components/patterns/TransportRates";
 
 export const revalidate = 60;
@@ -233,12 +239,37 @@ export default async function TourPage({ params }: { params: { slug: string } })
                 change either and the figure follows.
               </p>
 
-              <div className="mt-6 space-y-2.5">
-                {tour.includes.map((inc) => (
-                  <p key={inc} className="flex items-start gap-2.5 text-sm text-ink/70">
-                    <Check size={15} className="mt-0.5 shrink-0 text-copper-deep" /> {inc}
-                  </p>
-                ))}
+              {/*
+                The transport-only policy, stated as two lists. These come from
+                lib/pricing.ts rather than the tour's own `includes` array,
+                which ticked jeeps, park fees and site tickets under a
+                transport-only total on several routes. See the note on
+                includedInPrice.
+              */}
+              <div className="mt-6">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink">
+                  Included in the price
+                </p>
+                <ul className="mt-3 space-y-2.5">
+                  {includedInPrice.map((inc) => (
+                    <li key={inc} className="flex items-start gap-2.5 text-sm text-ink/75">
+                      <Check size={15} className="mt-0.5 shrink-0 text-copper-deep" aria-hidden /> {inc}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mt-6 border-t border-ink/10 pt-6">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink">
+                  Paid on the day (not included)
+                </p>
+                <ul className="mt-3 space-y-2.5">
+                  {paidOnTheDay.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-ink/75">
+                      <Minus size={15} className="mt-0.5 shrink-0 text-ink/45" aria-hidden /> {item}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-xs leading-relaxed text-ink/60">{paidOnTheDayNote}</p>
               </div>
 
               <div className="mt-8 flex flex-col gap-3">
