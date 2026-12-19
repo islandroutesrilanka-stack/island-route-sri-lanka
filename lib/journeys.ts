@@ -152,11 +152,9 @@ export const journeys: Tour[] = [
     duration: "8 days · 7 nights",
     image: "/images/destinations/sigiriya-rock-pidurangala.webp",
     featured: true,
-    destinationSlugs: ["sigiriya", "kandy", "polonnaruwa", "dambulla"],
-    /* Day 2. Anuradhapura is the one ancient capital on this route still
-       without a guide page; Polonnaruwa and Dambulla now link through
-       `destinationSlugs`. */
-    storyImages: [commonsPlaces.Anuradhapura.src],
+    /* Every stop now has a guide (Dec 2026), so the old storyImages stand-ins
+       are gone: Anuradhapura (days 2–3) and the Habarana base link here. */
+    destinationSlugs: ["sigiriya", "kandy", "polonnaruwa", "dambulla", "anuradhapura", "habarana"],
     themeSlugs: ["culture-heritage", "local-life", "slow-travel"],
     excerpt:
       "Two thousand years of kingship in a single arc — from the tended bo tree at Anuradhapura to a sky palace on bare granite, ending with the drums of the evening puja in Kandy. Three ancient capitals, unhurried, in the right order.",
@@ -235,10 +233,9 @@ export const journeys: Tour[] = [
     duration: "9 days · 8 nights",
     image: "/images/packages/mirissa-coconut-tree-hill-palms.webp",
     featured: true,
-    destinationSlugs: ["galle", "mirissa", "unawatuna", "weligama"],
-    /* Days 1 and 8. Bentota and Tangalle, the two coastal stops on this route
-       that have no guide page yet. */
-    storyImages: [commonsPlaces.Bentota.src, commonsPlaces.Tangalle.src],
+    /* Bentota (days 1–2) and Tangalle (day 8) have guides now, so they link
+       here instead of standing in as storyImages. */
+    destinationSlugs: ["galle", "mirissa", "unawatuna", "weligama", "bentota", "tangalle"],
     themeSlugs: ["beaches", "food", "wellness"],
     excerpt:
       "The south taken slowly: Bawa's gardens above the Bentota river, a Dutch fort with the sea on three sides, blue whales beyond the shelf, and a last stretch of coast at Tangalle where the crowds simply stop.",
@@ -322,12 +319,9 @@ export const journeys: Tour[] = [
     duration: "7 days · 6 nights",
     image: "/images/packages/hill-country-train-mist-curve.webp",
     featured: true,
-    destinationSlugs: ["kandy", "nuwara-eliya", "ella"],
-    /* Days 3 and 4 — the plateau walk and the estate above Haputale. */
-    storyImages: [
-      commonsPlaces["Horton Plains"].src,
-      commonsPlaces.Haputale.src,
-    ],
+    /* Days 3 and 4, the plateau walk and the estate above Haputale, now link
+       to their own guides. */
+    destinationSlugs: ["kandy", "nuwara-eliya", "ella", "horton-plains", "haputale"],
     themeSlugs: ["tea-country", "nature", "luxury"],
     excerpt:
       "Six nights above fifteen hundred metres, in planters' bungalows with fires lit at dusk. Horton Plains before the mist, Lipton's Seat at sunrise, and the slow blue train down the escarpment to Ella.",
@@ -399,15 +393,9 @@ export const journeys: Tour[] = [
     duration: "8 days · 7 nights",
     image: "/images/destinations/yala-leopard-track.webp",
     featured: true,
-    destinationSlugs: ["yala", "udawalawe"],
-    /* Days 1–6. Yala and Udawalawe have guide pages; these are the route's
-       other stops, so the one journey that visits four parks is not
-       illustrated by two of them alone. */
-    storyImages: [
-      commonsPlaces.Wilpattu.src,
-      commonsPlaces.Bundala.src,
-      commonsPlaces.Tissamaharama.src,
-    ],
+    /* All four parks and both overnight bases (Habarana, Tissamaharama) have
+       guides now, so the old storyImages stand-ins are gone. */
+    destinationSlugs: ["yala", "udawalawe", "wilpattu", "habarana", "tissamaharama", "bundala"],
     themeSlugs: ["wildlife", "nature", "adventure"],
     excerpt:
       "Four parks, four different animals, and a private jeep at every gate. Wilpattu's villus for leopards found rather than delivered, Minneriya for the gathering, Udawalawe for elephants at any time of year, and Yala's Block One at dawn.",
@@ -485,14 +473,9 @@ export const journeys: Tour[] = [
     category: "Multi-Day",
     duration: "8 days · 7 nights",
     image: "/photography/whisky-point-lineup.jpg",
-    destinationSlugs: ["arugam-bay"],
-    /* Days 2–5. The whole east coast north of Arugam Bay, none of it with a
-       guide page yet. */
-    storyImages: [
-      commonsPlaces.Trincomalee.src,
-      commonsPlaces.Pasikuda.src,
-      commonsPlaces.Batticaloa.src,
-    ],
+    /* Days 2–5 (Trincomalee, Pasikuda, Batticaloa) now link to their own
+       guides. Negombo is the arrival night only, so it stays unlinked. */
+    destinationSlugs: ["arugam-bay", "trincomalee", "pasikuda", "batticaloa"],
     themeSlugs: ["surf-ocean", "beaches", "local-life"],
     excerpt:
       "The island in reverse. From May to September, while the south sits under monsoon, the east is glass — Pigeon Island's reef, a lagoon city of bridges, and a right-hand point break that runs for two hundred metres.",
@@ -574,16 +557,9 @@ export const journeys: Tour[] = [
        promises. Referenced through the Commons collection rather than as a bare
        path because that is where the CC BY-SA attribution lives. */
     image: commonsPlaces.Jaffna.src,
-    /* Days 2–9. This journey has no `destinationSlugs` at all — not an
-       oversight: every stop on it is somewhere the site has yet to publish a
-       guide for, which is precisely what makes it the northern passage. So
-       these four are the only photography it has beyond its own card. */
-    storyImages: [
-      commonsPlaces.Mannar.src,
-      commonsPlaces.Delft.src,
-      commonsPlaces.Anuradhapura.src,
-      commonsPlaces.Wilpattu.src,
-    ],
+    /* Days 2–9. Every northern stop has a guide now (Dec 2026). Negombo is
+       the arrival night only, so it stays unlinked. */
+    destinationSlugs: ["wilpattu", "mannar", "jaffna", "delft", "anuradhapura"],
     themeSlugs: ["culture-heritage", "local-life", "slow-travel"],
     excerpt:
       "The half of the island most itineraries still skip: baobabs on Mannar brought by Arab traders, wild ponies on Delft, Nallur's gopuram at festival pitch, and a Jaffna table that tastes like nowhere else in the country.",

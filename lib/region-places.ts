@@ -9,10 +9,10 @@ import type { Region } from "./regions";
  * card. Nothing here is generated; each note names a thing you can actually go
  * and see, and where a place is seasonal or oversold, it says so.
  *
- * `destinationSlug` is set only where a published guide exists at
- * /destinations/<slug>. The other sixteen places are real stops we run and
- * have no page for yet, so their cards carry the copy without a link — which is
- * the correct behaviour until the guide is written, not a gap to paper over.
+ * `destinationSlug` links a place to its guide at /destinations/<slug>. Since
+ * Dec 2026 every one of the 31 places has one, so every map pin and card is a
+ * live link. A place added later without a guide simply carries its copy with
+ * no link (the map says "Guide in progress") until the guide is written.
  *
  * Images follow the site rule and always have: a place card shows a photograph
  * only when the asset's location is verified, and otherwise takes the gradient
@@ -56,10 +56,12 @@ export const regionPlaces: Record<string, RegionPlace> = {
   },
   Anuradhapura: {
     name: "Anuradhapura",
+    destinationSlug: "anuradhapura",
     note: "The island's first great capital and still a living pilgrimage city, where the Sri Maha Bodhi has been tended by hand for more than two thousand years. Come at dusk, when white-clad pilgrims outnumber visitors.",
   },
   Habarana: {
     name: "Habarana",
+    destinationSlug: "habarana",
     note: "A crossroads village of tanks and scrub jungle that makes the most comfortable base in the Triangle — Sigiriya, Polonnaruwa and the elephant parks all inside an hour.",
   },
 
@@ -81,11 +83,13 @@ export const regionPlaces: Record<string, RegionPlace> = {
   },
   Haputale: {
     name: "Haputale",
+    destinationSlug: "haputale",
     note: "A ridge town balanced on the escarpment, where the land drops away to the southern plains and the sea shows on a clear evening. Above it sits Lipton's Seat, the bench the tea baron surveyed his estates from.",
     season: "Clearest Jan–Mar",
   },
   "Horton Plains": {
     name: "Horton Plains",
+    destinationSlug: "horton-plains",
     note: "High montane grassland and cloud forest at 2,100 metres, walked as one loop past Baker's Falls to World's End, where the plateau falls some nine hundred metres without warning. Be there before nine, or the mist takes it.",
     season: "Dry Jan–Mar",
   },
@@ -115,6 +119,7 @@ export const regionPlaces: Record<string, RegionPlace> = {
   },
   Tangalle: {
     name: "Tangalle",
+    destinationSlug: "tangalle",
     note: "Where the south coast finally empties out: a string of coves, one long wild beach, and green turtles coming ashore at Rekawa after dark.",
     season: "Turtles year-round, peak Apr–Sep",
   },
@@ -134,10 +139,12 @@ export const regionPlaces: Record<string, RegionPlace> = {
   },
   Tissamaharama: {
     name: "Tissamaharama",
+    destinationSlug: "tissamaharama",
     note: "The safari town: an ancient stupa, a tank thick with birdlife at first light, and ten minutes between your bed and the Yala gate.",
   },
   Bundala: {
     name: "Bundala",
+    destinationSlug: "bundala",
     note: "A RAMSAR wetland of lagoons, dunes and salt pans that reads as quiet after Yala — until you start counting. Greater flamingos arrive with the northern winter.",
     season: "Flamingos Dec–Mar",
   },
@@ -151,16 +158,19 @@ export const regionPlaces: Record<string, RegionPlace> = {
   },
   Trincomalee: {
     name: "Trincomalee",
+    destinationSlug: "trincomalee",
     note: "One of the finest natural deep-water harbours on earth, with Koneswaram temple on the cliff at Swami Rock and Pigeon Island's reef a short boat ride off Nilaveli.",
     season: "May–Sep",
   },
   Pasikuda: {
     name: "Pasikuda",
+    destinationSlug: "pasikuda",
     note: "A shallow, glass-flat bay you can wade a hundred metres into and still stand up — the east's most effortless swimming, and its most resort-shaped stretch of sand.",
     season: "May–Sep",
   },
   Batticaloa: {
     name: "Batticaloa",
+    destinationSlug: "batticaloa",
     note: "A lagoon city of bridges, Dutch fort walls and Tamil kovils, known for the singing fish said to hum beneath Kallady bridge on still full-moon nights.",
   },
 
@@ -177,11 +187,13 @@ export const regionPlaces: Record<string, RegionPlace> = {
   },
   Bentota: {
     name: "Bentota",
+    destinationSlug: "bentota",
     note: "Where a river meets the sea and the mangroves start. A few minutes inland sits Lunuganga, Geoffrey Bawa's country estate and the place tropical modernism was worked out over fifty years.",
     season: "Nov–Apr",
   },
   Kalpitiya: {
     name: "Kalpitiya",
+    destinationSlug: "kalpitiya",
     note: "A sand spit between lagoon and open ocean: flat-water kitesurfing in season, and spinner dolphins offshore in pods that run to the hundreds.",
     season: "Kite May–Oct & Dec–Mar",
   },
@@ -189,19 +201,23 @@ export const regionPlaces: Record<string, RegionPlace> = {
   /* --------------------------------- The North ----------------------------- */
   Jaffna: {
     name: "Jaffna",
+    destinationSlug: "jaffna",
     note: "A peninsula with its own language, temple architecture and palate — Nallur's gopuram, palmyra on every horizon, and a crab curry worth the drive north on its own.",
   },
   Mannar: {
     name: "Mannar",
+    destinationSlug: "mannar",
     note: "Baobabs brought centuries ago by Arab traders, a Portuguese-Dutch fort on the water, and the sandbank chain of Adam's Bridge reaching toward India. Winter fills the salt pans with flamingos.",
     season: "Birds Nov–Mar",
   },
   Delft: {
     name: "Delft",
+    destinationSlug: "delft",
     note: "An hour out by ferry: coral-block walls, a Dutch colonial ruin, a solitary baobab, and herds of wild ponies descended from Portuguese stock grazing the flats.",
   },
   Wilpattu: {
     name: "Wilpattu",
+    destinationSlug: "wilpattu",
     note: "The oldest and largest of the national parks, named for the villus — natural rain-fed lakes — scattered through its dry forest. Fewer jeeps than Yala, and leopards that feel found rather than delivered.",
     season: "Best Feb–Oct",
   },

@@ -38,10 +38,11 @@
  * de-duplicates so nothing is listed twice.
  *
  * THE ONE PLACEMENT THAT DOES NOT TRACE TO `bestTime`
- * `palmyra-and-pearl-northern-passage` has no destinationSlugs — there are no
- * destination records for Jaffna, Mannar or Delft — so there is no `bestTime`
- * to cite. Its May–Sep placement rests on the two northern facts the repo does
- * hold, in lib/region-places.ts: Wilpattu is "Best Feb–Oct", and Mannar's birds
+ * `palmyra-and-pearl-northern-passage` was placed before Jaffna, Mannar and
+ * Delft had guides (they do since Dec 2026, and the Jaffna/Delft bestTime is
+ * itself derived from this reasoning), so it does not cite a guide's `bestTime`.
+ * Its May–Sep placement rests on the two northern facts the repo does hold, in
+ * lib/region-places.ts: Wilpattu is "Best Feb–Oct", and Mannar's birds
  * are "Nov–Mar" (which is why this journey is sold on the peninsula, not on
  * flamingos, in this window). It is withheld from Oct–Nov, when the northeast
  * monsoon is over the North and Wilpattu's own window has closed.

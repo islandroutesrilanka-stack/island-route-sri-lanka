@@ -39,8 +39,8 @@ export type Tour = {
    * Local `src` paths, resolved back to full assets (alt text, licence,
    * verified location) through `assetBySrc`. Curated by hand from the journey's
    * own itinerary, and confined to stops that `destinationSlugs` cannot carry
-   * because they have no guide page yet — Anuradhapura, Mannar, Delft and the
-   * rest. That constraint is the point: these are places the journey actually
+   * because they have no guide page. Since Dec 2026 all 31 places have one, so
+   * no journey needs it today; it stays for stops added later. That constraint is the point: these are places the journey actually
    * goes, so the triptych can never illustrate a route with somewhere it skips.
    *
    * Optional everywhere. A journey without it simply has fewer frames to draw
@@ -96,7 +96,7 @@ const catalogue: Tour[] = [
   },
   {
     slug: "grand-island-circuit-14-days",
-    destinationSlugs: ["sigiriya", "kandy", "nuwara-eliya", "ella", "yala", "mirissa", "galle", "dambulla", "polonnaruwa", "udawalawe", "unawatuna", "negombo"],
+    destinationSlugs: ["sigiriya", "kandy", "nuwara-eliya", "ella", "yala", "mirissa", "galle", "dambulla", "polonnaruwa", "udawalawe", "unawatuna", "negombo", "anuradhapura"],
     themeSlugs: ["culture-heritage", "wildlife", "tea-country", "beaches"],
     title: "Grand Island Circuit",
     category: "Multi-Day",
@@ -131,7 +131,7 @@ const catalogue: Tour[] = [
   },
   {
     slug: "hill-country-tea-trails-5-days",
-    destinationSlugs: ["colombo", "kandy", "nuwara-eliya", "ella"],
+    destinationSlugs: ["colombo", "kandy", "nuwara-eliya", "ella", "horton-plains"],
     themeSlugs: ["tea-country", "nature", "slow-travel"],
     title: "Hill Country & Tea Trails",
     category: "Multi-Day",
@@ -161,7 +161,7 @@ const catalogue: Tour[] = [
   },
   {
     slug: "wild-coast-safari-beaches-10-days",
-    destinationSlugs: ["yala", "mirissa", "udawalawe", "unawatuna"],
+    destinationSlugs: ["yala", "mirissa", "udawalawe", "unawatuna", "tangalle", "bundala"],
     themeSlugs: ["wildlife", "beaches"],
     title: "Wild Coast — Safari & Beaches",
     category: "Multi-Day",

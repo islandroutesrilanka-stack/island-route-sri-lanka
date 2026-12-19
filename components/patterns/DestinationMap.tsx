@@ -424,10 +424,13 @@ export default function DestinationMap({
         <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-copper-light ring-2 ring-sand/80" />
         Guide published
       </li>
-      <li className="flex items-center gap-2">
-        <span aria-hidden className="h-2.5 w-2.5 rounded-full border-[1.5px] border-sand/80" />
-        Guide in progress
-      </li>
+      {/* Only shown while some place still has no guide (none since Dec 2026). */}
+      {pins.some((p) => !p.guide) && (
+        <li className="flex items-center gap-2">
+          <span aria-hidden className="h-2.5 w-2.5 rounded-full border-[1.5px] border-sand/80" />
+          Guide in progress
+        </li>
+      )}
     </>
   );
 

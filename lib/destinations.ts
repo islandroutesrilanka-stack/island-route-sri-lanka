@@ -212,6 +212,204 @@ export const destinations: Destination[] = [
     highlights: ["The Dutch canal", "Fishing catamarans on the beach", "The morning fish auction on the sand", "Negombo lagoon"],
     image: commonsPlaces.Negombo.src,
   },
+  /*
+    Batches 2 and 3: the remaining sixteen places, held to the same rule as
+    Batch 1. Copy comes only from lib/region-places.ts, lib/journeys.ts,
+    lib/tours.ts and lib/seasons.ts. Where a bestTime is borrowed from a
+    neighbouring guide, lib/destination-guides.ts records it in `unconfirmed`.
+  */
+  {
+    slug: "anuradhapura",
+    name: "Anuradhapura",
+    region: "Cultural Triangle",
+    headline: "The first great capital, and still a pilgrimage city",
+    description:
+      "The great stupas of the island's first capital, and the Sri Maha Bodhi, tended by hand for more than two thousand years. This is a living pilgrimage city, not a ruin: see the stupas in the afternoon and stay for dusk at the sacred tree, when white-clad pilgrims outnumber visitors. Mihintale, where Buddhism arrived in 247 BC, is an early climb the next morning.",
+    bestFor: ["History", "Pilgrimage", "Pairs with Mihintale"],
+    bestTime: "Year-round · driest Jan–Sep",
+    highlights: ["The Sri Maha Bodhi at dusk", "The great stupas", "Mihintale's early climb", "White-clad pilgrims at the sacred tree"],
+    image: commonsPlaces.Anuradhapura.src,
+  },
+  {
+    slug: "habarana",
+    name: "Habarana",
+    region: "Cultural Triangle",
+    headline: "The comfortable base in the middle of the Triangle",
+    description:
+      "A crossroads village of tanks and scrub jungle, with Sigiriya, Polonnaruwa and the elephant parks all inside an hour. Stay here and the Triangle becomes a set of easy half-days: an ancient city in the morning, then an evening game drive at Minneriya or Kaudulla when the herds gather.",
+    bestFor: ["Base for the Triangle", "Elephants", "Families"],
+    bestTime: "Year-round · driest Jan–Sep",
+    highlights: ["Evening elephant drive at Minneriya or Kaudulla", "Hurulu Eco Park", "Polonnaruwa as a half-day", "Village tanks and scrub jungle"],
+    image: commonsPlaces.Habarana.src,
+  },
+  {
+    slug: "horton-plains",
+    name: "Horton Plains",
+    region: "Hill Country",
+    headline: "A dawn walk to the edge of the plateau at World's End",
+    description:
+      "High montane grassland and cloud forest at 2,100 metres, walked as one loop past Baker's Falls to World's End, where the plateau falls some nine hundred metres without warning. The loop takes about three unhurried hours. Leave before dawn to be at the gate when it opens, and reach the edge before nine, before the mist takes it.",
+    bestFor: ["Hiking", "Views", "Early risers"],
+    bestTime: "Dry Jan–Mar",
+    highlights: ["World's End", "Baker's Falls", "Montane grassland and cloud forest", "The three-hour loop walk"],
+    image: commonsPlaces["Horton Plains"].src,
+  },
+  {
+    slug: "haputale",
+    name: "Haputale",
+    region: "Hill Country",
+    headline: "A ridge town on the edge of the hills",
+    description:
+      "Balanced on the escarpment, where the land drops away to the southern plains and the sea shows on a clear evening. Above it sits Lipton's Seat, the bench the tea baron surveyed his estates from. From here the train runs on to Ella along the ridge while your driver takes the luggage by road.",
+    bestFor: ["Views", "Tea country", "The train to Ella"],
+    bestTime: "Clearest Jan–Mar",
+    highlights: ["Lipton's Seat", "The escarpment view to the plains", "Tea estates along the ridge", "The train from Haputale to Ella"],
+    image: commonsPlaces.Haputale.src,
+  },
+  {
+    slug: "tangalle",
+    name: "Tangalle",
+    region: "South Coast",
+    headline: "Where the south coast finally empties out",
+    description:
+      "A string of coves, one long wild beach, and green turtles coming ashore at Rekawa after dark, watched with the turtle project's ranger. Inland, the rock temple at Mulkirigala is worth a morning. It is the quiet end of a southern route, roughly four hours from the airport.",
+    bestFor: ["Quiet beaches", "Turtles", "Last nights"],
+    bestTime: "Turtles year-round, peak Apr–Sep",
+    highlights: ["The Rekawa turtle watch", "Mulkirigala rock temple", "Coves and one long wild beach", "An unhurried last night"],
+    image: commonsPlaces.Tangalle.src,
+  },
+  {
+    slug: "bentota",
+    name: "Bentota",
+    region: "West Coast & Colombo",
+    headline: "Where the river meets the sea, and Bawa's garden",
+    description:
+      "A river mouth and a long beach where the mangroves start. Take a boat through the mangroves of the Madu Ganga, and a few minutes inland walk Lunuganga, Geoffrey Bawa's country estate, where tropical modernism was worked out over fifty years. Straight down the expressway from the airport, it makes an easy first night south.",
+    bestFor: ["Architecture", "River life", "First nights"],
+    bestTime: "Nov–Apr",
+    highlights: ["Lunuganga, Geoffrey Bawa's estate", "A mangrove boat on the Madu Ganga", "Where the river meets the sea", "The long beach"],
+    image: commonsPlaces.Bentota.src,
+  },
+  {
+    slug: "trincomalee",
+    name: "Trincomalee",
+    region: "East Coast",
+    headline: "A deep-water harbour, a cliff temple and a reef",
+    description:
+      "One of the finest natural deep-water harbours on earth, with Koneswaram temple on the cliff at Swami Rock and Pigeon Island's reef a short boat ride off Nilaveli. Blue whales pass offshore between May and August, the east coast's season, while the south-west is under the monsoon.",
+    bestFor: ["Snorkelling", "Temples", "Whales"],
+    bestTime: "May–Sep",
+    highlights: ["Koneswaram at Swami Rock", "Pigeon Island's reef", "Blue whales offshore, May–Aug", "Nilaveli beach"],
+    image: commonsPlaces.Trincomalee.src,
+  },
+  {
+    slug: "pasikuda",
+    name: "Pasikuda",
+    region: "East Coast",
+    headline: "A glass-flat bay you can wade a hundred metres into",
+    description:
+      "A shallow bay you can wade a hundred metres into and still stand up: the east's most effortless swimming, and its most resort-shaped stretch of sand. It is about two hours south of Trincomalee, and the lagoon city of Batticaloa makes an easy day out.",
+    bestFor: ["Easy swimming", "Families", "Resorts"],
+    bestTime: "May–Sep",
+    highlights: ["The shallow, glass-flat bay", "Wading a hundred metres out", "A resort-lined beach", "A day out to Batticaloa"],
+    image: commonsPlaces.Pasikuda.src,
+  },
+  {
+    slug: "tissamaharama",
+    name: "Tissamaharama",
+    region: "The Wild South",
+    headline: "The safari town, ten minutes from the Yala gate",
+    description:
+      "An ancient stupa, a tank thick with birdlife at first light, and ten minutes between your bed and the Yala gate. It is the base for Yala's early game drives and for an afternoon in Bundala's wetland, with the coast road back west to Mirissa.",
+    bestFor: ["Safari base", "Birdlife", "Early starts"],
+    bestTime: "Year-round · Yala best Feb–Jul",
+    highlights: ["The tank at first light", "The ancient stupa", "Early drives into Yala", "An afternoon at Bundala"],
+    image: commonsPlaces.Tissamaharama.src,
+  },
+  {
+    slug: "bundala",
+    name: "Bundala",
+    region: "The Wild South",
+    headline: "A RAMSAR wetland of lagoons, dunes and salt pans",
+    description:
+      "It reads as quiet after Yala, until you start counting. Lagoons, dunes and salt pans fill with birds, and greater flamingos arrive with the northern winter. An afternoon here pairs naturally with a morning in Yala from a Tissamaharama base.",
+    bestFor: ["Birdwatching", "Flamingos", "Quieter safari"],
+    bestTime: "Flamingos Dec–Mar",
+    highlights: ["Greater flamingos, Dec–Mar", "Lagoons and salt pans", "Coastal dunes", "An afternoon after Yala"],
+    image: commonsPlaces.Bundala.src,
+  },
+  {
+    slug: "batticaloa",
+    name: "Batticaloa",
+    region: "East Coast",
+    headline: "A lagoon city of bridges, forts and singing fish",
+    description:
+      "Bridges over the lagoon, Dutch fort walls and Tamil kovils, and the singing fish said to hum beneath Kallady bridge on still full-moon nights, best heard from a boat with the engine off. It is an easy day out from the Pasikuda beaches.",
+    bestFor: ["Culture", "Lagoon life", "Off the usual route"],
+    bestTime: "May–Sep",
+    highlights: ["The Dutch fort", "Tamil kovils", "The singing fish under Kallady bridge", "The lagoon by boat"],
+    image: commonsPlaces.Batticaloa.src,
+  },
+  {
+    slug: "kalpitiya",
+    name: "Kalpitiya",
+    region: "West Coast & Colombo",
+    headline: "Kitesurfing and spinner dolphins on a sand spit",
+    description:
+      "A sand spit between lagoon and open ocean, up the north-west coast beyond Negombo: flat-water kitesurfing in season, and spinner dolphins offshore in pods that run to the hundreds.",
+    bestFor: ["Kitesurfing", "Dolphins", "Lagoon"],
+    bestTime: "Kite May–Oct & Dec–Mar",
+    highlights: ["Flat-water kitesurfing on the lagoon", "Spinner dolphin pods offshore", "The sand spit", "The open-ocean shore"],
+    image: commonsPlaces.Kalpitiya.src,
+  },
+  {
+    slug: "jaffna",
+    name: "Jaffna",
+    region: "The North",
+    headline: "A peninsula with its own language, temples and palate",
+    description:
+      "Nallur Kandaswamy Kovil's gopuram, the rebuilt public library, a Dutch fort, palmyra on every horizon, and a crab curry worth the drive north on its own. Delft, Kayts and Karainagar lie off the peninsula, by ferry and causeway, and the road runs on to Point Pedro at the island's tip.",
+    bestFor: ["Culture", "Food", "Off the usual route"],
+    bestTime: "May–Sep · Nallur festival Jul/Aug",
+    highlights: ["Nallur Kandaswamy Kovil", "Jaffna crab curry", "The Dutch fort", "The rebuilt public library"],
+    image: commonsPlaces.Jaffna.src,
+  },
+  {
+    slug: "mannar",
+    name: "Mannar",
+    region: "The North",
+    headline: "Baobabs, a sea fort and the road to Adam's Bridge",
+    description:
+      "Reached by causeway: baobabs brought centuries ago by Arab traders, a Portuguese-Dutch fort on the water, and from Talaimannar the sandbank chain of Adam's Bridge reaching toward India. Winter fills the salt pans with flamingos.",
+    bestFor: ["History", "Birdwatching", "Off the usual route"],
+    bestTime: "Birds Nov–Mar",
+    highlights: ["The baobabs", "The Portuguese-Dutch fort", "Adam's Bridge from Talaimannar", "Flamingos on the salt pans"],
+    image: commonsPlaces.Mannar.src,
+  },
+  {
+    slug: "delft",
+    name: "Delft",
+    region: "The North",
+    headline: "An island of coral walls and wild ponies",
+    description:
+      "About an hour out by ferry from Jaffna's Kurikadduwan jetty: coral-block walls, a Dutch colonial ruin, a solitary baobab, and herds of wild ponies descended from Portuguese stock grazing the flats. Out in the morning, back by late afternoon.",
+    bestFor: ["Island day trip", "History", "Wildlife"],
+    bestTime: "May–Sep",
+    highlights: ["The wild ponies", "Coral-block walls", "The Dutch colonial ruin", "The solitary baobab"],
+    image: commonsPlaces.Delft.src,
+  },
+  {
+    slug: "wilpattu",
+    name: "Wilpattu",
+    region: "The North",
+    headline: "The oldest and largest park, and its lakes",
+    description:
+      "Named for the villus, natural rain-fed lakes scattered through dry forest. Fewer jeeps than Yala, and leopards that feel found rather than delivered. It is under three hours north-west of the airport, so a full day inside, in at opening with a packed breakfast, can start a trip.",
+    bestFor: ["Leopards", "Quieter safari", "Wildlife"],
+    bestTime: "Best Feb–Oct",
+    highlights: ["The villus", "Leopards in the dry forest", "A full day in the park", "Fewer jeeps than Yala"],
+    image: commonsPlaces.Wilpattu.src,
+  },
 ];
 
 export const getDestination = (slug: string) =>
