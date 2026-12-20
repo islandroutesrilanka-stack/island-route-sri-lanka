@@ -109,7 +109,7 @@ export async function buildLlmsTxt(): Promise<string> {
       : []),
     "## About and help",
     "",
-    link("About Island Route", "/about", "who we are, how we work and guest reviews"),
+    link("About Island Routes", "/about", "who we are, how we work and guest reviews"),
     link("FAQ", "/faq", "pricing, what's included, booking, airport pickups and drivers"),
     link("Book or ask for a quote", "/book"),
     "",

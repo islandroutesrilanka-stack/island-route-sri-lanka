@@ -64,7 +64,7 @@ export default async function ItineraryHighlights({
             </Link>
             <a
               href={waLink(
-                `Hello Island Route! I'm interested in the ${DAYS}-day Winter Sun tour. Dates: … Guests: …`,
+                `Hello Island Routes! I'm interested in the ${DAYS}-day Winter Sun tour. Dates: … Guests: …`,
               )}
               target="_blank"
               rel="noopener noreferrer"

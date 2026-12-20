@@ -39,9 +39,9 @@ const NO_PHOTO = new Set(["mini-coach"]);
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "About Island Route — Our Story, Fleet & Reviews",
+  title: "About Island Routes — Our Story, Fleet & Reviews",
   description:
-    "Island Route Sri Lanka is a locally-owned travel company crafting private, chauffeur-driven journeys across the island. Meet the team, the insured air-conditioned fleet, and read what guests say.",
+    "Island Routes Sri Lanka is a locally-owned travel company crafting private, chauffeur-driven journeys across the island. Meet the team, the insured air-conditioned fleet, and read what guests say.",
   alternates: { canonical: "/about" },
 };
 
@@ -86,7 +86,7 @@ export default async function AboutPage() {
       <PageHeader
         eyebrow="Our story"
         title="Built on the island, for the island"
-        intro="Island Route began with one driver, one well-loved car, and a belief that Sri Lanka deserved better than rushed bus tours."
+        intro="Island Routes began with one driver, one well-loved car, and a belief that Sri Lanka deserved better than rushed bus tours."
         slot="header-about"
       />
 
@@ -341,7 +341,7 @@ export default async function AboutPage() {
                         href={waLink(
                           rateForVehicle(v.slug)
                             ? vehicleWaMessage(rateForVehicle(v.slug)!)
-                            : `Hi Island Route! I'd like a quote for the ${v.name}.
+                            : `Hi Island Routes! I'd like a quote for the ${v.name}.
 
 Dates:
 Guests:

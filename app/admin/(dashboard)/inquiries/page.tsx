@@ -116,7 +116,7 @@ export default function InquiriesPage() {
                   )}
                   <div className="mt-4 flex flex-wrap items-center gap-2">
                     <a
-                      href={`mailto:${i.email}?subject=${encodeURIComponent(`Re: ${i.subject ?? "Your enquiry"} — Island Route`)}`}
+                      href={`mailto:${i.email}?subject=${encodeURIComponent(`Re: ${i.subject ?? "Your enquiry"} — Island Routes`)}`}
                       className="inline-flex items-center gap-2 bg-ink px-4 py-2 text-[11px] uppercase tracking-[0.12em] text-sand hover:bg-copper transition-colors"
                     >
                       <Mail size={13} /> Reply by email

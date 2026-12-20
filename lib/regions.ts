@@ -1,5 +1,5 @@
 /**
- * The seven regions of Sri Lanka, as Island Route organises the island.
+ * The seven regions of Sri Lanka, as Island Routes organises the island.
  *
  * Static for now, deliberately. A `regions` table with proper foreign keys from
  * `destinations` lands in the destinations phase; this file exists so the

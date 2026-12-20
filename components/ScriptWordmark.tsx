@@ -7,18 +7,19 @@ import type { CSSProperties } from "react";
    so each stroke overlaps the next and the pen never waits. Fractions of
    the word, so the timing tracks the pen at every size. */
 const WORDMARK: { c: string; a: number; b: number }[] = [
-  { c: "I", a: 0, b: 0.204 },
-  { c: "s", a: 0.127, b: 0.113 },
-  { c: "l", a: 0.184, b: 0.095 },
-  { c: "a", a: 0.227, b: 0.146 },
-  { c: "n", a: 0.309, b: 0.168 },
-  { c: "d", a: 0.408, b: 0.151 },
+  { c: "I", a: 0, b: 0.193 },
+  { c: "s", a: 0.12, b: 0.107 },
+  { c: "l", a: 0.174, b: 0.09 },
+  { c: "a", a: 0.214, b: 0.138 },
+  { c: "n", a: 0.292, b: 0.159 },
+  { c: "d", a: 0.385, b: 0.143 },
   { c: " ", a: 0, b: 0 },
-  { c: "R", a: 0.543, b: 0.256 },
-  { c: "o", a: 0.71, b: 0.133 },
-  { c: "u", a: 0.782, b: 0.148 },
-  { c: "t", a: 0.866, b: 0.092 },
-  { c: "e", a: 0.907, b: 0.121 },
+  { c: "R", a: 0.513, b: 0.242 },
+  { c: "o", a: 0.671, b: 0.126 },
+  { c: "u", a: 0.739, b: 0.14 },
+  { c: "t", a: 0.818, b: 0.087 },
+  { c: "e", a: 0.857, b: 0.114 },
+  { c: "s", a: 0.917, b: 0.107 },
 ];
 
 export function WordmarkLetters() {
@@ -39,7 +40,7 @@ export function WordmarkLetters() {
 
 /* The footer's wordmark: the same gold copperplate, already written (no
    pen, no write-on; .brand-settled in globals.css), traced by the same
-   looping gold light-trail. Always one line (nowrap): "Island Route" is one name.
+   looping gold light-trail. Always one line (nowrap): "Island Routes" is one name.
    Pass the size classes. */
 export function SettledScriptWordmark({ className = "" }: { className?: string }) {
   return (

@@ -579,7 +579,7 @@ function requestMessage(guest: string, trip: string): string {
     `If you have a minute, would you share a few words about your journey? ` +
     `It really helps other travellers find a driver they can trust:\n` +
     `${REVIEW_LINK}\n\n` +
-    `Thank you, and we hope to see you again!\n— Island Route Sri Lanka`
+    `Thank you, and we hope to see you again!\n— Island Routes Sri Lanka`
   );
 }
 

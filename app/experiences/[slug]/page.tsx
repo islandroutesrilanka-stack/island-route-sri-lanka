@@ -55,7 +55,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       url: `/experiences/${category.slug}`,
-      siteName: "Island Route Sri Lanka",
+      siteName: "Island Routes Sri Lanka",
       locale: "en_GB",
       title: `${category.name} in Sri Lanka`,
       description: category.blurb,
@@ -365,7 +365,7 @@ export default async function ExperiencePage({
                 </Link>
                 <a
                   href={waLink(
-                    `Hello Island Route! I'm interested in ${category.name.toLowerCase()} in Sri Lanka.`,
+                    `Hello Island Routes! I'm interested in ${category.name.toLowerCase()} in Sri Lanka.`,
                   )}
                   target="_blank"
                   rel="noopener noreferrer"

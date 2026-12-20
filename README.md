@@ -1,4 +1,4 @@
-# Island Route Sri Lanka — Booking Platform
+# Island Routes Sri Lanka — Booking Platform
 
 Premium travel & tour booking platform: **Next.js 14 (App Router) + TypeScript + Tailwind CSS + Framer Motion + Supabase**.
 

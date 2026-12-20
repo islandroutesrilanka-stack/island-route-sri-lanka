@@ -33,7 +33,7 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       url: `/destinations/${d.slug}`,
-      siteName: "Island Route Sri Lanka",
+      siteName: "Island Routes Sri Lanka",
       locale: "en_GB",
       title: d.name,
       description: d.headline,
@@ -48,7 +48,7 @@ export async function generateMetadata({
           url: toVerifiedOgImage(destinationAsset(d)),
           width: 1200,
           height: 630,
-          alt: `${d.name} — Island Route Sri Lanka`,
+          alt: `${d.name} — Island Routes Sri Lanka`,
         },
       ],
     },
@@ -257,7 +257,7 @@ export default async function DestinationPage({
                   Include in my trip
                 </Link>
                 <a
-                  href={waLink(`Hello Island Route! I'd love to include ${d.name} in my Sri Lanka trip.`)}
+                  href={waLink(`Hello Island Routes! I'd love to include ${d.name} in my Sri Lanka trip.`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="border border-ink/20 text-ink text-center px-7 py-4 text-[13px] uppercase tracking-[0.16em] hover:border-copper hover:text-copper-deep transition-colors"

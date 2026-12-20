@@ -1,4 +1,4 @@
-# Moverii offers: Island Route Sri Lanka
+# Moverii offers: Island Routes Sri Lanka
 
 Ready-to-paste copy for **provider.moverii.de**, laid out in Moverii's offer sections: General / Travel dates → Accommodation → Prices & Extras → Host → Video & Images.
 
@@ -305,13 +305,13 @@ Moverii may let you add several date ranges to one offer. If so, add these two:
 
 ## Host (paste once, shared by every offer)
 
-- **Host / company name:** Island Route Sri Lanka
+- **Host / company name:** Island Routes Sri Lanka
 - **Type:** Local tour operator, private chauffeur-driven travel
 - **Based in:** Sri Lanka
 - **Languages:** English (all drivers)
 
 **About the host:**
-> Island Route Sri Lanka began with one driver, one well-loved car, and a belief that Sri Lanka deserved better than rushed bus tours. We are a locally owned team of professional, English-speaking drivers with a late-model, insured, air-conditioned fleet: sedans for couples, SUVs for families, and high-roof vans for groups and surfboards.
+> Island Routes Sri Lanka began with one driver, one well-loved car, and a belief that Sri Lanka deserved better than rushed bus tours. We are a locally owned team of professional, English-speaking drivers with a late-model, insured, air-conditioned fleet: sedans for couples, SUVs for families, and high-roof vans for groups and surfboards.
 >
 > We price per vehicle, not per person, and the price we agree is the price you pay: fuel, tolls, parking and the driver's food and lodging are all included. Plans bend around you. Tired kids, a good swell or a festival spotted from the window all change the day, never the price. We work with family-run guesthouses, local guides and ethical wildlife operators, so your trip gives back to the island that hosts it.
 

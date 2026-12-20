@@ -40,7 +40,7 @@ export default function AdminLogin() {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="w-full max-w-md border border-sand/10 bg-palm/30 p-8 md:p-10"
         >
-          <p className="font-display text-3xl text-sand">Island Route</p>
+          <p className="font-display text-3xl text-sand">Island Routes</p>
           <p className="eyebrow text-copper-light mt-1">Admin console</p>
 
           {!sb ? (

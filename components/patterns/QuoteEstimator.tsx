@@ -58,8 +58,8 @@ export default function QuoteEstimator({ source = "estimator" }: { source?: stri
     : "not fixed yet";
 
   const message = anyFits
-    ? `Hi Island Route! Here is my trip estimate from your website:\n\n• Trip: ${trip.days ? trip.label : `Custom route, ${days} days`}\n• Arrival: ${prettyDate}\n• Guests: ${guests}\n• Vehicle: ${rate.label} (${rate.model})\n• Estimate: ${money(total)} for ${days} days (${money(rate.usdPerDay)}/day, all-inclusive transport)\n\nCould you confirm availability?`
-    : `Hi Island Route! We are a group of ${guests} arriving ${prettyDate} for about ${days} days (${trip.days ? trip.label : "custom route"}). Could you quote the mini coach?`;
+    ? `Hi Island Routes! Here is my trip estimate from your website:\n\n• Trip: ${trip.days ? trip.label : `Custom route, ${days} days`}\n• Arrival: ${prettyDate}\n• Guests: ${guests}\n• Vehicle: ${rate.label} (${rate.model})\n• Estimate: ${money(total)} for ${days} days (${money(rate.usdPerDay)}/day, all-inclusive transport)\n\nCould you confirm availability?`
+    : `Hi Island Routes! We are a group of ${guests} arriving ${prettyDate} for about ${days} days (${trip.days ? trip.label : "custom route"}). Could you quote the mini coach?`;
 
   const mailto = `mailto:${site.email}?subject=${encodeURIComponent(
     `Trip quote: ${days} days, ${guests} guests`,

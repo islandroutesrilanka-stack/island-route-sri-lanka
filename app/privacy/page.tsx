@@ -11,7 +11,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Privacy Notice",
   description:
-    "What Island Route Sri Lanka does with the details you send us, who processes them, which cookies this site sets and when, and how to have your data deleted.",
+    "What Island Routes Sri Lanka does with the details you send us, who processes them, which cookies this site sets and when, and how to have your data deleted.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
  *      you have one, because "as long as necessary" is the clause regulators
  *      ask about first.
  *   2. THE CONTROLLER'S IDENTITY. The notice names the business and its
- *      contact channels. If Island Route Sri Lanka trades under a registered
+ *      contact channels. If Island Routes Sri Lanka trades under a registered
  *      company name or number, that belongs in the first section.
  *
  * And the standing caveat: this is an accurate description of what the

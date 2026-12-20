@@ -48,7 +48,7 @@ type Trip = {
 };
 
 const ask = (trip: string) =>
-  `Hi Island Route! I'm staying on the South Coast and would like a quote for a private ${trip}.\n\nStaying at (hotel / town):\nDate:\nGuests:\nVehicle (compact SUV / crossover / electric SUV / high-roof van):`;
+  `Hi Island Routes! I'm staying on the South Coast and would like a quote for a private ${trip}.\n\nStaying at (hotel / town):\nDate:\nGuests:\nVehicle (compact SUV / crossover / electric SUV / high-roof van):`;
 
 const trips: Trip[] = [
   {
@@ -238,7 +238,7 @@ export default function SouthCoastDayTripsPage() {
             </p>
             <div className="mt-7">
               <WaButton
-                message={"Hi Island Route! I'm on the South Coast and interested in a 2-day Ella + Yala loop.\n\nStaying at:\nDates:\nGuests:\nVehicle (compact SUV / crossover / electric SUV / high-roof van):"}
+                message={"Hi Island Routes! I'm on the South Coast and interested in a 2-day Ella + Yala loop.\n\nStaying at:\nDates:\nGuests:\nVehicle (compact SUV / crossover / electric SUV / high-roof van):"}
                 label="Quote the 2-day loop"
               />
             </div>

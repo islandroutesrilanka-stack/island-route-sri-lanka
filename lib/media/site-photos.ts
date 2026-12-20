@@ -27,7 +27,7 @@ type SourceKey =
 
 const own = (): MediaProvenance => ({
   kind: "original",
-  photographer: "Island Route Sri Lanka",
+  photographer: "Island Routes Sri Lanka",
   verifiedLocation: true,
 });
 

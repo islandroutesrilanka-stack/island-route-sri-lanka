@@ -95,7 +95,7 @@ export default function AdminShell({
       {/* Sidebar */}
       <aside className="hidden lg:flex lg:w-60 lg:flex-col bg-deep sticky top-0 h-screen">
         <div className="px-6 py-6 border-b border-sand/10">
-          <p className="font-display text-xl text-sand">Island Route</p>
+          <p className="font-display text-xl text-sand">Island Routes</p>
           <p className="eyebrow text-copper-light mt-0.5">Admin</p>
         </div>
         <NavLinks />
@@ -119,7 +119,7 @@ export default function AdminShell({
       {/* Mobile top bar */}
       <div className="lg:hidden sticky top-0 z-40 flex items-center justify-between bg-deep px-4 py-3">
         <p className="font-display text-lg text-sand">
-          Island Route{" "}
+          Island Routes{" "}
           <span className="text-copper-light text-xs uppercase tracking-widest ml-1">
             Admin
           </span>

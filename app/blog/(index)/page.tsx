@@ -12,7 +12,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Sri Lanka Travel Journal",
   description:
-    "Itineraries, seasonal guides, safari advice and beach insider tips — travel wisdom from Island Route's drivers and trip designers.",
+    "Itineraries, seasonal guides, safari advice and beach insider tips — travel wisdom from Island Routes' drivers and trip designers.",
   alternates: { canonical: "/blog" },
 };
 

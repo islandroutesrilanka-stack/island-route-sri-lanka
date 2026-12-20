@@ -90,7 +90,7 @@ function ownPhoto(p: OwnPhoto): MediaAsset {
     depicts: p.depicts,
     provenance: {
       kind: "original",
-      photographer: "Island Route Sri Lanka",
+      photographer: "Island Routes Sri Lanka",
       verifiedLocation: p.verifiedLocation ?? true,
     },
   };
@@ -120,7 +120,7 @@ export const photography = {
     depicts: "Nine Arch Bridge, Demodara",
     provenance: {
       kind: "original",
-      photographer: "Island Route Sri Lanka",
+      photographer: "Island Routes Sri Lanka",
       verifiedLocation: true,
     },
   },

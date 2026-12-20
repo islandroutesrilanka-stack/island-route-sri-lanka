@@ -373,7 +373,7 @@ export const media = {
     depicts: "Coconut Tree Hill, Mirissa",
     provenance: {
       kind: "original",
-      photographer: "Island Route Sri Lanka",
+      photographer: "Island Routes Sri Lanka",
       verifiedLocation: true,
     },
   },
@@ -410,7 +410,7 @@ export const media = {
     depicts: "Hill-country railway",
     provenance: {
       kind: "original",
-      photographer: "Island Route Sri Lanka",
+      photographer: "Island Routes Sri Lanka",
       verifiedLocation: true,
     },
   },
@@ -459,7 +459,7 @@ if (process.env.NODE_ENV === "production" && placeholders.length > 0) {
  * stand in for any page without implying anything about a destination.
  */
 /*
-  The logo share card: the full Island Route lockup on white, 1200x630, with
+  The logo share card: the full Island Routes lockup on white, 1200x630, with
   the whole lockup inside the centre 630px square so WhatsApp's square
   thumbnail crop cannot cut it. A new filename rather than overwriting
   og-default.png, because WhatsApp and Facebook cache previews by image URL.

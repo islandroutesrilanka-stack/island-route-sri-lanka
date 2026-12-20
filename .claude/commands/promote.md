@@ -1,9 +1,9 @@
 ---
-description: SEO + marketing check-up for Island Route (GSC health, price/schema/season sync), or generate reels, ads and new route pages
+description: SEO + marketing check-up for Island Routes (GSC health, price/schema/season sync), or generate reels, ads and new route pages
 argument-hint: "[reels | ads | season <name> | route <from> to <to> | gsc]"
 ---
 
-# /promote: Island Route marketing workflow
+# /promote: Island Routes marketing workflow
 
 Arguments: `$ARGUMENTS`
 

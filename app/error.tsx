@@ -66,7 +66,7 @@ export default function Error({
         <p className="mt-10 border-t border-sand/15 pt-6 text-[13px] text-sand/60">
           Need us now?{" "}
           <a
-            href={waLink("Hello Island Route! I hit an error on your website.")}
+            href={waLink("Hello Island Routes! I hit an error on your website.")}
             target="_blank"
             rel="noopener noreferrer"
             className="link-line text-sand/85"

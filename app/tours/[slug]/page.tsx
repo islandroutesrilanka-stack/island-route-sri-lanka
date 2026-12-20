@@ -47,7 +47,7 @@ export async function generateMetadata({
     openGraph: {
       type: "article",
       url: `/tours/${tour.slug}`,
-      siteName: "Island Route Sri Lanka",
+      siteName: "Island Routes Sri Lanka",
       locale: "en_GB",
       title: tour.title,
       description: tour.excerpt,
@@ -280,7 +280,7 @@ export default async function TourPage({ params }: { params: { slug: string } })
                   Price this trip
                 </Link>
                 <a
-                  href={waLink(`Hello Island Route! I'm interested in the "${tour.title}" (${tour.duration}). Could you send me a quote?`)}
+                  href={waLink(`Hello Island Routes! I'm interested in the "${tour.title}" (${tour.duration}). Could you send me a quote?`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-wa text-white text-center px-7 py-4 text-[13px] uppercase tracking-[0.16em] hover:bg-wa-dark transition-colors"

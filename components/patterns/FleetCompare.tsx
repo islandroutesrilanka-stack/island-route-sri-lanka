@@ -16,7 +16,7 @@ import { waLink } from "@/lib/site";
 import { dayRates, money, rateBasis, type DayRate } from "@/lib/pricing";
 
 const selectMessage = (r: DayRate, days: number, trip: string) =>
-  `Hi Island Route! I'd like to book the ${r.label} (${r.model}, ${r.pax}) for the ${trip}: ${money(r.usdPerDay * days)} for ${days} days, ${money(r.usdPerDay)}/day all-inclusive.\n\nArrival date:\nGuests:\nPickup (airport / hotel):`;
+  `Hi Island Routes! I'd like to book the ${r.label} (${r.model}, ${r.pax}) for the ${trip}: ${money(r.usdPerDay * days)} for ${days} days, ${money(r.usdPerDay)}/day all-inclusive.\n\nArrival date:\nGuests:\nPickup (airport / hotel):`;
 
 export default function FleetCompare({
   source,

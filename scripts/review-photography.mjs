@@ -85,7 +85,7 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Photography review · Island Route Sri Lanka</title>
+<title>Photography review · Island Routes Sri Lanka</title>
 <style>
   :root{
     --deep:#032722; --moss:#0d4034; --sand:#f6f1e7; --dune:#e8e0d2;
@@ -171,7 +171,7 @@ const html = `<!doctype html>
 <body>
 <div class="wrap">
   <header>
-    <p class="eyebrow">Island Route Sri Lanka · photography</p>
+    <p class="eyebrow">Island Routes Sri Lanka · photography</p>
     <h1>${held.length} photographs are waiting on your decision</h1>
     <p>Your collection came to ${manifest.length} unique frames. <strong>${live.length}</strong>
        are ready to publish and need nothing from you. <strong>${held.length}</strong> are held

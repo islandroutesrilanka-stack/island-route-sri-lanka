@@ -527,7 +527,7 @@ export default function Navbar() {
               locality set in small caps rather than as a second-class label. */}
           <div className="rise-only shrink-0 justify-self-start" style={enter(0.22, "-8px", "0.5s")}>
             {/* A brand name, not a phrase: `translate` keeps it reading
-                Island Route in every language the switcher offers. */}
+                Island Routes in every language the switcher offers. */}
             <Link
               href="/"
               translate="no"
@@ -568,7 +568,7 @@ export default function Navbar() {
                 </span>
               </span>
               <span
-                className={`hidden text-[10px] uppercase tracking-[0.28em] transition-colors min-[1400px]:inline ${
+                className={`hidden text-[10px] uppercase tracking-[0.28em] transition-colors min-[1480px]:inline ${
                   solid ? "text-[#e3c27a]" : "text-sand/70"
                 }`}
               >

@@ -184,7 +184,7 @@ export default function BookingDetail() {
             </a>
           )}
           <a
-            href={`mailto:${b.email}?subject=${encodeURIComponent(`Your Sri Lanka trip — Island Route`)}`}
+            href={`mailto:${b.email}?subject=${encodeURIComponent(`Your Sri Lanka trip — Island Routes`)}`}
             className="inline-flex items-center gap-2 border border-ink/20 px-4 py-2.5 text-[12px] uppercase tracking-[0.12em] text-ink/70 hover:border-copper hover:text-copper"
           >
             <Mail size={14} /> Email

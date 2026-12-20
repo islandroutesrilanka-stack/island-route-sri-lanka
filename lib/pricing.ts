@@ -346,4 +346,4 @@ export const packageStance = {
  * in the message so the planner sees what the guest was looking at.
  */
 export const vehicleWaMessage = (r: DayRate): string =>
-  `Hi Island Route! I'd like a quote for the ${r.label} (${r.pax}, ${money(r.usdPerDay)}/day all-inclusive).\n\nDates:\nGuests:\nPickup (airport / hotel):\nRoute or places to visit:`;
+  `Hi Island Routes! I'd like a quote for the ${r.label} (${r.pax}, ${money(r.usdPerDay)}/day all-inclusive).\n\nDates:\nGuests:\nPickup (airport / hotel):\nRoute or places to visit:`;

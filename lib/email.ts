@@ -20,7 +20,7 @@ function getTransport() {
 const wrap = (title: string, rows: [string, string | undefined | null][]) => `
   <div style="font-family:Georgia,serif;max-width:560px;margin:0 auto;border:1px solid #e5ded0;background:#f6f1e6">
     <div style="background:#0B1F19;padding:28px 32px">
-      <p style="margin:0;color:#D08A55;font-size:11px;letter-spacing:3px;text-transform:uppercase">Island Route Sri Lanka</p>
+      <p style="margin:0;color:#D08A55;font-size:11px;letter-spacing:3px;text-transform:uppercase">Island Routes Sri Lanka</p>
       <h1 style="margin:8px 0 0;color:#f6f1e6;font-weight:400;font-size:24px">${title}</h1>
     </div>
     <div style="padding:28px 32px">
@@ -44,7 +44,7 @@ async function send(to: string, subject: string, html: string) {
   if (!t) return { skipped: true as const };
   try {
     await t.sendMail({
-      from: `"Island Route Sri Lanka" <${process.env.SMTP_USER}>`,
+      from: `"Island Routes Sri Lanka" <${process.env.SMTP_USER}>`,
       to,
       subject,
       html,
@@ -85,7 +85,7 @@ export async function notifyNewBooking(b: BookingEmailData) {
       : Promise.resolve(),
     send(
       b.email,
-      "We received your request — Island Route Sri Lanka",
+      "We received your request — Island Routes Sri Lanka",
       wrap("Thank you — we're on it", [
         [
           "",
@@ -122,7 +122,7 @@ export async function notifyNewInquiry(i: {
       : Promise.resolve(),
     send(
       i.email,
-      "We received your message — Island Route Sri Lanka",
+      "We received your message — Island Routes Sri Lanka",
       wrap("Thanks for reaching out", [
         [
           "",

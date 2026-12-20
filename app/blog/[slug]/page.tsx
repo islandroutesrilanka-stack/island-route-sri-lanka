@@ -32,7 +32,7 @@ export async function generateMetadata({
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       url: `/blog/${post.slug}`,
-      siteName: "Island Route Sri Lanka",
+      siteName: "Island Routes Sri Lanka",
       locale: "en_GB",
       title: post.title,
       description: post.excerpt,

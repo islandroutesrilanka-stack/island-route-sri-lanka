@@ -20,7 +20,7 @@ export const revalidate = 60;
 
 const PATH = "/winter-sun-tour-7-days";
 const DAYS = 7;
-const TITLE = "7-Day Sri Lanka Itinerary with Private Driver";
+const TITLE = "7-Day Sri Lanka Itinerary, Private Driver";
 const DESCRIPTION = clampDesc(
   `7-day Sri Lanka itinerary with your own driver, Dec to Apr: Sigiriya, Kandy, the Ella train, Yala and the South Coast. From US$${rateById("car").usdPerDay * DAYS} per vehicle, all in.`,
 );
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   coast is in its calm-sea season — which is the reason to end there.
 */
 
-const MESSAGE = `Hi Island Route! I'm interested in the 7-Day Winter Sun Tour (Airport → Sigiriya → Kandy → Nuwara Eliya → Ella → Yala → South Coast).\n\nArrival date:\nGuests:\nVehicle (compact SUV / crossover / electric SUV / high-roof van):\nHelp with hotels (yes / no):`;
+const MESSAGE = `Hi Island Routes! I'm interested in the 7-Day Winter Sun Tour (Airport → Sigiriya → Kandy → Nuwara Eliya → Ella → Yala → South Coast).\n\nArrival date:\nGuests:\nVehicle (compact SUV / crossover / electric SUV / high-roof van):\nHelp with hotels (yes / no):`;
 
 const faqs = [
   {

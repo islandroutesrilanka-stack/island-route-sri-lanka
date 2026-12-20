@@ -64,14 +64,14 @@ insert into public.gallery (src,caption,category,sort) values ('/commons/nuwarae
 insert into public.gallery (src,caption,category,sort) values ('/commons/hikkaduwa-under-water.jpg','The coral sanctuary at Hikkaduwa','Wildlife',10);
 insert into public.gallery (src,caption,category,sort) values ('/commons/negambo-lagoon-sri-lanka-where-boats-come-to-rest.jpg','Fishing boats at rest, Negombo','Beaches',11);
 
-insert into public.site_settings (key,value) values ('site_name','Island Route Sri Lanka') on conflict (key) do update set value = excluded.value;
+insert into public.site_settings (key,value) values ('site_name','Island Routes Sri Lanka') on conflict (key) do update set value = excluded.value;
 insert into public.site_settings (key,value) values ('tagline','Private journeys across the pearl of the Indian Ocean') on conflict (key) do update set value = excluded.value;
 insert into public.site_settings (key,value) values ('phone_display','+94 70 282 8819') on conflict (key) do update set value = excluded.value;
 insert into public.site_settings (key,value) values ('phone_e164','+94702828819') on conflict (key) do update set value = excluded.value;
 insert into public.site_settings (key,value) values ('whatsapp_number','94702828819') on conflict (key) do update set value = excluded.value;
 insert into public.site_settings (key,value) values ('email','islandroutesrilanka@gmail.com') on conflict (key) do update set value = excluded.value;
 insert into public.site_settings (key,value) values ('address','Colombo, Sri Lanka') on conflict (key) do update set value = excluded.value;
-insert into public.site_settings (key,value) values ('seo_title','Island Route Sri Lanka | Private Journeys & Custom Tours') on conflict (key) do update set value = excluded.value;
+insert into public.site_settings (key,value) values ('seo_title','Island Routes Sri Lanka | Private Journeys & Custom Tours') on conflict (key) do update set value = excluded.value;
 insert into public.site_settings (key,value) values ('seo_description','Experience Sri Lanka with our private driver services and custom-tailored tour packages. Discover wild landscapes, living culture, and extraordinary encounters with our expert local guides.') on conflict (key) do update set value = excluded.value;
 insert into public.site_settings (key,value) values ('seo_keywords','Private driver Sri Lanka, hire a car with driver Sri Lanka, custom tours Sri Lanka, tailor-made holidays Sri Lanka, Sri Lanka tour packages, independent travel Sri Lanka') on conflict (key) do update set value = excluded.value;
 

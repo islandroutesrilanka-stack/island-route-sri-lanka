@@ -67,7 +67,7 @@ export default function FleetStrip({ fleet }: { fleet: Vehicle[] }) {
               href={waLink(
                 rateForVehicle(v.slug)
                   ? vehicleWaMessage(rateForVehicle(v.slug)!)
-                  : `Hi Island Route! I'd like a quote for the ${v.name}.
+                  : `Hi Island Routes! I'd like a quote for the ${v.name}.
 
 Dates:
 Guests:

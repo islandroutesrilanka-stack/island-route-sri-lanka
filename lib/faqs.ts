@@ -20,7 +20,7 @@
  * because both pages emit FAQPage structured data and Google requires that the
  * markup match text actually visible on the page it sits on.
  *
- * Every answer here describes how Island Route works. None makes a statistical,
+ * Every answer here describes how Island Routes works. None makes a statistical,
  * award, rating or credential claim — see PENDING_FAQS at the bottom for the
  * questions that cannot be answered from inside this codebase, and why
  * guessing at them would be worse than leaving them out.
@@ -167,7 +167,7 @@ const rateList = dayRates
 
 const driverCost: Faq = {
   q: "How much does a private driver cost in Sri Lanka?",
-  a: `With Island Route, a private vehicle and English-speaking chauffeur-guide costs ${rateList}. Every rate is ${rateBasis}, so a 7-day trip in the ${dayRates[0].short} is ${money(dayRates[0].usdPerDay * 7)} for the vehicle however many of you are in it. Fuel or charging, tolls, parking and the driver's own meals and accommodation are already included. The mini coach and the 4×4 safari jeep are quoted per route.`,
+  a: `With Island Routes, a private vehicle and English-speaking chauffeur-guide costs ${rateList}. Every rate is ${rateBasis}, so a 7-day trip in the ${dayRates[0].short} is ${money(dayRates[0].usdPerDay * 7)} for the vehicle however many of you are in it. Fuel or charging, tolls, parking and the driver's own meals and accommodation are already included. The mini coach and the 4×4 safari jeep are quoted per route.`,
 };
 
 const chauffeurIncluded: Faq = {

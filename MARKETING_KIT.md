@@ -1,6 +1,6 @@
 # South Coast Peak Season — Marketing & Ad Kit
 
-**Island Route Sri Lanka · Season: December 2026 – April 2027**
+**Island Routes Sri Lanka · Season: December 2026 – April 2027**
 WhatsApp: +94 70 282 8819 · Web: islandroutesrilanka.com
 
 ---
@@ -104,7 +104,7 @@ South Coast → Colombo Airport. Private, air-conditioned, boards welcome, one f
 - Red-Eye Flight? We're Up.
 - Get a Quote on WhatsApp
 
-**Description:** `Per vehicle, not per person · Island Route Sri Lanka`
+**Description:** `Per vehicle, not per person · Island Routes Sri Lanka`
 **CTA button:** Send WhatsApp message
 
 ### 1.4 Copy — A2 Yala & Udawalawe safaris
@@ -134,7 +134,7 @@ Leopards at dawn, beach by lunch. Private Yala safaris with hotel pickup anywher
 - Udawalawe: 100% Elephant Day
 - Quote in Minutes on WhatsApp
 
-**Description:** `Hotel pickup · Private 4×4 · Island Route`
+**Description:** `Hotel pickup · Private 4×4 · Island Routes`
 **CTA:** Send WhatsApp message
 
 ### 1.5 Copy — A3 Ella & hill country
@@ -244,7 +244,7 @@ Fuel, tolls, parking and the driver's food & lodging included. Up to 3 guests in
 - Not Per Person. Per Car.
 - Check Your Dates on WhatsApp
 
-**Description:** `Private tour · English-speaking driver · Island Route Sri Lanka`
+**Description:** `Private tour · English-speaking driver · Island Routes Sri Lanka`
 **CTA:** Learn more (for traffic) / Send WhatsApp message (for messaging)
 
 ### 2.4 Copy — B3 Australia, surf & airport
@@ -395,7 +395,7 @@ Set these once in **WhatsApp Business → Settings → Business tools**. None of
 
 **Greeting message** (Settings → Business tools → Greeting message, "send to new chats"):
 ```
-Hi! 👋 Thanks for messaging Island Route Sri Lanka, private car & driver across the island.
+Hi! 👋 Thanks for messaging Island Routes Sri Lanka, private car & driver across the island.
 
 To send you an exact price, tell us:
 1️⃣ Arrival date (and flight, if it's an airport run)
@@ -417,7 +417,7 @@ Thanks for your message! 🌙 It's night-time in Sri Lanka, so we'll reply perso
 
 ### 4.1 First reply, any enquiry  `/hi`
 ```
-Hi {NAME}! 👋 Thanks for messaging Island Route Sri Lanka.
+Hi {NAME}! 👋 Thanks for messaging Island Routes Sri Lanka.
 
 So I can send you an exact price, could you share:
 1️⃣ Pickup & drop-off (hotel / town / airport)
@@ -699,7 +699,7 @@ Headlines are ≤30 characters and descriptions ≤90. Every one was length-chec
 - H: AC Cars and HiAce Vans
 - H: Private Car With Driver
 - H: Book Your Airport Pickup
-- H: Island Route Sri Lanka
+- H: Island Routes Sri Lanka
 - D: Private car or van from Colombo Airport to the South Coast. Met at arrivals, any hour.
 - D: One fixed price per vehicle, tolls and parking included, agreed on WhatsApp in advance.
 - D: Surfing Ahangama or Weligama? Our high-roof van takes up to 8 guests with boards inside.
@@ -719,7 +719,7 @@ Headlines are ≤30 characters and descriptions ≤90. Every one was length-chec
 - H: Your Route, Your Pace
 - H: Quote on WhatsApp in Hours
 - H: Airport Pickup to Day One
-- H: Island Route Sri Lanka
+- H: Island Routes Sri Lanka
 - D: Private car and English-speaking driver from US$85/day: compact SUV, crossover, EV or van.
 - D: Fuel, tolls, parking and the driver's meals and lodging are in the rate. Nothing extra.
 - D: Sigiriya, Kandy, Ella, Yala, the beaches: your own driver for as many days as you need.
@@ -737,7 +737,7 @@ Headlines are ≤30 characters and descriptions ≤90. Every one was length-chec
 - H: Leopards at Dawn
 - H: One Total on WhatsApp
 - H: Per Vehicle, Not Per Person
-- H: Island Route Sri Lanka
+- H: Island Routes Sri Lanka
 - D: Yala or Udawalawe from Mirissa, Weligama or Galle. Picked up and dropped at your hotel.
 - D: Moving on? Do the safari on the way and we drop you in Ella the same evening.
 - D: Driver, vehicle and private jeep in one quote. Park tickets at the current park price.
@@ -755,7 +755,7 @@ Headlines are ≤30 characters and descriptions ≤90. Every one was length-chec
 - H: Best Season: Dec to April
 - H: Change the Route Freely
 - H: Hotel Booking Help Optional
-- H: Island Route Sri Lanka
+- H: Island Routes Sri Lanka
 - D: Airport, Sigiriya, Kandy, the train to Ella, a Yala safari and the beach in one week.
 - D: US$595 per compact SUV or US$840 per tour van for 7 days. Fuel, tolls, driver included.
 - D: Your own English-speaking driver all week. The luggage stays in the car, not on the train.

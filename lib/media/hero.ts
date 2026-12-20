@@ -111,7 +111,7 @@ function parseSlides(raw: string): MediaAsset[] {
         focal: focal ?? known.focal,
       });
     } else {
-      const asset = fromCmsUrl(path, rawAlt || "Sri Lanka — Island Route", {
+      const asset = fromCmsUrl(path, rawAlt || "Sri Lanka — Island Routes", {
         focal: focal ?? "50% 45%",
       });
       if (asset) out.push(asset);
@@ -268,7 +268,7 @@ export function resolveHero(s: SiteSettings): HeroContent {
 
   const posterAlt =
     (s.heroPosterAlt ?? "").trim() ||
-    "Sri Lanka — private journeys with Island Route";
+    "Sri Lanka — private journeys with Island Routes";
 
   const poster: MediaAsset | null = posterUrl
     ? fromCmsUrl(posterUrl, posterAlt, { focal: POSTER_FOCAL })

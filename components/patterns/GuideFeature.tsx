@@ -46,7 +46,7 @@ const POINTS = [
 
 export default function GuideFeature({ guide }: { guide: FeaturedGuide | null }) {
   const portrait = guide?.imageUrl
-    ? fromCmsUrl(guide.imageUrl, `${guide.name}, chauffeur-guide at Island Route`, {
+    ? fromCmsUrl(guide.imageUrl, `${guide.name}, chauffeur-guide at Island Routes`, {
         focal: "50% 30%",
       })
     : null;
@@ -64,7 +64,7 @@ export default function GuideFeature({ guide }: { guide: FeaturedGuide | null })
               <em className="text-copper-deep">someone&apos;s</em> home
             </h2>
             <p className="mt-7 max-w-md text-[17px] leading-relaxed text-ink/75">
-              Every Island Route journey travels with a chauffeur-guide — one
+              Every Island Routes journey travels with a chauffeur-guide — one
               person, for the whole trip, who grew up on these roads.
             </p>
           </Reveal>

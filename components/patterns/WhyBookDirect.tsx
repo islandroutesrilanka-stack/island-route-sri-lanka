@@ -39,7 +39,7 @@ const POINTS = [
 ] as const;
 
 const MESSAGE =
-  "Hi Island Route! I'd like a direct quote for a private driver in Sri Lanka.\n\nDates:\nGuests:\nVehicle (compact SUV / crossover / electric SUV / high-roof van):\nRoute or places to visit:";
+  "Hi Island Routes! I'd like a direct quote for a private driver in Sri Lanka.\n\nDates:\nGuests:\nVehicle (compact SUV / crossover / electric SUV / high-roof van):\nRoute or places to visit:";
 
 export default function WhyBookDirect({
   source = "why-book-direct",
@@ -59,7 +59,7 @@ export default function WhyBookDirect({
           <div className="lg:col-span-4">
             <p className="eyebrow text-copper-deep">Why book direct</p>
             <h2 className="h-display mt-4 text-3xl text-ink md:text-4xl">
-              Why book direct on Island Route
+              Why book direct on Island Routes
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-ink/70">
               Same island, same driver, no middleman. Message us and you&apos;re

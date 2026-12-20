@@ -480,7 +480,7 @@ export type SiteSettings = {
 
   /* ---- Featured chauffeur-guide (homepage §06) ----
      Empty by default. Nothing is invented: with no guide configured the section
-     renders the Why Island Route argument alone. */
+     renders the Why Island Routes argument alone. */
   featuredGuideName: string;
   featuredGuideRole: string;
   featuredGuideNote: string;
@@ -538,7 +538,7 @@ const defaultSettings: SiteSettings = {
     truncates, and leads with the brand because most of the traffic that
     converts here already knows the name.
   */
-  seoTitle: "Island Route Sri Lanka | Private Journeys & Custom Tours",
+  seoTitle: "Island Routes Sri Lanka | Private Journeys & Custom Tours",
   /*
     189 characters. Google truncates the displayed snippet around 155—160, so
     the tail is written to be expendable: "private driver services and
@@ -584,7 +584,7 @@ const defaultSettings: SiteSettings = {
     back. `none` returns the hero to the contour treatment.
   */
   heroPosterUrl: "",
-  heroPosterAlt: "Sri Lanka — private journeys with Island Route",
+  heroPosterAlt: "Sri Lanka — private journeys with Island Routes",
   /*
     Blank means "rotate through the shipped films" rather than "no video" — see
     HERO_MEDIA_SETS in lib/media/hero.ts for what ships and how it is replaced.

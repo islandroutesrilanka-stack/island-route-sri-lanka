@@ -46,10 +46,10 @@ export const metadata: Metadata = {
 
 
 const routeMessage = (to: string) =>
-  `Hi Island Route! I'd like a quote for a private transfer from Colombo Airport (BIA) to ${to}.\n\nFlight number:\nArrival date & time:\nGuests:\nSurfboards (how many / length):\nHotel or villa name:`;
+  `Hi Island Routes! I'd like a quote for a private transfer from Colombo Airport (BIA) to ${to}.\n\nFlight number:\nArrival date & time:\nGuests:\nSurfboards (how many / length):\nHotel or villa name:`;
 
 const GENERAL_MESSAGE =
-  "Hi Island Route! I'd like a quote for a private airport transfer between Colombo Airport (BIA) and the South Coast.\n\nDirection (arriving / departing):\nTown (Galle / Unawatuna / Ahangama / Weligama / Mirissa / Hiriketiya):\nFlight number & date:\nGuests:\nSurfboards:";
+  "Hi Island Routes! I'd like a quote for a private airport transfer between Colombo Airport (BIA) and the South Coast.\n\nDirection (arriving / departing):\nTown (Galle / Unawatuna / Ahangama / Weligama / Mirissa / Hiriketiya):\nFlight number & date:\nGuests:\nSurfboards:";
 
 const promises = [
   [Plane, "Met at arrivals", "Your driver is in the arrivals hall with your name, and tracks the flight — a delay moves the pickup, not the price."],

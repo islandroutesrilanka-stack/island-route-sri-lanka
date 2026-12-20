@@ -44,7 +44,7 @@ export default function TrustBand() {
         <Reveal>
           {/* The section's own heading. The three pillars below are h3s beneath
               it rather than three sibling h2s with nothing above them. */}
-          <h2 className="eyebrow text-copper-deep">Why Island Route</h2>
+          <h2 className="eyebrow text-copper-deep">Why Island Routes</h2>
         </Reveal>
 
         <Reveal index={1}>

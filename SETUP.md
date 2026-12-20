@@ -1,4 +1,4 @@
-# Island Route — Platform Setup Guide
+# Island Routes — Platform Setup Guide
 
 The site works out of the box with built-in content. Connecting the backend
 unlocks: the admin dashboard, booking management, availability calendars,
@@ -55,7 +55,7 @@ the transport quote and — highlighted — whether they asked for hotel booking
 assistance.
 
 1. In Telegram, open a chat with **@BotFather** and send `/newbot`. Give it a
-   display name (e.g. *Island Route Bookings*) and a username ending in `bot`
+   display name (e.g. *Island Routes Bookings*) and a username ending in `bot`
    (e.g. `islandroute_bookings_bot`). BotFather replies with an **HTTP API
    token** — that is `TELEGRAM_BOT_TOKEN`.
 2. Open a chat with your new bot and press **Start** (or send any message).

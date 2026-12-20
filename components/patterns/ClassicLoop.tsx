@@ -28,7 +28,7 @@ const DAYS = 7;
 export const LOOP_PATH = "/winter-sun-tour-7-days";
 const loop = tourPackages.find((p) => p.slug === "classic-island-loop-7-days")!;
 
-export const loopWaMessage = `Hi Island Route! I'm interested in the 7-Day Classic Island Loop (${loop.route.join(" → ")}).\n\nArrival date:\nGuests:\nVehicle:\nHelp with hotels (yes / no):`;
+export const loopWaMessage = `Hi Island Routes! I'm interested in the 7-Day Classic Island Loop (${loop.route.join(" → ")}).\n\nArrival date:\nGuests:\nVehicle:\nHelp with hotels (yes / no):`;
 
 /* ------------------------------- Timeline -------------------------------- */
 

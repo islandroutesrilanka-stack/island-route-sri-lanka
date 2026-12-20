@@ -604,8 +604,8 @@ export default function BookingForm({
   const composed = useMemo(() => {
     const lines = [
       kind === "booking"
-        ? "Hello Island Route! I'd like to request a quote."
-        : "Hello Island Route! I have a question.",
+        ? "Hello Island Routes! I'd like to request a quote."
+        : "Hello Island Routes! I have a question.",
       form.name && `Name: ${form.name}`,
       form.email && `Email: ${form.email}`,
       form.phone && `Phone: ${form.phone}`,

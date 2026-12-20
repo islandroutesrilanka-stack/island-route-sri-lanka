@@ -282,7 +282,7 @@ export default async function ServicesPage() {
                           </Link>
                           <a
                             href={waLink(
-                              `Hello Island Route! I'd like to ask about: ${s.name}`,
+                              `Hello Island Routes! I'd like to ask about: ${s.name}`,
                             )}
                             target="_blank"
                             rel="noopener noreferrer"

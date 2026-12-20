@@ -32,7 +32,7 @@ type Route = {
 };
 
 const ask = (trip: string) =>
-  `Hello Island Route! Could I have a quote for ${trip}? Dates: … Guests: …`;
+  `Hello Island Routes! Could I have a quote for ${trip}? Dates: … Guests: …`;
 
 const ROUTES: Route[] = [
   {

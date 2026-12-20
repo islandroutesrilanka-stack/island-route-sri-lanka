@@ -101,7 +101,7 @@ const groups: { title: string; note?: string; keys: { key: string; label: string
   },
   {
     title: "Featured chauffeur-guide (homepage)",
-    note: "Your strongest differentiator — a real person, hand-picked. Leave every field blank and the section simply shows the Why Island Route content. Never invent a guide.",
+    note: "Your strongest differentiator — a real person, hand-picked. Leave every field blank and the section simply shows the Why Island Routes content. Never invent a guide.",
     keys: [
       { key: "featured_guide_name", label: "Guide name" },
       { key: "featured_guide_role", label: "Role / years driving", help: "e.g. Chauffeur-guide · Hill Country" },

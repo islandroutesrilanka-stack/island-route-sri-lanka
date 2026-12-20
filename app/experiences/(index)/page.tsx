@@ -44,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       url: "/experiences",
-      siteName: "Island Route Sri Lanka",
+      siteName: "Island Routes Sri Lanka",
       locale: "en_GB",
       title: "Sri Lanka Experiences",
       description:

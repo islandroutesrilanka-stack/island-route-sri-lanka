@@ -133,7 +133,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(url),
     title: {
       default: s.seoTitle,
-      template: `%s · Island Route`,
+      template: `%s · Island Routes`,
     },
     description: s.seoDescription,
     keywords: s.seoKeywords.split(",").map((k) => k.trim()),

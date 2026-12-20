@@ -1,4 +1,4 @@
-# Island Route Sri Lanka: project notes for Claude
+# Island Routes Sri Lanka: project notes for Claude
 
 islandroutesrilanka.com sells private chauffeur-driven travel in Sri Lanka: airport transfers, day trips and multi-day tours, booked direct on WhatsApp.
 
@@ -46,7 +46,7 @@ islandroutesrilanka.com sells private chauffeur-driven travel in Sri Lanka: airp
 
 Each one has:
 - one `<h1>` (from `PageHeader`)
-- a `TITLE` of 45 characters or less (the layout appends " · Island Route")
+- a `TITLE` of 45 characters or less (the layout appends " · Island Routes")
 - a `DESCRIPTION` of 155 characters or less, passed through `clampDesc` from `lib/seo.ts`, which adds "…" when it truncates
 - JSON-LD whose offers are built from `dayRates`
 - a `WhyBookDirect` block and FAQs

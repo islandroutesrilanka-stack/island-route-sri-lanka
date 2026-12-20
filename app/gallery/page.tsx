@@ -10,7 +10,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Sri Lanka Photo Gallery",
   description:
-    "Beaches, leopards, tea country, temples and surf — a gallery of moments from Island Route journeys across Sri Lanka.",
+    "Beaches, leopards, tea country, temples and surf — a gallery of moments from Island Routes journeys across Sri Lanka.",
   alternates: { canonical: "/gallery" },
 };
 
@@ -41,7 +41,7 @@ export default async function GalleryPage() {
     name: "Sri Lanka Photo Gallery",
     url: `${siteUrl}/gallery`,
     description:
-      "Photographs from Island Route journeys across Sri Lanka — coast, wildlife, hill country and the cultural triangle.",
+      "Photographs from Island Routes journeys across Sri Lanka — coast, wildlife, hill country and the cultural triangle.",
     numberOfItems: gallery.length,
     associatedMedia: gallery.map((g) => ({
       "@type": "ImageObject",

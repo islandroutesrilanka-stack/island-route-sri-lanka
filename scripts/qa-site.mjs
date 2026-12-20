@@ -1,5 +1,5 @@
 /**
- * Island Route — browser QA harness.
+ * Island Routes — browser QA harness.
  *
  * Temporary tooling. Not part of the application build; nothing imports it.
  *
@@ -925,7 +925,7 @@ function report() {
       : "_none_\n") + "\n";
 
   const md =
-    `# Island Route — browser QA\n\n` +
+    `# Island Routes — browser QA\n\n` +
     `Base URL: \`${base}\`  ·  ${new Date().toISOString()}\n\n` +
     `| total | PASS | FAIL | WARN | NOT TESTED |\n|---|---|---|---|---|\n` +
     `| ${counts.total} | ${counts.PASS} | ${counts.FAIL} | ${counts.WARN} | ${counts.NOT_TESTED} |\n\n` +

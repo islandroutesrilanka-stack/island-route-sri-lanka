@@ -492,7 +492,7 @@ export const commonsPlaces: Record<string, CommonsPlaceAsset> = {
  * all either car-spotter snapshots (a Prado in a Russian car park, a Coaster in
  * Bangkok) or, worse, Sri Lankan safari jeeps carrying a *competing operator's*
  * phone number and web address on the door. Neither belongs on a page selling
- * Island Route's own vehicles.
+ * Island Routes' own vehicles.
  *
  * So only the safari jeep is here — an unbranded line of open-top jeeps on the
  * Yala track, which is genuinely the vehicle that card describes. The other

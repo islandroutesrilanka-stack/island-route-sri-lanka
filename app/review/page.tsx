@@ -21,7 +21,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Leave a Review",
   description:
-    "Travelled with Island Route Sri Lanka? Tell us how it went. Leave a review on Google or write one here in a minute. We read every one.",
+    "Travelled with Island Routes Sri Lanka? Tell us how it went. Leave a review on Google or write one here in a minute. We read every one.",
   alternates: { canonical: "/review" },
   robots: { index: false, follow: true },
 };

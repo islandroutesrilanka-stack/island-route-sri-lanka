@@ -617,7 +617,7 @@ body {
      29–48%  it reaches the sun: a ring bursts outward and fades, the sun blooms
      30–74%  the island outline lights up from the sun round both coasts,
              meets at the southern tip, holds, then settles
-     32–60%  a band of gold light passes through the "Island Route" wordmark
+     32–60%  a band of gold light passes through the "Island Routes" wordmark
      74–100% rest
    The SVG overlay (components/BrandJourney.tsx) shares the PNG's 160x200
    viewBox, so the lights sit on shapes already drawn underneath. Strokes are

@@ -218,7 +218,7 @@ export const packagePrices = (p: TourPackage) =>
 
 /** The prefilled WhatsApp message for a package. */
 export const packageWaMessage = (p: TourPackage): string =>
-  `Hi Island Route! I'm interested in the ${p.title} (private car and driver, from ${money(lowestDayRate * p.days)} per vehicle).\n\nDates:\nGuests:\nPickup (airport / hotel):\nVehicle preference:`;
+  `Hi Island Routes! I'm interested in the ${p.title} (private car and driver, from ${money(lowestDayRate * p.days)} per vehicle).\n\nDates:\nGuests:\nPickup (airport / hotel):\nVehicle preference:`;
 
 /* ------------------------ Classic Loop: what's extra ----------------------- */
 

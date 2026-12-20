@@ -27,11 +27,11 @@ export const siteUrl = (
 ).replace(/\/+$/, "");
 
 export const site = {
-  name: "Island Route Sri Lanka",
-  shortName: "Island Route",
+  name: "Island Routes Sri Lanka",
+  shortName: "Island Routes",
   tagline: "Private journeys across the pearl of the Indian Ocean",
   description:
-    "Island Route Sri Lanka crafts private, chauffeur-driven journeys across Sri Lanka — airport transfers, day tours, safaris, surf trips and tailor-made multi-day itineraries with trusted English-speaking drivers.",
+    "Island Routes Sri Lanka crafts private, chauffeur-driven journeys across Sri Lanka — airport transfers, day tours, safaris, surf trips and tailor-made multi-day itineraries with trusted English-speaking drivers.",
   /** @deprecated Import `siteUrl` instead — this mirrors it for older call sites. */
   url: siteUrl,
   email: "islandroutesrilanka@gmail.com",
@@ -74,7 +74,7 @@ export const site = {
   */
   instagramHandle: "islandroutesrilanka",
   instagram: "https://www.instagram.com/islandroutesrilanka/",
-  facebookName: "Island Route Sri Lanka",
+  facebookName: "Island Routes Sri Lanka",
   /**
    * The page's vanity URL exactly as the owner supplied it, capital I and
    * trailing slash included. Facebook resolves usernames case-insensitively, so
@@ -104,4 +104,4 @@ export const socialProfiles: { name: string; handle: string; href: string }[] = 
 ];
 
 export const defaultWaMessage =
-  "Hello Island Route! I'd like to plan a trip in Sri Lanka.";
+  "Hello Island Routes! I'd like to plan a trip in Sri Lanka.";

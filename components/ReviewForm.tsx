@@ -269,7 +269,7 @@ export default function ReviewForm({ trips }: { trips: string[] }) {
           {notReady && (
             <a
               href={waLink(
-                `Hello Island Route! I'd like to leave a review of my trip.\n\n${text}`.trim(),
+                `Hello Island Routes! I'd like to leave a review of my trip.\n\n${text}`.trim(),
               )}
               data-wa-source="review:form-fallback"
               target="_blank"

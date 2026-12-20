@@ -59,7 +59,7 @@ const contactButtons = [
   {
     key: "instagram",
     href: site.instagram,
-    label: `Island Route on Instagram, @${site.instagramHandle}`,
+    label: `Island Routes on Instagram, @${site.instagramHandle}`,
     external: true,
     disc: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fd5949_45%,#d6249f_60%,#285AEB_90%)] text-white",
     icon: <Instagram size={24} strokeWidth={2.1} aria-hidden />,

@@ -27,8 +27,8 @@
  */
 export const REPLY_TEXT = {
   /* ── 1. Greeting, first line of every reply ───────────────────────────── */
-  greetingWhatsApp: "Hi {name}! 👋 Thanks for messaging Island Route Sri Lanka.",
-  greetingWebsite: "Hi {name}! 👋 Thanks for your enquiry on the Island Route Sri Lanka website.",
+  greetingWhatsApp: "Hi {name}! 👋 Thanks for messaging Island Routes Sri Lanka.",
+  greetingWebsite: "Hi {name}! 👋 Thanks for your enquiry on the Island Routes Sri Lanka website.",
 
   /* ── 2. What the guest already told us (each line only if they said it) ─ */
   summaryIntro: "Here's what I have so far:",
