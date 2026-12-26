@@ -15,6 +15,7 @@ import { waLink, site } from "@/lib/site";
 import {
   includedInPrice,
   lowestDayRate,
+  money,
   paidOnTheDay,
   paidOnTheDayNote,
   tripDays,
@@ -40,18 +41,35 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const tour = await getTourBySlug(params.slug);
   if (!tour) return {};
+  /* Per-tour share card. WhatsApp and Facebook previews show og:title and
+     og:description only, so the tour name and its transport price both go
+     into them — the same figure the hero states, built from dayRates. */
+  const days = tripDays(tour.duration);
+  const priceLine = days
+    ? `${tour.duration} · private transport from ${money(lowestDayRate * days)}, all-inclusive`
+    : `Private transport from ${money(lowestDayRate)} a day, all-inclusive`;
+  const ogTitle = `${tour.title} · from ${money(days ? lowestDayRate * days : lowestDayRate)}${days ? "" : "/day"}`;
+  const ogDescription = clampDesc(`${priceLine}. ${tour.excerpt}`);
+  const url = `${site.url}/tours/${tour.slug}`;
+  const images = [{ url: toOgImage(tour.image), width: 1200, height: 630, alt: tour.title }];
   return {
     title: tour.title,
     description: clampDesc(tour.excerpt),
     alternates: { canonical: `/tours/${tour.slug}` },
     openGraph: {
       type: "article",
-      url: `/tours/${tour.slug}`,
+      url,
       siteName: "Island Routes Sri Lanka",
       locale: "en_GB",
-      title: tour.title,
-      description: tour.excerpt,
-      images: [{ url: toOgImage(tour.image), width: 1200, height: 630, alt: tour.title }],
+      title: ogTitle,
+      description: ogDescription,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description: ogDescription,
+      images: images.map((i) => i.url),
     },
   };
 }
@@ -277,7 +295,7 @@ export default async function TourPage({ params }: { params: { slug: string } })
                   href={`/book?service=${encodeURIComponent(tour.category)}&tour=${encodeURIComponent(tour.title)}`}
                   className="bg-ink text-sand text-center px-7 py-4 text-[13px] uppercase tracking-[0.16em] hover:bg-copper-deep transition-colors"
                 >
-                  Price this trip
+                  Check dates &amp; price
                 </Link>
                 <a
                   href={waLink(`Hello Island Routes! I'm interested in the "${tour.title}" (${tour.duration}). Could you send me a quote?`)}
@@ -285,7 +303,7 @@ export default async function TourPage({ params }: { params: { slug: string } })
                   rel="noopener noreferrer"
                   className="bg-wa text-white text-center px-7 py-4 text-[13px] uppercase tracking-[0.16em] hover:bg-wa-dark transition-colors"
                 >
-                  WhatsApp us now
+                  Get a free quote on WhatsApp
                 </a>
               </div>
             </Reveal>

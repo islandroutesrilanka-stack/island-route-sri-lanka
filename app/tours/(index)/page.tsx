@@ -17,7 +17,7 @@ import { assetBySrc, fromCmsUrl } from "@/lib/media/registry";
 import { slotAsset, slotSrc } from "@/lib/media/slots";
 import { experienceCategories } from "@/lib/experiences";
 import { regions } from "@/lib/regions";
-import { lowestDayRate, tripDays } from "@/lib/pricing";
+import { lowestDayRate, replyTime, tripDays } from "@/lib/pricing";
 import { PackageStance } from "@/components/patterns/TransportRates";
 
 import { splitIfLong } from "@/lib/copy";
@@ -752,7 +752,7 @@ export default async function ToursPage() {
 
       <CTABand
         title="Don't see your perfect trip?"
-        body="Tell us your dates and interests and we'll design a route that's yours alone."
+        body={`Tell us your dates and interests and we'll design a route that's yours alone. A planner replies ${replyTime}.`}
       />
     </>
   );

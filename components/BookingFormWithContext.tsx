@@ -26,6 +26,7 @@
 import BookingForm, { type JourneyOption } from "./BookingForm";
 import { useQueryParams } from "./query-watcher";
 import { describeFilters, parseTourFiltersFromQuery } from "@/lib/tour-filters";
+import { tourPackages } from "@/lib/itineraries";
 
 /**
  * Inbound `?service=` values, mapped to the vocabulary the form speaks.
@@ -89,6 +90,21 @@ export default function BookingFormWithContext({
     : undefined;
 
   /*
+    Trip length for the estimator when the tour isn't in the catalogue.
+
+    The seasonal package cards send `?days=`; a link without it (an older share)
+    still resolves when its title is one of those packages. A matched catalogue
+    journey ignores both and uses its own duration.
+  */
+  const daysParam = Number(params?.get("days"));
+  const defaultDays =
+    Number.isFinite(daysParam) && daysParam > 0
+      ? daysParam
+      : tour
+        ? tourPackages.find((p) => p.title.toLowerCase() === tour.toLowerCase())?.days
+        : undefined;
+
+  /*
     Planner context.
 
     /tours forwards the filters a visitor chose (theme, duration, destination,
@@ -129,6 +145,7 @@ export default function BookingFormWithContext({
         defaultService={service ? (normalize[service] ?? "") : ""}
         defaultMessage={defaultMessage}
         defaultTourTitle={tour}
+        defaultDays={defaultDays}
       />
     </>
   );

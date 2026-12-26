@@ -13,7 +13,7 @@ import { useMemo, useState } from "react";
 import { Mail, Minus, Plus } from "lucide-react";
 import { WhatsAppMark } from "@/components/icons";
 import { site, waLink } from "@/lib/site";
-import { dayRates, money, type RateId } from "@/lib/pricing";
+import { dayRates, inclusionsLine, money, replyTime, type RateId } from "@/lib/pricing";
 import { tourPackages } from "@/lib/itineraries";
 
 const seatsOf = (pax: string) => Number(pax.match(/(\d+)\D*$/)?.[1] ?? 0);
@@ -80,7 +80,7 @@ export default function QuoteEstimator({ source = "estimator" }: { source?: stri
           <p className="mt-5 max-w-md text-[15px] leading-relaxed text-sand/75">
             Pick your dates, party size, route and vehicle. You get the transport price straight
             away, then send it to us on WhatsApp or by email and we confirm the driver and the dates,
-            usually within a few hours.
+            {replyTime}.
           </p>
           <dl className="mt-8 space-y-2 text-[14px] text-sand/70">
             <div className="flex gap-2">
@@ -193,12 +193,12 @@ export default function QuoteEstimator({ source = "estimator" }: { source?: stri
             ) : (
               <p className="text-[15px] leading-relaxed text-sand/80">
                 For {guests} guests we use our mini coach, which is quoted per route. Send us your
-                dates and we&apos;ll price it the same day.
+                dates and we&apos;ll price it, {replyTime}.
               </p>
             )}
             <p className="mt-3 text-[12.5px] leading-relaxed text-sand/55">
-              Covers the vehicle, chauffeur-guide, fuel, tolls, parking and the driver&apos;s meals and
-              lodging. Hotels, entry tickets and safari jeeps are extra.
+              Covers the vehicle, chauffeur-guide, {inclusionsLine}. Hotels, entry tickets and safari
+              jeeps are extra.
             </p>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">

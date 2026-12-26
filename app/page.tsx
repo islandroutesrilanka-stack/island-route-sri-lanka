@@ -4,7 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { HeroLine, Reveal } from "@/components/motion";
 import { WhatsAppMark } from "@/components/icons";
 import { waLink, defaultWaMessage } from "@/lib/site";
-import { lowestDayRate } from "@/lib/pricing";
+import { lowestDayRate, noDepositLine } from "@/lib/pricing";
 import { ClassicLoopFeature } from "@/components/patterns/ClassicLoop";
 import FleetCompare from "@/components/patterns/FleetCompare";
 import QuoteEstimator from "@/components/patterns/QuoteEstimator";
@@ -148,9 +148,13 @@ export default async function HomePage() {
 
           <HeroLine delay={0.4}>
             <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.6] text-sand/80 text-pretty md:mt-7 md:max-w-[46ch] md:text-[17.5px] md:leading-[1.65]">
-              Your own car and English-speaking <span className="whitespace-nowrap">chauffeur-guide</span>, from airport
+              Your own car and English-speaking <span className="whitespace-nowrap">chauffeur-guide,</span> from airport
               arrivals to your last beach day. One all-inclusive price per
               vehicle, from <Price usd={lowestDayRate} /> a day.
+            </p>
+            {/* Reassurance directly under the offer: enquiring costs nothing. */}
+            <p className="mt-3 max-w-[44ch] text-[14px] leading-[1.55] text-sand/70 text-pretty md:max-w-[46ch] md:text-[15px]">
+              {noDepositLine}
             </p>
           </HeroLine>
 
@@ -181,13 +185,13 @@ export default async function HomePage() {
                 data-wa-source="hero:quote"
                 className="flex min-h-[56px] items-center justify-center gap-2 whitespace-nowrap bg-[#25D366] px-3.5 text-[13.5px] font-semibold text-[#05301C] transition-colors hover:bg-[#3ee07c] sm:gap-2.5 sm:px-7 sm:text-[14px]"
               >
-                <WhatsAppMark size={22} /> Get a Custom Quote on WhatsApp
+                <WhatsAppMark size={22} /> Get a free quote on WhatsApp
               </a>
               <Link
                 href="/winter-sun-tour-7-days"
                 className="flex min-h-[56px] items-center justify-center gap-2 whitespace-nowrap border border-sand/60 px-3.5 text-[13.5px] font-semibold text-sand transition-colors hover:border-sand hover:bg-sand/10 sm:px-7 sm:text-[14px]"
               >
-                Explore 7-Day Classic Loop <ArrowRight size={16} aria-hidden />
+                See the full 7-day itinerary <ArrowRight size={16} aria-hidden />
               </Link>
             </div>
           </HeroLine>

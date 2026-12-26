@@ -20,6 +20,7 @@ import { fromCmsUrl } from "@/lib/media/registry";
 import { isAdminUpload } from "@/lib/media/admin-uploads";
 import {
   dayRates,
+  inclusionsLine,
   packageStance,
   rateBasis,
   serviceScope,
@@ -203,8 +204,7 @@ export function RateCards({
       </div>
       {/* The unit, said once beneath the cards rather than inside each. */}
       <p className={`mt-4 text-[13px] leading-relaxed ${c.muted}`}>
-        Rates are {rateBasis}, with fuel or charging, highway tolls, parking and the
-        driver&apos;s meals and accommodation included. The mini coach and
+        Rates are {rateBasis}, with {inclusionsLine} included. The mini coach and
         safari jeep are quoted per route.
       </p>
     </div>

@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import { type JourneyOption } from "@/components/BookingForm";
 import BookingFormWithContext from "@/components/BookingFormWithContext";
-import { serviceScope } from "@/lib/pricing";
+import { replyTime, serviceScope } from "@/lib/pricing";
 import { RateCards, InclusionList } from "@/components/patterns/TransportRates";
 import FaqPreview from "@/components/patterns/FaqPreview";
 import ReviewRail from "@/components/patterns/ReviewRail";
@@ -37,7 +37,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Plan Your Journey & Contact Us",
   description:
-    "Request a personal proposal for a signature journey, a private transfer or a tailor-made Sri Lanka itinerary. A considered reply from a real planner, usually the same day.",
+    "Request a free proposal for a signature journey, private transfer or tailor-made Sri Lanka trip. A planner replies personally, usually within a few hours.",
   alternates: { canonical: "/book" },
 };
 
@@ -170,7 +170,7 @@ export default async function BookPage() {
                   ],
                   [
                     "Receive a considered proposal",
-                    "A planner replies personally — usually the same day — with a route, the vehicle, your chauffeur and a clear, itemised price.",
+                    `A planner replies personally, ${replyTime}, with a route, the vehicle, your chauffeur and a clear, itemised price.`,
                   ],
                   [
                     "Refine until it's yours",

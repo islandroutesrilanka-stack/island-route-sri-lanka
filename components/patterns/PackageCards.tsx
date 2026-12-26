@@ -5,7 +5,8 @@
  * Every figure is `days × dayRates` (lib/itineraries.ts → packagePrices), so a
  * rate change in lib/pricing.ts reprices all three cards with no edit here.
  *
- * "Book this tour" opens /book with the package title in `?tour=`. The form
+ * "Check dates & price" opens /book with the package title in `?tour=` and its
+ * length in `?days=`, so the estimator starts at the tour's own length. The form
  * shows an unmatched title as a custom journey and files it as a Custom
  * Itinerary, so no catalogue row is needed for a package to be bookable.
  *
@@ -21,7 +22,7 @@ import Img from "@/components/media/Img";
 import { slotAsset } from "@/lib/media/slots";
 import { getSettings } from "@/lib/data";
 import { packagePrices, packageWaMessage, tourPackages } from "@/lib/itineraries";
-import { lowestDayRate } from "@/lib/pricing";
+import { inclusionsLine, lowestDayRate } from "@/lib/pricing";
 import { waLink } from "@/lib/site";
 
 /* Each card's photo is the image slot `package-<slug>` (lib/media/slots.ts):
@@ -48,14 +49,14 @@ export default async function PackageCards({
             dark
             eyebrow="Winter sun · December to April"
             title="Three private tours for the dry season"
-            intro="Your own car and chauffeur guide for the whole trip, at one all-inclusive price per vehicle: fuel, tolls, parking and the driver's meals and lodging are covered. Hotels stay yours to choose."
+            intro={`Your own car and chauffeur-guide for the whole trip, at one all-inclusive price per vehicle: ${inclusionsLine} are covered. Hotels stay yours to choose.`}
           />
         </div>
 
         <div className="section-body grid gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {tourPackages.map((p, i) => {
             const prices = packagePrices(p);
-            const bookHref = `/book?tour=${encodeURIComponent(p.title)}`;
+            const bookHref = `/book?tour=${encodeURIComponent(p.title)}&days=${p.days}`;
             return (
               <Reveal key={p.slug} index={i} className="h-full">
                 <article
@@ -121,7 +122,7 @@ export default async function PackageCards({
                       </ol>
                       {p.href && (
                         <Link href={p.href} className="link-line mt-4 inline-block text-[13px] text-copper-deep">
-                          The full itinerary page →
+                          See the full itinerary →
                         </Link>
                       )}
                     </details>
@@ -131,7 +132,7 @@ export default async function PackageCards({
                         href={bookHref}
                         className="tap-target inline-flex items-center gap-2 bg-deep px-5 py-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-sand transition-colors hover:bg-palm"
                       >
-                        Book this tour <ArrowRight size={16} aria-hidden />
+                        Check dates &amp; price <ArrowRight size={16} aria-hidden />
                       </Link>
                       <a
                         href={waLink(packageWaMessage(p))}
@@ -139,7 +140,7 @@ export default async function PackageCards({
                         rel="noopener noreferrer"
                         className="link-line inline-flex min-h-[44px] items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-copper-deep"
                       >
-                        <MessageCircle size={16} aria-hidden /> WhatsApp
+                        <MessageCircle size={16} aria-hidden /> Get a free quote on WhatsApp
                       </a>
                     </div>
                   </div>

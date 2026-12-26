@@ -223,10 +223,10 @@ export function tripDays(duration: string): number | null {
  * of a trip elsewhere. Naming them in advance is the product.
  */
 export const transportInclusions = [
-  "Private vehicle and English-speaking chauffeur guide",
+  "Private vehicle and English-speaking chauffeur-guide",
   "Fuel or charging, and all vehicle running costs",
   "All parking fees, tolls and highway charges",
-  "Driver's accommodation and meals",
+  "Driver's meals and lodging",
   "No hidden charges — all-inclusive transport",
 ] as const;
 
@@ -247,7 +247,7 @@ export const includedInPrice = [
   "Fuel or charging",
   "Highway tolls",
   "Parking",
-  "Driver's meals and accommodation",
+  "Driver's meals and lodging",
 ] as const;
 
 export const paidOnTheDay = [
@@ -331,6 +331,21 @@ export const quoteLine = (q: Quote): string =>
  * matters: a route without a price can read as evasive, so these lines have to
  * make the absence feel like a deliberate, better offer — which it is.
  */
+/**
+ * Shared promise wording, so home, /tours and /book say the same thing.
+ *
+ * `inclusionsLine` is the one-sentence form of `includedInPrice`; `replyTime`
+ * is the response-time promise used wherever a page says when we reply.
+ * The two hero / form lines are kept verbatim as approved.
+ */
+export const inclusionsLine =
+  "fuel or charging, tolls, parking and the driver's meals and lodging";
+export const replyTime = "usually within a few hours, 7am–11pm Sri Lanka time";
+export const noDepositLine =
+  "No deposit to enquire — a planner replies personally, usually the same day.";
+export const freeToEnquireLine =
+  "Free to enquire. No deposit, no obligation. Reply usually within a few hours, 7am–11pm Sri Lanka time (UTC+5:30).";
+
 export const packageStance = {
   eyebrow: "Curated route, not a fixed package",
   title: "A route to steal, priced the honest way",

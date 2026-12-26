@@ -335,7 +335,7 @@ export default async function AboutPage() {
                         href={`/book?service=${encodeURIComponent("Private Driver Hire")}&tour=${encodeURIComponent(v.name)}`}
                         className="mt-7 inline-block bg-ink text-sand px-7 py-3.5 text-[12px] uppercase tracking-[0.16em] hover:bg-copper-deep transition-colors"
                       >
-                        Book this vehicle
+                        Check dates &amp; price
                       </Link>
                       <a
                         href={waLink(

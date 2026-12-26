@@ -29,6 +29,8 @@ import {
   money,
   quoteLine,
   rateBasis,
+  replyTime,
+  freeToEnquireLine,
   transportQuote,
   tripDays,
   type RateId,
@@ -362,6 +364,7 @@ export default function BookingForm({
   defaultService,
   defaultMessage,
   defaultTourTitle,
+  defaultDays,
   kind = "booking",
 }: {
   /** The premium collection, shown as cards. */
@@ -388,6 +391,12 @@ export default function BookingForm({
    * unaffected.
    */
   defaultTourTitle?: string;
+  /**
+   * Trip length to start the estimator on when `?tour=` names something with
+   * a known length that isn't in the catalogue (the seasonal packages send
+   * `?days=`). A matched journey's own duration still wins.
+   */
+  defaultDays?: number;
   kind?: "booking" | "inquiry";
 }) {
   /*
@@ -456,7 +465,10 @@ export default function BookingForm({
   */
   const [rateId, setRateId] = useState<RateId>("car");
   const [daysText, setDaysText] = useState(() =>
-    String(tripDays(selectedJourney?.duration ?? "") ?? 3),
+    String(
+      tripDays(selectedJourney?.duration ?? "") ??
+        (defaultDays ? clampDays(defaultDays) : 3),
+    ),
   );
   const days = clampDays(Number(daysText));
   const quote = useMemo(() => transportQuote(rateId, days), [rateId, days]);
@@ -506,6 +518,7 @@ export default function BookingForm({
     customJourneyLabel ?? null,
     defaultService ?? null,
     defaultMessage ?? null,
+    defaultDays ?? null,
   ]);
   const [seeded, setSeeded] = useState(seed);
   if (seed !== seeded) {
@@ -519,6 +532,8 @@ export default function BookingForm({
         : "",
     );
     setForm((f) => ({ ...f, message: defaultMessage ?? "" }));
+    // A matched journey sets the days through the duration block above.
+    if (!selectedJourney && defaultDays) setDaysText(String(clampDays(defaultDays)));
   }
 
   const set =
@@ -718,8 +733,8 @@ export default function BookingForm({
           </h3>
           <p className="mt-3 text-ink/70 leading-relaxed max-w-md mx-auto">
             Thank you, {form.name.split(" ")[0] || "traveller"} — we&apos;ll
-            reply to <span className="text-ink">{form.email}</span> within a few
-            hours with a personal quote. A confirmation email is on its way.
+            reply to <span className="text-ink">{form.email}</span> with a
+            personal quote, {replyTime}. A confirmation email is on its way.
           </p>
           {/* Somewhere to go next, rather than a dead end. Deliberately a quiet
             secondary link: the request is already in, and the visitor has no
@@ -740,247 +755,6 @@ export default function BookingForm({
   return (
     <MotionConfig reducedMotion="user">
       <form onSubmit={submit} className="relative space-y-8" noValidate={false}>
-        {kind === "booking" && (
-          <Section step={1} title="What can we plan for you?">
-            {/* A radiogroup, not three buttons: this is one choice among three,
-              and arrow-key navigation between them is the behaviour a keyboard
-              user expects from that. */}
-            <div
-              role="radiogroup"
-              aria-label="What can we plan for you?"
-              className="grid gap-3 sm:grid-cols-3"
-            >
-              {modes.map((m) => {
-                const active = mode === m.id;
-                return (
-                  <label
-                    key={m.id}
-                    className={`flex cursor-pointer flex-col gap-2 border p-4 transition-colors ${
-                      active
-                        ? "border-copper bg-copper/[0.06]"
-                        : "border-ink/15 bg-white/50 hover:border-copper/50"
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="mode"
-                      className="sr-only"
-                      checked={active}
-                      onChange={() => setMode(m.id)}
-                    />
-                    <m.icon
-                      size={19}
-                      strokeWidth={1.6}
-                      className={active ? "text-copper-deep" : "text-ink/50"}
-                      aria-hidden
-                    />
-                    <span
-                      className={`text-[15px] leading-snug ${
-                        active ? "text-copper-deep" : "text-ink"
-                      }`}
-                    >
-                      {m.label}
-                    </span>
-                    <span className="text-[13px] leading-relaxed text-ink/65">
-                      {m.hint}
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-
-            <div className="mt-6">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={mode}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: DUR.fast, ease: EASE_LUXURY }}
-                >
-                  {mode === "journey" && (
-                    <>
-                      {customJourneyLabel && !journey && !dayTrip && (
-                        <div className="mb-5 border border-copper/35 bg-copper/[0.06] p-5">
-                          <p className="eyebrow text-copper-deep">
-                            Your outline
-                          </p>
-                          <p className="mt-2 text-[15px] leading-relaxed text-ink">
-                            {customJourneyLabel}
-                          </p>
-                          <p className="mt-2 text-[13px] leading-relaxed text-ink/65">
-                            Sent through from the journey planner. Pick a
-                            signature journey below if you&apos;d rather start
-                            from one — or leave it as it is and we&apos;ll build
-                            around it.
-                          </p>
-                        </div>
-                      )}
-
-                      {journey && !picking ? (
-                        <SelectedJourneyCard
-                          journey={journey}
-                          onChange={() => setPicking(true)}
-                        />
-                      ) : (
-                        showPicker && (
-                          <>
-                            <div
-                              role="radiogroup"
-                              aria-label="Signature journeys"
-                              className="grid gap-3 sm:grid-cols-2"
-                            >
-                              {signature.map((j) => (
-                                <JourneyTile
-                                  key={j.slug}
-                                  journey={j}
-                                  checked={journey?.slug === j.slug}
-                                  onSelect={() => {
-                                    setJourney(j);
-                                    setDayTrip("");
-                                    setPicking(false);
-                                  }}
-                                />
-                              ))}
-                              <label
-                                className={`flex cursor-pointer items-center gap-3 border p-4 transition-colors sm:col-span-2 ${
-                                  !journey && !dayTrip
-                                    ? "border-copper bg-copper/[0.06]"
-                                    : "border-ink/15 bg-white/50 hover:border-copper/50"
-                                }`}
-                              >
-                                <input
-                                  type="radio"
-                                  name="journey"
-                                  className="sr-only"
-                                  checked={!journey && !dayTrip}
-                                  onChange={() => {
-                                    setJourney(null);
-                                    setDayTrip("");
-                                  }}
-                                />
-                                <span className="text-[15px] text-ink">
-                                  Not sure yet — recommend something
-                                </span>
-                                <span className="text-[13px] text-ink/65">
-                                  Tell us below what you&apos;re after and
-                                  we&apos;ll propose the right one.
-                                </span>
-                              </label>
-                            </div>
-
-                            {dayTrips.length > 0 && (
-                              <div className="mt-5">
-                                <label
-                                  className="eyebrow mb-2 block text-ink/65"
-                                  htmlFor="bf-daytrip"
-                                >
-                                  Or something from the wider catalogue
-                                </label>
-                                <div className="relative">
-                                  <select
-                                    id="bf-daytrip"
-                                    className={`${inputCls} appearance-none pr-11`}
-                                    value={dayTrip}
-                                    onChange={(e) => {
-                                      setDayTrip(e.target.value);
-                                      if (e.target.value) setJourney(null);
-                                    }}
-                                  >
-                                    <option value="">
-                                      Day tours, safaris & shorter trips…
-                                    </option>
-                                    {dayTrips.map((d) => (
-                                      <option key={d.slug} value={d.slug}>
-                                        {d.title} — {d.duration}
-                                      </option>
-                                    ))}
-                                  </select>
-                                  <ChevronDown
-                                    size={16}
-                                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink/45"
-                                    aria-hidden
-                                  />
-                                </div>
-                              </div>
-                            )}
-                          </>
-                        )
-                      )}
-                    </>
-                  )}
-
-                  {mode === "transfer" && (
-                    <div>
-                      <label
-                        className="eyebrow mb-2 block text-ink/65"
-                        htmlFor="bf-transfer"
-                      >
-                        Which service?
-                      </label>
-                      <div className="relative">
-                        <select
-                          id="bf-transfer"
-                          required
-                          className={`${inputCls} appearance-none pr-11`}
-                          value={transfer}
-                          onChange={(e) => setTransfer(e.target.value)}
-                        >
-                          <option value="" disabled>
-                            Select…
-                          </option>
-                          {transferOptions.map((s) => (
-                            <option key={s} value={s}>
-                              {s}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown
-                          size={16}
-                          className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink/45"
-                          aria-hidden
-                        />
-                      </div>
-                      <p className="mt-2.5 text-[13px] leading-relaxed text-ink/65">
-                        Add pick-up and drop-off points, flight numbers and
-                        times further down and we&apos;ll quote the exact run.
-                      </p>
-
-                      {/* The rates themselves have moved to the calculator in
-                          step 02, which every mode now sees. What stays here is
-                          the caveat only this mode needs: most of the options
-                          above are single runs, and someone picking "Airport
-                          Transfer" must not read US$85 as their fare to
-                          Colombo. */}
-                      <div className="mt-6 border border-ink/15 bg-white/50 p-5 md:p-6">
-                        <p className="eyebrow text-copper-deep">
-                          A single run isn&apos;t a day rate
-                        </p>
-                        <p className="mt-3 text-[15px] leading-relaxed text-ink/75">
-                          Airport runs and point-to-point transfers are priced
-                          on the route, not by the day — so the estimate below
-                          is your number only if you&apos;re keeping the car and
-                          chauffeur for whole days. Give us the two ends further
-                          down and we&apos;ll price the run exactly.
-                        </p>
-                      </div>
-                    </div>
-                  )}
-
-                  {mode === "tailor" && (
-                    <p className="border border-ink/15 bg-white/50 p-5 text-[15px] leading-relaxed text-ink/75">
-                      Nothing to choose here — the details box further down is
-                      the brief. Dates, the places you have in mind, how you
-                      like to travel, an occasion worth marking. We design from
-                      whatever you have, however rough.
-                    </p>
-                  )}
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </Section>
-        )}
-
         {/* ─────────────────────── The day-rate calculator ───────────────────
 
             The commercial model, made operable. There is no package price to
@@ -994,8 +768,53 @@ export default function BookingForm({
             whichever mode is chosen, and the total moves as the visitor does —
             nobody should have to send an enquiry to find out what we charge. */}
         {kind === "booking" && (
-          <Section step={2} title="Your transport, priced by the day">
-            <p className="max-w-2xl text-[15px] leading-relaxed text-ink/75">
+          <Section step={1} title="Dates, guests & vehicle">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label
+                  className="eyebrow text-ink/65 block mb-2"
+                  htmlFor="bf-date"
+                >
+                  Travel date
+                </label>
+                <input
+                  id="bf-date"
+                  type="date"
+                  min={today}
+                  className={inputCls}
+                  value={form.date}
+                  onChange={set("date")}
+                />
+              </div>
+              <div>
+                <label
+                  className="eyebrow text-ink/65 block mb-2"
+                  htmlFor="bf-pax"
+                >
+                  Travellers
+                </label>
+                <div className="relative">
+                  <select
+                    id="bf-pax"
+                    className={`${inputCls} appearance-none pr-11`}
+                    value={form.travellers}
+                    onChange={set("travellers")}
+                  >
+                    {["1", "2", "3", "4", "5", "6", "7", "8+"].map((n) => (
+                      <option key={n} value={n}>
+                        {n}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    size={16}
+                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink/45"
+                    aria-hidden
+                  />
+                </div>
+              </div>
+            </div>
+            <p className="mt-7 max-w-2xl text-[15px] leading-relaxed text-ink/75">
               One rate, the whole vehicle, the whole day. Fuel, tolls, parking
               and the chauffeur&apos;s own costs are already inside it — what
               you see here is what you pay us.
@@ -1139,6 +958,247 @@ export default function BookingForm({
           </Section>
         )}
 
+        {kind === "booking" && (
+          <Section step={2} title="What can we plan for you?">
+            {/* A radiogroup, not three buttons: this is one choice among three,
+              and arrow-key navigation between them is the behaviour a keyboard
+              user expects from that. */}
+            <div
+              role="radiogroup"
+              aria-label="What can we plan for you?"
+              className="grid gap-3 sm:grid-cols-3"
+            >
+              {modes.map((m) => {
+                const active = mode === m.id;
+                return (
+                  <label
+                    key={m.id}
+                    className={`flex cursor-pointer flex-col gap-2 border p-4 transition-colors ${
+                      active
+                        ? "border-copper bg-copper/[0.06]"
+                        : "border-ink/15 bg-white/50 hover:border-copper/50"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="mode"
+                      className="sr-only"
+                      checked={active}
+                      onChange={() => setMode(m.id)}
+                    />
+                    <m.icon
+                      size={19}
+                      strokeWidth={1.6}
+                      className={active ? "text-copper-deep" : "text-ink/50"}
+                      aria-hidden
+                    />
+                    <span
+                      className={`text-[15px] leading-snug ${
+                        active ? "text-copper-deep" : "text-ink"
+                      }`}
+                    >
+                      {m.label}
+                    </span>
+                    <span className="text-[13px] leading-relaxed text-ink/65">
+                      {m.hint}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+
+            <div className="mt-6">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={mode}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: DUR.fast, ease: EASE_LUXURY }}
+                >
+                  {mode === "journey" && (
+                    <>
+                      {customJourneyLabel && !journey && !dayTrip && (
+                        <div className="mb-5 border border-copper/35 bg-copper/[0.06] p-5">
+                          <p className="eyebrow text-copper-deep">
+                            Your outline
+                          </p>
+                          <p className="mt-2 text-[15px] leading-relaxed text-ink">
+                            {customJourneyLabel}
+                          </p>
+                          <p className="mt-2 text-[13px] leading-relaxed text-ink/65">
+                            Sent through from the journey planner. Pick a
+                            signature journey below if you&apos;d rather start
+                            from one — or leave it as it is and we&apos;ll build
+                            around it.
+                          </p>
+                        </div>
+                      )}
+
+                      {journey && !picking ? (
+                        <SelectedJourneyCard
+                          journey={journey}
+                          onChange={() => setPicking(true)}
+                        />
+                      ) : (
+                        showPicker && (
+                          <>
+                            <div
+                              role="radiogroup"
+                              aria-label="Signature journeys"
+                              className="grid gap-3 sm:grid-cols-2"
+                            >
+                              {signature.map((j) => (
+                                <JourneyTile
+                                  key={j.slug}
+                                  journey={j}
+                                  checked={journey?.slug === j.slug}
+                                  onSelect={() => {
+                                    setJourney(j);
+                                    setDayTrip("");
+                                    setPicking(false);
+                                  }}
+                                />
+                              ))}
+                              <label
+                                className={`flex cursor-pointer items-center gap-3 border p-4 transition-colors sm:col-span-2 ${
+                                  !journey && !dayTrip
+                                    ? "border-copper bg-copper/[0.06]"
+                                    : "border-ink/15 bg-white/50 hover:border-copper/50"
+                                }`}
+                              >
+                                <input
+                                  type="radio"
+                                  name="journey"
+                                  className="sr-only"
+                                  checked={!journey && !dayTrip}
+                                  onChange={() => {
+                                    setJourney(null);
+                                    setDayTrip("");
+                                  }}
+                                />
+                                <span className="text-[15px] text-ink">
+                                  Help me choose
+                                </span>
+                                <span className="text-[13px] text-ink/65">
+                                  Tell us below what you&apos;re after and
+                                  we&apos;ll propose the right one.
+                                </span>
+                              </label>
+                            </div>
+
+                            {dayTrips.length > 0 && (
+                              <div className="mt-5">
+                                <label
+                                  className="eyebrow mb-2 block text-ink/65"
+                                  htmlFor="bf-daytrip"
+                                >
+                                  Or something from the wider catalogue
+                                </label>
+                                <div className="relative">
+                                  <select
+                                    id="bf-daytrip"
+                                    className={`${inputCls} appearance-none pr-11`}
+                                    value={dayTrip}
+                                    onChange={(e) => {
+                                      setDayTrip(e.target.value);
+                                      if (e.target.value) setJourney(null);
+                                    }}
+                                  >
+                                    <option value="">
+                                      Day tours, safaris & shorter trips…
+                                    </option>
+                                    {dayTrips.map((d) => (
+                                      <option key={d.slug} value={d.slug}>
+                                        {d.title} — {d.duration}
+                                      </option>
+                                    ))}
+                                  </select>
+                                  <ChevronDown
+                                    size={16}
+                                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink/45"
+                                    aria-hidden
+                                  />
+                                </div>
+                              </div>
+                            )}
+                          </>
+                        )
+                      )}
+                    </>
+                  )}
+
+                  {mode === "transfer" && (
+                    <div>
+                      <label
+                        className="eyebrow mb-2 block text-ink/65"
+                        htmlFor="bf-transfer"
+                      >
+                        Which service?
+                      </label>
+                      <div className="relative">
+                        <select
+                          id="bf-transfer"
+                          required
+                          className={`${inputCls} appearance-none pr-11`}
+                          value={transfer}
+                          onChange={(e) => setTransfer(e.target.value)}
+                        >
+                          <option value="" disabled>
+                            Select…
+                          </option>
+                          {transferOptions.map((s) => (
+                            <option key={s} value={s}>
+                              {s}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown
+                          size={16}
+                          className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink/45"
+                          aria-hidden
+                        />
+                      </div>
+                      <p className="mt-2.5 text-[13px] leading-relaxed text-ink/65">
+                        Add pick-up and drop-off points, flight numbers and
+                        times further down and we&apos;ll quote the exact run.
+                      </p>
+
+                      {/* The rates themselves have moved to the calculator in
+                          step 01, which every mode now sees. What stays here is
+                          the caveat only this mode needs: most of the options
+                          above are single runs, and someone picking "Airport
+                          Transfer" must not read US$85 as their fare to
+                          Colombo. */}
+                      <div className="mt-6 border border-ink/15 bg-white/50 p-5 md:p-6">
+                        <p className="eyebrow text-copper-deep">
+                          A single run isn&apos;t a day rate
+                        </p>
+                        <p className="mt-3 text-[15px] leading-relaxed text-ink/75">
+                          Airport runs and point-to-point transfers are priced
+                          on the route, not by the day — so the estimate above
+                          is your number only if you&apos;re keeping the car and
+                          chauffeur for whole days. Give us the two ends further
+                          down and we&apos;ll price the run exactly.
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {mode === "tailor" && (
+                    <p className="border border-ink/15 bg-white/50 p-5 text-[15px] leading-relaxed text-ink/75">
+                      Nothing to choose here — the details box further down is
+                      the brief. Dates, the places you have in mind, how you
+                      like to travel, an occasion worth marking. We design from
+                      whatever you have, however rough.
+                    </p>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </Section>
+        )}
+
         <Section
           step={kind === "booking" ? 3 : 1}
           title="Who we're replying to"
@@ -1156,7 +1216,7 @@ export default function BookingForm({
                 required
                 autoComplete="name"
                 className={inputCls}
-                placeholder="Jane Traveller"
+                placeholder="e.g. Sarah Thompson"
                 value={form.name}
                 onChange={set("name")}
               />
@@ -1198,60 +1258,20 @@ export default function BookingForm({
               inputMode="tel"
               className={`${inputCls} sm:max-w-[calc(50%-0.625rem)]`}
               placeholder="+44 …"
+              aria-describedby="bf-phone-help"
               value={form.phone}
               onChange={set("phone")}
             />
+            <p
+              id="bf-phone-help"
+              className="mt-2.5 text-[13px] leading-relaxed text-ink/65"
+            >
+              WhatsApp number if you&apos;d like a faster reply (optional)
+            </p>
           </div>
         </Section>
 
         <Section step={kind === "booking" ? 4 : 2} title="The details">
-          {kind === "booking" && (
-            <div className="grid gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  className="eyebrow text-ink/65 block mb-2"
-                  htmlFor="bf-date"
-                >
-                  Travel date
-                </label>
-                <input
-                  id="bf-date"
-                  type="date"
-                  min={today}
-                  className={inputCls}
-                  value={form.date}
-                  onChange={set("date")}
-                />
-              </div>
-              <div>
-                <label
-                  className="eyebrow text-ink/65 block mb-2"
-                  htmlFor="bf-pax"
-                >
-                  Travellers
-                </label>
-                <div className="relative">
-                  <select
-                    id="bf-pax"
-                    className={`${inputCls} appearance-none pr-11`}
-                    value={form.travellers}
-                    onChange={set("travellers")}
-                  >
-                    {["1", "2", "3", "4", "5", "6", "7", "8+"].map((n) => (
-                      <option key={n} value={n}>
-                        {n}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown
-                    size={16}
-                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink/45"
-                    aria-hidden
-                  />
-                </div>
-              </div>
-            </div>
-          )}
 
           <div className={kind === "booking" ? "mt-5" : ""}>
             <label className="eyebrow text-ink/65 block mb-2" htmlFor="bf-msg">
@@ -1261,7 +1281,11 @@ export default function BookingForm({
               id="bf-msg"
               rows={5}
               className={inputCls}
-              placeholder="Route ideas, hotels, interests, special occasions…"
+              placeholder={
+                kind === "booking"
+                  ? "e.g. Arrive 12 Feb, 2 adults + 1 child (6)..."
+                  : "Route ideas, hotels, interests, special occasions…"
+              }
               value={form.message}
               onChange={set("message")}
             />
@@ -1295,9 +1319,10 @@ export default function BookingForm({
                     hotelHelp ? "text-copper-deep" : "text-ink"
                   }`}
                 >
-                  I&apos;d also like help booking hotels
-                  <span className="ml-2 text-[12px] uppercase tracking-[0.14em] text-ink/65">
-                    Optional
+                  Help me choose hotels along the route{" "}
+                  <span className="text-ink/65">
+                    (free to ask — I&apos;ll approve every booking and price
+                    first)
                   </span>
                 </span>
                 {/* Worded as "not part of our transport rates" rather than "we
@@ -1336,6 +1361,21 @@ export default function BookingForm({
           equal weight, which made "how do I send this?" a question the form
           asked the visitor rather than answered. */}
         <div className="border-t border-ink/10 pt-7">
+          {/* Privacy and terms sit above the button now, so they are read at
+              the moment of deciding rather than after it. Same reasoning as
+              before: a short notice at the point of collection, no consent
+              tickbox. */}
+          <p className="text-[14px] leading-relaxed text-ink/75">
+            {freeToEnquireLine}
+          </p>
+          <p className="mb-5 pt-2 text-xs leading-relaxed text-ink/65">
+            We use these details to answer you and plan your journey, nothing
+            else — see our{" "}
+            <Link href="/privacy" className="underline hover:text-copper-deep">
+              privacy notice
+            </Link>
+            .
+          </p>
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
@@ -1348,26 +1388,8 @@ export default function BookingForm({
             ) : (
               <Send size={16} />
             )}
-            {pending ? "Sending…" : "Request your proposal"}
+            {pending ? "Sending…" : "Request my free proposal"}
           </motion.button>
-
-          {/*
-            The notice goes here, under the button, because this is the point
-            of collection — a privacy link that exists only in the footer is
-            not shown to the person deciding whether to type their phone
-            number in. Deliberately one short sentence rather than a consent
-            checkbox: the lawful basis for answering an enquiry someone sent
-            us is not consent, and a tickbox implying otherwise would both
-            mislead and add friction to the highest-intent action on the site.
-          */}
-          <p className="pt-4 text-xs leading-relaxed text-ink/55">
-            We use these details to answer you and plan your journey, nothing
-            else — see our{" "}
-            <Link href="/privacy" className="underline hover:text-copper-deep">
-              privacy notice
-            </Link>
-            .
-          </p>
 
           <div aria-live="polite">
             {state === "error" && (

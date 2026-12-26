@@ -9,6 +9,7 @@ import { getSettings } from "@/lib/data";
 import type { Destination } from "@/lib/destinations";
 import type { Review } from "@/lib/content";
 import { PLATFORM_SOURCE_LINE } from "@/lib/reviews";
+import { replyTime } from "@/lib/pricing";
 
 /*
   SectionHeading and TourCard live in ./ui-client and are re-exported here.
@@ -254,7 +255,7 @@ export function ReviewCard({
 
 export async function CTABand({
   title = "Ready to plan your Sri Lanka?",
-  body = "Tell us your dates and dreams — we'll reply within hours with a personal quote. No forms lost in inboxes, no pressure, just island expertise.",
+  body = `Tell us your dates and dreams and a planner replies with a personal quote, ${replyTime}. No pressure, just island expertise.`,
 }: {
   title?: string;
   body?: string;

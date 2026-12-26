@@ -198,13 +198,13 @@ export function ClassicLoopFeature({ source }: { source: string }) {
                 data-wa-source={`${source}:quote`}
                 className="mt-6 flex min-h-[52px] items-center justify-center gap-2.5 bg-wa px-6 text-[13px] font-semibold uppercase tracking-[0.12em] text-sand transition-colors hover:bg-wa-dark"
               >
-                <WhatsAppMark size={20} /> Quote this loop on WhatsApp
+                <WhatsAppMark size={20} /> Get a free quote on WhatsApp
               </a>
               <Link
                 href={LOOP_PATH}
                 className="link-line mt-4 inline-flex min-h-[44px] items-center gap-2 text-[12px] uppercase tracking-[0.16em] text-copper-deep"
               >
-                Full itinerary &amp; inclusions <ArrowRight size={14} aria-hidden />
+                See the full itinerary <ArrowRight size={14} aria-hidden />
               </Link>
             </div>
           </aside>

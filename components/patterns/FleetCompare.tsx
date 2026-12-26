@@ -13,7 +13,7 @@ import { Users, Zap } from "lucide-react";
 import { SectionHeading } from "@/components/ui";
 import { WhatsAppMark } from "@/components/icons";
 import { waLink } from "@/lib/site";
-import { dayRates, money, rateBasis, type DayRate } from "@/lib/pricing";
+import { dayRates, inclusionsLine, money, rateBasis, type DayRate } from "@/lib/pricing";
 
 const selectMessage = (r: DayRate, days: number, trip: string) =>
   `Hi Island Routes! I'd like to book the ${r.label} (${r.model}, ${r.pax}) for the ${trip}: ${money(r.usdPerDay * days)} for ${days} days, ${money(r.usdPerDay)}/day all-inclusive.\n\nArrival date:\nGuests:\nPickup (airport / hotel):`;
@@ -38,7 +38,7 @@ export default function FleetCompare({
           <SectionHeading
             eyebrow="Choose your vehicle"
             title="One price per vehicle, not per person"
-            intro={`Every rate covers the car, your English-speaking chauffeur-guide, fuel or charging, tolls, parking and the driver's own meals and lodging. Prices shown for ${days} days.`}
+            intro={`Every rate covers the car, your English-speaking chauffeur-guide, ${inclusionsLine}. Prices shown for ${days} days.`}
           />
         )}
 

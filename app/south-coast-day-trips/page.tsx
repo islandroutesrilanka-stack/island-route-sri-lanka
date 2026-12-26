@@ -207,13 +207,13 @@ export default function SouthCoastDayTripsPage() {
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center bg-ink px-5 py-3 text-[12px] uppercase tracking-[0.16em] text-sand transition-colors hover:bg-copper-deep"
                   >
-                    Quote on WhatsApp
+                    Get a free quote on WhatsApp
                   </a>
                   <Link
                     href={t.tour}
                     className="link-line inline-flex min-h-[44px] items-center gap-2 text-[12px] uppercase tracking-[0.16em] text-copper-deep"
                   >
-                    Full itinerary <ArrowRight size={14} aria-hidden />
+                    See the full itinerary <ArrowRight size={14} aria-hidden />
                   </Link>
                 </div>
               </article>
