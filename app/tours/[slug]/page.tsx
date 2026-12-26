@@ -10,6 +10,7 @@ import { Reveal } from "@/components/motion";
 import { CTABand, TourCard } from "@/components/ui";
 import GradientPanel from "@/components/media/GradientPanel";
 import ReviewRail from "@/components/patterns/ReviewRail";
+import BookingPromises from "@/components/patterns/BookingPromises";
 import { getTours, getTourBySlug, getReviews } from "@/lib/data";
 import { waLink, site } from "@/lib/site";
 import {
@@ -306,6 +307,8 @@ export default async function TourPage({ params }: { params: { slug: string } })
                   Get a free quote on WhatsApp
                 </a>
               </div>
+
+              <BookingPromises className="mt-8 border-t border-ink/10 pt-6" />
             </Reveal>
           </aside>
         </div>

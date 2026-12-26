@@ -10,7 +10,7 @@ import FaqPreview from "@/components/patterns/FaqPreview";
 import WhyBookDirect from "@/components/patterns/WhyBookDirect";
 import { JsonLd, WaButton, SecondaryLink, RelatedLinks, breadcrumb, provider } from "@/components/patterns/Landing";
 import { siteUrl } from "@/lib/site";
-import { dayRates, rateById, lowestDayRate } from "@/lib/pricing";
+import { dayRates, rateById, lowestDayRate, replyTime } from "@/lib/pricing";
 import { ogDefault } from "@/lib/media/registry";
 import { clampDesc } from "@/lib/seo";
 import { winterSunItinerary as itinerary } from "@/lib/itineraries";
@@ -202,7 +202,7 @@ export default function WinterSunTourPage() {
 
       <CTABand
         title="Winter sun, sorted"
-        body="Send your arrival date and how many of you there are. We'll confirm the driver, the vehicle and the total on WhatsApp — usually within hours."
+        body={`Send your arrival date and how many of you there are. We'll confirm the driver, the vehicle and the total on WhatsApp — ${replyTime}.`}
       />
     </>
   );

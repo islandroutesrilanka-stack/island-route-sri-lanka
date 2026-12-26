@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { site } from "./site";
+import { replyTime } from "./pricing";
 
 /**
  * Gmail SMTP notifications. Configure in .env:
@@ -89,7 +90,7 @@ export async function notifyNewBooking(b: BookingEmailData) {
       wrap("Thank you — we're on it", [
         [
           "",
-          `Hi ${b.name}, thanks for your booking request. Our team will reply within a few hours with a personal quote. For anything urgent, WhatsApp us at ${site.whatsappDisplay}.`,
+          `Hi ${b.name}, thanks for your booking request. Our team will reply with a personal quote, ${replyTime}. For anything urgent, WhatsApp us at ${site.whatsappDisplay}.`,
         ],
         ["Service", b.service],
         ["Travel date", b.travelDate],

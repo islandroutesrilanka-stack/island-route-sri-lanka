@@ -336,15 +336,14 @@ export const quoteLine = (q: Quote): string =>
  *
  * `inclusionsLine` is the one-sentence form of `includedInPrice`; `replyTime`
  * is the response-time promise used wherever a page says when we reply.
- * The two hero / form lines are kept verbatim as approved.
+ * Every reply-time mention is built from `replyTime`, so there is one wording.
  */
 export const inclusionsLine =
   "fuel or charging, tolls, parking and the driver's meals and lodging";
-export const replyTime = "usually within a few hours, 7am–11pm Sri Lanka time";
-export const noDepositLine =
-  "No deposit to enquire — a planner replies personally, usually the same day.";
-export const freeToEnquireLine =
-  "Free to enquire. No deposit, no obligation. Reply usually within a few hours, 7am–11pm Sri Lanka time (UTC+5:30).";
+export const replyTime =
+  "usually within a few hours, 7am–11pm Sri Lanka time (UTC+5:30)";
+export const noDepositLine = `No deposit to enquire — a planner replies personally, ${replyTime}.`;
+export const freeToEnquireLine = `Free to enquire. No deposit, no obligation. Reply ${replyTime}.`;
 
 export const packageStance = {
   eyebrow: "Curated route, not a fixed package",

@@ -26,7 +26,8 @@
  * guessing at them would be worse than leaving them out.
  */
 
-import { dayRates, money, rateBasis, transportInclusions } from "@/lib/pricing";
+import { dayRates, money, rateBasis, replyTime, transportInclusions } from "@/lib/pricing";
+import { changesLine, noDepositBookLine, sameDriverLine } from "@/lib/terms";
 
 export type Faq = { q: string; a: string };
 
@@ -63,7 +64,12 @@ const hotels: Faq = {
 
 const nothingCharged: Faq = {
   q: "Do I pay anything on this website?",
-  a: "No. There is no checkout here and no card details are ever asked for or stored. The form sends us your dates and what you have in mind; we read it and reply, usually within hours, with a route and a price. Nothing is committed until you have that in front of you and say yes.",
+  a: `No. There is no checkout here and no card details are ever asked for or stored. The form sends us your dates and what you have in mind; we read it and reply, ${replyTime}, with a route and a price. Nothing is committed until you have that in front of you and say yes.`,
+};
+
+const deposit: Faq = {
+  q: "Do I need to pay a deposit?",
+  a: noDepositBookLine,
 };
 
 /* ----------------------------- Planning ----------------------------------- */
@@ -74,8 +80,8 @@ const howFarAhead: Faq = {
 };
 
 const plansChange: Faq = {
-  q: "What if my plans change?",
-  a: "Itineraries are a starting point, not a contract with the road. Stay an extra night, skip something, add a detour your guide suggests — changes during the trip are handled between you and your chauffeur-guide. If dates move before you travel, talk to us early and we'll do what we can.",
+  q: "What if my plans or dates change, or I need to cancel?",
+  a: `Itineraries are a starting point, not a contract with the road. Stay an extra night, skip something, add a detour your guide suggests — changes during the trip are handled between you and your chauffeur-guide. ${changesLine}`,
 };
 
 const visa: Faq = {
@@ -97,7 +103,7 @@ const customRoute: Faq = {
 
 const whoDrives: Faq = {
   q: "Who will be driving?",
-  a: "A chauffeur-guide who speaks English and knows the roads you are on — not a pool driver assigned on the morning. They drive, they navigate, and they are the person who tells you which of two beaches is worth the extra hour today. Changes to the day's plan are agreed with them directly, which is why the same person stays with you for the whole journey rather than being swapped at a regional boundary.",
+  a: `A chauffeur-guide who speaks English and knows the roads you are on — not a pool driver assigned on the morning. They drive, they navigate, and they are the person who tells you which of two beaches is worth the extra hour today. Changes to the day's plan are agreed with them directly. ${sameDriverLine}`,
 };
 
 const vehicles: Faq = {
@@ -123,7 +129,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     label: "Money",
     blurb:
       "What a day costs, what is inside that number, and what is not.",
-    faqs: [pricing, perVehicle, included, hotels, nothingCharged],
+    faqs: [pricing, perVehicle, included, hotels, nothingCharged, deposit],
   },
   {
     id: "planning",
@@ -143,14 +149,14 @@ export const FAQ_GROUPS: FaqGroup[] = [
 export const ALL_FAQS: Faq[] = FAQ_GROUPS.flatMap((g) => g.faqs);
 
 /**
- * The three on /book.
+ * The four on /book: price, deposit, changes and the driver.
  *
  * The name is historical: these were the homepage's, and moved to /book in the
  * homepage redesign. Kept under this export so the admin's later `faqs` table
  * can seed from a stable identifier — and composed from the consts above so
  * /book and /faq can never show two versions of the same answer.
  */
-export const HOMEPAGE_FAQS: Faq[] = [pricing, howFarAhead, plansChange];
+export const HOMEPAGE_FAQS: Faq[] = [pricing, deposit, plansChange, whoDrives];
 
 /* --------------------------- /services ------------------------------------ */
 
@@ -190,8 +196,8 @@ export const SERVICES_FAQS: Faq[] = [driverCost, chauffeurIncluded, perVehicle, 
  *
  * These are the FAQs a Sri Lanka tour operator is actually searched for, and
  * every one of them is a business or legal fact that is nowhere in this
- * codebase: what deposit you take and how, your
- * cancellation and refund terms, whether you require travel insurance,
+ * codebase: how the balance is paid, any formal
+ * cancellation or refund terms beyond "tell us early", whether you require travel insurance,
  * tipping, child seats, and your SLTDA registration.
  *
  * Writing plausible answers here would be the single most damaging thing this
@@ -205,13 +211,8 @@ export const SERVICES_FAQS: Faq[] = [driverCost, chauffeurIncluded, perVehicle, 
  */
 export const PENDING_FAQS: { q: string; needs: string }[] = [
   {
-    q: "How do I pay, and is there a deposit?",
-    needs: "Accepted methods, deposit amount or percentage, and when the balance is due.",
-  },
-  {
-    q: "What is your cancellation policy?",
-    needs:
-      "The actual terms. Must match whatever the booking confirmation says — this is contractual.",
+    q: "How do I pay for the trip?",
+    needs: "Accepted methods and when payment is made. (No deposit is confirmed — see lib/terms.ts.)",
   },
   {
     q: "Do we need travel insurance?",

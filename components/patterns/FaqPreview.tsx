@@ -1,10 +1,10 @@
 /**
- * The FAQ block — three questions, placed at the point where last objections
+ * The FAQ block — a handful of questions, placed at the point where last objections
  * surface, just ahead of the conversion decision.
  *
  * It used to sit at the bottom of the homepage. It moved to /book in the
- * homepage's redesign, which is a better home for it than a compromise: all
- * three questions are asked by someone already weighing an enquiry, and the
+ * homepage's redesign, which is a better home for it than a compromise: the
+ * questions are asked by someone already weighing an enquiry, and the
  * page it now sits on is the one that answers the first of them in detail
  * directly above.
  *

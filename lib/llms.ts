@@ -11,7 +11,8 @@
 import { getDestinations, getPosts, getServices, getSettings, getTours } from "@/lib/data";
 import { publishedExperiences } from "@/lib/experiences";
 import { ALL_FAQS, SERVICES_FAQS, type Faq } from "@/lib/faqs";
-import { dayRates, money, rateBasis, transportInclusions, serviceScope } from "@/lib/pricing";
+import { dayRates, money, rateBasis, replyTime, transportInclusions, serviceScope } from "@/lib/pricing";
+import { changesLine, noDepositBookLine, sameDriverLine } from "@/lib/terms";
 import { site, siteUrl } from "@/lib/site";
 import { googleBusinessProfile } from "@/lib/business-schema";
 import { southCoastTransferRoutes } from "@/lib/transfer-routes";
@@ -61,7 +62,9 @@ function keyFacts(f: Awaited<ReturnType<typeof facts>>): string[] {
     `- Every day rate includes: ${transportInclusions.slice(0, 4).map((x) => x[0].toLowerCase() + x.slice(1)).join("; ")}. No hidden charges.`,
     "- Not included: your hotels, your own meals and entrance tickets. Hotel booking help is available on request, as an option.",
     "- The mini coach (larger groups) and the 4×4 safari jeep are quoted per route.",
-    "- Booking: message on WhatsApp with dates, number of guests, pickup point and the places you want to see. A planner replies, usually within hours, with a route and a fixed price. There is no online payment on the website.",
+    `- Booking: message on WhatsApp with dates, number of guests, pickup point and the places you want to see. A planner replies, ${replyTime}, with a route and a fixed price. ${noDepositBookLine}`,
+    `- Changes: ${changesLine}`,
+    `- Driver: ${sameDriverLine}`,
     "- WhatsApp support 24/7, including for late-night and early-morning flights.",
     "",
     "## Day rates (per vehicle, per day, all-inclusive)",

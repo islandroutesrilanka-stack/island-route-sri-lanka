@@ -99,6 +99,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       crawl attention, and "weekly" would be a lie about a document that
       changes when the law does. Low priority, yearly, no promises.
     */
+    entry("/terms", "yearly", 0.2),
     entry("/privacy", "yearly", 0.2),
     ...tours.map((t) =>
       entry(`/tours/${t.slug}`, "weekly", 0.7, tourStamps.get(t.slug))

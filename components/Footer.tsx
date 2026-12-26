@@ -43,6 +43,7 @@ const company: [label: string, href: string][] = [
   ["About us", "/about"],
   ["Journal", "/blog"],
   ["Contact us", "/book#contact"],
+  ["Booking terms", "/terms"],
   ["Privacy notice", "/privacy"],
 ];
 

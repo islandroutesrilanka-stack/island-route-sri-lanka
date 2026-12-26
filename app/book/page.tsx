@@ -8,6 +8,7 @@ import BookingFormWithContext from "@/components/BookingFormWithContext";
 import { replyTime, serviceScope } from "@/lib/pricing";
 import { RateCards, InclusionList } from "@/components/patterns/TransportRates";
 import FaqPreview from "@/components/patterns/FaqPreview";
+import BookingPromises from "@/components/patterns/BookingPromises";
 import ReviewRail from "@/components/patterns/ReviewRail";
 import { getTours, getReviews } from "@/lib/data";
 import { journeys } from "@/lib/journeys";
@@ -85,8 +86,8 @@ const contactChannels: {
   },
   {
     icon: Clock,
-    label: "Hours",
-    value: "24/7 — flights land at all hours, so do we",
+    label: "Replies",
+    value: `${replyTime[0].toUpperCase()}${replyTime.slice(1)}`,
   },
 ];
 
@@ -267,7 +268,11 @@ export default async function BookPage() {
             {/* A quiet way out for the browsing half of the audience: someone
                 who opened this page before deciding shouldn't have to reach for
                 the back button. */}
-            <Reveal index={3} className="mt-6 text-sm text-ink/65">
+            <Reveal index={3} className="mt-6 border border-ink/10 bg-white/60 p-6">
+              <BookingPromises />
+            </Reveal>
+
+            <Reveal index={4} className="mt-6 text-sm text-ink/65">
               Still deciding?{" "}
               <Link href="/tours" className="link-line text-ink">
                 Read the signature journeys
